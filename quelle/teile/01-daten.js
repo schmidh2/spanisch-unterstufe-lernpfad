@@ -6,10 +6,10 @@
 /* Reihenfolge nach „Caminos Austria“, Band 1 (9 Lektionen); danach weiterführende Themen. Alle Texte sind eigene.
    `jahr` ist die Lektionsnummer (10 = über Band 1 hinaus). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
 const LERNJAHRE = {
-  1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Begrüßen.', bald: 'Kommt noch: Fragewörter, Zahlen 0 bis 10, Berufe, Artikel und Plural.' },
+  1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Begrüßen.' },
   2: { titel: 'Lektion 2 · Encuentros', frage: 'Sich vorstellen, Herkunft, Verben, Zahlen, Familie.' },
   3: { titel: 'Lektion 3 · Ciudades y pueblos', frage: 'Orte beschreiben, hay und estar, nach dem Weg fragen.' },
-  4: { titel: 'Lektion 4 · ¡Que aproveche!', frage: 'Essen und Einkaufen, Uhrzeit, Stammwechsel-Verben, lo / la / los / las.', bald: 'Kommt noch: Lebensmittel einkaufen und im Restaurant bestellen (pedir).' },
+  4: { titel: 'Lektion 4 · ¡Que aproveche!', frage: 'Essen und Einkaufen, Uhrzeit, Stammwechsel-Verben, lo / la / los / las.', bald: 'Kommt noch: im Restaurant bestellen (pedir).' },
   5: { titel: 'Lektion 5 · De compras', frage: 'Kleidung und Farben, Preise, Vergleiche.', bald: 'Kommt noch: „Me queda bien“ (indirekte Objektpronomen).' },
   6: { titel: 'Lektion 6 · Así es la vida', frage: 'Tagesablauf, Perfekt, Pläne mit ir a.', bald: 'Kommt noch: Schulalltag und Fächer.' },
   7: { titel: 'Lektion 7 · Relaciones personales', frage: 'Familie und Menschen beschreiben.', bald: 'Kommt noch: Verwandte, conocer, Aussehen und Charakter, Relativsätze mit que und donde.' },
@@ -20,13 +20,15 @@ const LERNJAHRE = {
 const T = (id, nr, jahr, titel, kurz, voraus) => ({ id, nr, jahr, titel, kurz, voraus: voraus || [], caminos: '' });
 const THEMEN = [
   T('es0', 0, 1, 'Sonidos y letras: Aussprache', 'Das Alphabet, die wichtigsten Regeln zum Aussprechen und die Betonung. Danach kannst du jedes spanische Wort lesen.', []),
-  T('es1', 1, 2, '¡Hola! Begrüßen und sich vorstellen', 'Begrüßen, verabschieden, den Namen sagen, sagen woher du kommst: ser, llamarse und die wichtigsten Fragewörter.', ['es0']),
+  T('es27', 0, 1, 'Primeras palabras: Fragen, Zahlen 0 bis 10, Berufe', 'Nach Wörtern fragen (¿Qué significa?), die Fragewörter, Zahlen von 0 bis 10, Berufe und „se habla español“.', ['es0']),
+  T('es1', 1, 2, '¡Hola! Begrüßen und sich vorstellen', 'Begrüßen, verabschieden, den Namen sagen, sagen woher du kommst: ser, llamarse und die wichtigsten Fragewörter.', ['es27']),
   T('es2', 2, 2, 'Los números y mi edad', 'Zahlen von 0 bis 100, das Alter und das Verb tener (haben).', ['es1']),
   T('es3', 3, 2, 'Mi familia: Artikel, Plural, Adjektive', 'Familie und Freunde beschreiben: el/la/un/una, Mehrzahl, mi/tu/su und Adjektive, die sich anpassen.', ['es1', 'es2']),
   T('es5', 4, 2, '¿Qué te gusta? Essen, Hobbys, -er- und -ir-Verben', 'Sagen, was dir gefällt (gustar), Verben auf -er und -ir, vosotros und „weil“ (porque).', ['es3']),
   T('es4', 5, 3, 'En el colegio: Verben auf -ar', 'Schule und Fächer, Verben auf -ar (hablar, estudiar …), hay und die Verneinung mit no.', ['es5']),
   T('es7', 6, 3, 'Mi casa: Zimmer, Möbel, Orte', 'Die Wohnung beschreiben und sagen, wo etwas ist: estar, hay und Ortswörter wie encima de, debajo de, al lado de.', ['es4']),
   T('es12', 7, 3, 'En la ciudad: Orte und Wege', 'Orte in der Stadt, nach dem Weg fragen und ihn erklären: ir a, hay, Richtungen und Ortswörter.', ['es7']),
+  T('es28', 0, 4, 'En el mercado: Lebensmittel und Mengen', 'Lebensmittel, Mengen und Verpackungen (un kilo de, una botella de) und das Einkaufsgespräch: Quería …, Deme …, ¿Cuánto es?', ['es27', 'es5']),
   T('es10', 8, 4, 'Verben mit Stammwechsel', 'Verben wie querer, poder, empezar, dormir: Der Vokal im Stamm verändert sich (e → ie, o → ue).', ['es5']),
   T('es6', 9, 4, 'La hora y el calendario', 'Wochentage, Monate, das Datum und die Uhrzeit: ¿Qué hora es? und ¿A qué hora …?', ['es2', 'es5']),
   T('es18', 10, 4, 'Lo, la, le: Objektpronomen', 'Nomen durch kleine Wörter ersetzen: lo, la, los, las, me, te, le, und wo sie im Satz stehen.', ['es10']),
@@ -48,10 +50,10 @@ const THEMEN = [
   T('es26', 26, 10, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14', 'es23'])
 ];
 /* Hinweis auf die passende Stelle im Buch (nur Lektion und Seite) */
-const CAMINOS = { es0: 'Lektion 1, S. 8', es1: 'Lektion 2 A, S. 22', es2: 'Lektion 2 C, S. 22', es3: 'Lektion 2 und 7, S. 22', es5: 'Lektion 2 C und 3 A', es4: 'Lektion 2 B und 3, S. 40', es7: 'Lektion 3, S. 40', es12: 'Lektion 3 B und C, S. 40',
-  es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
+const CAMINOS = { es0: 'Lektion 1 A, S. 8', es27: 'Lektion 1 B und C, S. 8', es1: 'Lektion 2 A, S. 22', es2: 'Lektion 2 C, S. 22', es3: 'Lektion 2 und 7, S. 22', es5: 'Lektion 2 C und 3 A', es4: 'Lektion 2 B und 3, S. 40', es7: 'Lektion 3, S. 40', es12: 'Lektion 3 B und C, S. 40',
+  es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es28: 'Lektion 4 A, S. 62', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
   es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es14: 'Lektion 9 B, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166' };
-THEMEN.forEach(t => { t.caminos = CAMINOS[t.id] || ''; });
+THEMEN.forEach((t, i) => { t.nr = i; t.caminos = CAMINOS[t.id] || ''; });
 const BY = Object.fromEntries(THEMEN.map(t => [t.id, t]));
 const verfuegbar = t => !!(t && t.pool && t.pool.length);
 
