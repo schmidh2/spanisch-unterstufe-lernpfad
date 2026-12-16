@@ -6,15 +6,15 @@
 /* Reihenfolge nach „Caminos Austria“, Band 1 (9 Lektionen); danach weiterführende Themen. Alle Texte sind eigene.
    `jahr` ist die Lektionsnummer (10 = über Band 1 hinaus). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
 const LERNJAHRE = {
-  1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Begrüßen.' },
+  1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Fragewörter, Zahlen 0 bis 10, Berufe.' },
   2: { titel: 'Lektion 2 · Encuentros', frage: 'Sich vorstellen, Herkunft, Verben, Zahlen, Familie.' },
   3: { titel: 'Lektion 3 · Ciudades y pueblos', frage: 'Orte beschreiben, hay und estar, nach dem Weg fragen.' },
-  4: { titel: 'Lektion 4 · ¡Que aproveche!', frage: 'Essen und Einkaufen, Uhrzeit, Stammwechsel-Verben, lo / la / los / las.', bald: 'Kommt noch: im Restaurant bestellen (pedir).' },
-  5: { titel: 'Lektion 5 · De compras', frage: 'Kleidung und Farben, Preise, Vergleiche.', bald: 'Kommt noch: „Me queda bien“ (indirekte Objektpronomen).' },
-  6: { titel: 'Lektion 6 · Así es la vida', frage: 'Tagesablauf, Perfekt, Pläne mit ir a.', bald: 'Kommt noch: Schulalltag und Fächer.' },
-  7: { titel: 'Lektion 7 · Relaciones personales', frage: 'Familie und Menschen beschreiben.', bald: 'Kommt noch: Verwandte, conocer, Aussehen und Charakter, Relativsätze mit que und donde.' },
-  8: { titel: 'Lektion 8 · Tiempo libre', frage: 'Freizeit, Vorschläge, sich verabreden.', bald: 'Kommt noch: Gerundium, Ordnungszahlen, saber und poder, conmigo und contigo.' },
-  9: { titel: 'Lektion 9 · De viaje', frage: 'Reisen, Wetter, Erlebtes erzählen.', bald: 'Kommt noch: Reise buchen und Hotel, Himmelsrichtungen, lo que.' },
+  4: { titel: 'Lektion 4 · ¡Que aproveche!', frage: 'Essen und Einkaufen, Uhrzeit, Stammwechsel-Verben, lo / la / los / las.' },
+  5: { titel: 'Lektion 5 · De compras', frage: 'Kleidung und Farben, Preise, Vergleiche, „Me queda bien“.' },
+  6: { titel: 'Lektion 6 · Así es la vida', frage: 'Schulalltag, Tagesablauf, Perfekt, Pläne mit ir a.' },
+  7: { titel: 'Lektion 7 · Relaciones personales', frage: 'Familie und Menschen beschreiben.' },
+  8: { titel: 'Lektion 8 · Tiempo libre', frage: 'Freizeit, sich verabreden, Gerundio, Karten kaufen, saber und poder.' },
+  9: { titel: 'Lektion 9 · De viaje', frage: 'Reisen, Hotel, Wetter, Himmelsrichtungen, Erlebtes erzählen.' },
   10: { titel: 'Danach: über Band 1 hinaus', frage: 'Weiterführende Themen: Imperfecto, Imperativ, Zukunft, Subjuntivo, Gesundheit.' }
 };
 const T = (id, nr, jahr, titel, kurz, voraus) => ({ id, nr, jahr, titel, kurz, voraus: voraus || [], caminos: '' });
@@ -32,14 +32,25 @@ const THEMEN = [
   T('es10', 8, 4, 'Verben mit Stammwechsel', 'Verben wie querer, poder, empezar, dormir: Der Vokal im Stamm verändert sich (e → ie, o → ue).', ['es5']),
   T('es6', 9, 4, 'La hora y el calendario', 'Wochentage, Monate, das Datum und die Uhrzeit: ¿Qué hora es? und ¿A qué hora …?', ['es2', 'es5']),
   T('es18', 10, 4, 'Lo, la, le: Objektpronomen', 'Nomen durch kleine Wörter ersetzen: lo, la, los, las, me, te, le, und wo sie im Satz stehen.', ['es10']),
+  T('es29', 0, 4, 'En el restaurante: bestellen und pedir', 'Im Restaurant bestellen (Para mí …, Otro …), das Verb pedir (e → i) und ser/estar beim Essen.', ['es28', 'es10']),
   T('es8', 11, 5, 'La ropa y los colores', 'Kleidung und Farben, Adjektive in der Angleichung, llevar und die Frage nach der Größe.', ['es3']),
   T('es13', 12, 5, 'De compras: Preise und este/ese', 'Zahlen ab 100, Preise, im Geschäft einkaufen und zeigen, welches Ding du meinst (este, ese, aquel).', ['es8', 'es2']),
   T('es20', 13, 5, 'Comparar: más que, menos que, el más', 'Vergleichen und das Beste, Größte, Schnellste benennen: más … que, tan … como, el más, mejor, peor.', ['es13']),
+  T('es30', 0, 5, 'Me queda bien: Anprobieren und Meinung', 'Sagen, ob etwas passt (Me queda bien / grande), die Pronomen me, te, le, nos, os, les, Größen und Meinung (Me parece …).', ['es8', 'es18']),
+  T('es31', 0, 6, 'La vida escolar: Fächer, Stundenplan, Hausarbeit', 'Schulfächer, Stundenplan und Reihenfolge (primero, luego), Prozent, Hausarbeit und die unregelmäßigen Formen pongo, hago, salgo, vengo, digo.', ['es6', 'es4']),
   T('es9', 14, 6, 'Mi día: reflexive Verben', 'Den Tagesablauf erzählen: levantarse, ducharse, acostarse und die kleinen Wörter me, te, se.', ['es6', 'es7']),
   T('es15', 15, 6, 'Lo que he hecho: pretérito perfecto', 'Erzählen, was heute oder gerade passiert ist: haber + Partizip (he hablado, he comido, he escrito).', ['es9', 'es10']),
   T('es19', 16, 6, 'Las vacaciones: ir a + Infinitiv', 'Reisen und Urlaub, Pläne machen: voy a viajar, vamos a comer; Verkehrsmittel und Unterkünfte.', ['es12', 'es15']),
+  T('es32', 0, 7, 'Mi familia grande: Verwandte und conocer', 'Verwandte benennen, conocer (conozco), das kleine a vor Personen und nuestro / vuestro.', ['es3']),
+  T('es33', 0, 7, 'La familia de hoy: que, donde und Reaktionen', 'Familienformen, das Besitzwort el mío / el tuyo, Relativsätze mit que und donde und Reaktionen wie ¡Qué pena!', ['es32']),
+  T('es34', 0, 7, 'Entrar en contacto: Aussehen und Charakter', 'Menschen beschreiben: Aussehen, Charakter, ser / estar + Adjektiv, tener und llevar, und jemanden mit el de … / la de … erkennbar machen.', ['es33']),
   T('es11', 17, 8, 'Quiero, puedo, prefiero: Wünsche und Möglichkeiten', 'Etwas wollen, können und lieber mögen: querer, poder, preferir mit Infinitiv; Vorschläge machen.', ['es10']),
+  T('es35', 0, 8, '¿Vienes con nosotros? Verabreden, conmigo, Telefon', 'Sich verabreden (¿Quedamos?), zusagen und absagen, conmigo / contigo und Telefonieren.', ['es11']),
+  T('es36', 0, 8, '¿Qué están haciendo? Gerundio und Ordnungszahlen', 'Sagen, was gerade passiert (estoy comiendo), die Bildung des Gerundio und die Ordnungszahlen primero bis décimo.', ['es35']),
+  T('es37', 0, 8, 'Buen fin de semana: Freizeit, Karten, saber und poder', 'Freizeitangebote, Karten kaufen und reservieren, saber oder poder, und todos / la mayoría / algunos.', ['es35', 'es36']),
+  T('es38', 0, 9, 'La principal es descansar: Reise, Hotel, lo que', 'Urlaub planen, Reise und Hotel buchen, Jahreszeiten und Monate, lo + Adjektiv und lo que.', ['es14']),
   T('es14', 18, 9, 'El tiempo y las estaciones', 'Wetter und Jahreszeiten: hace sol, llueve, nieva; ser, estar und hay richtig einsetzen.', ['es6']),
+  T('es39', 0, 9, '¿Qué tiempo hace? Himmelsrichtungen und Urlaubserlebnisse', 'Himmelsrichtungen, Wetterbericht und vom Urlaub erzählen: Zeitmarker für Perfecto und Indefinido.', ['es14', 'es15']),
   T('es16', 19, 9, 'Ayer: pretérito indefinido (regelmäßig)', 'Abgeschlossene Handlungen in der Vergangenheit: hablé, comí, viví und Zeitangaben wie ayer, el año pasado.', ['es15']),
   T('es17', 20, 9, 'Indefinido: ser, ir, hacer und Co.', 'Die wichtigsten unregelmäßigen Formen des Indefinido: fui, hice, tuve, estuve, dije.', ['es16']),
   T('es21', 21, 10, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
@@ -51,8 +62,8 @@ const THEMEN = [
 ];
 /* Hinweis auf die passende Stelle im Buch (nur Lektion und Seite) */
 const CAMINOS = { es0: 'Lektion 1 A, S. 8', es27: 'Lektion 1 B und C, S. 8', es1: 'Lektion 2 A, S. 22', es2: 'Lektion 2 C, S. 22', es3: 'Lektion 2 und 7, S. 22', es5: 'Lektion 2 C und 3 A', es4: 'Lektion 2 B und 3, S. 40', es7: 'Lektion 3, S. 40', es12: 'Lektion 3 B und C, S. 40',
-  es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es28: 'Lektion 4 A, S. 62', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
-  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es14: 'Lektion 9 B, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166' };
+  es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es28: 'Lektion 4 A, S. 62', es31: 'Lektion 6 A, S. 102', es32: 'Lektion 7 A, S. 126', es33: 'Lektion 7 B, S. 126', es34: 'Lektion 7 C, S. 126', es29: 'Lektion 4 B, S. 62', es30: 'Lektion 5 B, S. 84', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
+  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es35: 'Lektion 8 A, S. 148', es36: 'Lektion 8 B, S. 148', es14: 'Lektion 9 B, S. 166', es37: 'Lektion 8 C, S. 148', es38: 'Lektion 9 A, S. 166', es39: 'Lektion 9 B und C, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166' };
 THEMEN.forEach((t, i) => { t.nr = i; t.caminos = CAMINOS[t.id] || ''; });
 const BY = Object.fromEntries(THEMEN.map(t => [t.id, t]));
 const verfuegbar = t => !!(t && t.pool && t.pool.length);
