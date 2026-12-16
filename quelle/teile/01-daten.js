@@ -3,48 +3,55 @@
    Themenstruktur, Kurzschreibweisen für Aufgaben, Verben.
    ========================================================================== */
 
-/* Die Lektionsfolge ist VORLÄUFIG (ein gängiger Aufbau für das erste Lernjahr) und wird an das Inhaltsverzeichnis
-   des Lehrbuchs angepasst. `caminos` kann später die passende Lektion des Buchs nennen (nur als Hinweis). */
+/* Reihenfolge nach „Caminos Austria“, Band 1 (9 Lektionen); danach weiterführende Themen. Alle Texte sind eigene.
+   `jahr` ist die Lektionsnummer (10 = über Band 1 hinaus). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
 const LERNJAHRE = {
-  1: { titel: '1. Lernjahr (5. Klasse)', frage: 'Ankommen in Spanisch: Aussprache, vorstellen, Zahlen, Familie, Schule, Essen.' },
-  2: { titel: '2. Lernjahr (6. Klasse)', frage: 'Den Alltag erzählen: Tagesablauf, Wünsche, Stadt, Einkaufen, Wetter.' },
-  3: { titel: '3. Lernjahr (7. Klasse)', frage: 'Über Vergangenes und Zukünftiges sprechen: Perfekt, Indefinido, Pronomen, Reisen, Vergleiche.' },
-  4: { titel: '4. Lernjahr (8. Klasse)', frage: 'Erzählen und Wünsche ausdrücken: Imperfecto, Imperativ, Zukunft, Subjuntivo, Gesundheit.' }
+  1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Begrüßen.', bald: 'Kommt noch: Fragewörter, Zahlen 0 bis 10, Berufe, Artikel und Plural.' },
+  2: { titel: 'Lektion 2 · Encuentros', frage: 'Sich vorstellen, Herkunft, Verben, Zahlen, Familie.' },
+  3: { titel: 'Lektion 3 · Ciudades y pueblos', frage: 'Orte beschreiben, hay und estar, nach dem Weg fragen.' },
+  4: { titel: 'Lektion 4 · ¡Que aproveche!', frage: 'Essen und Einkaufen, Uhrzeit, Stammwechsel-Verben, lo / la / los / las.', bald: 'Kommt noch: Lebensmittel einkaufen und im Restaurant bestellen (pedir).' },
+  5: { titel: 'Lektion 5 · De compras', frage: 'Kleidung und Farben, Preise, Vergleiche.', bald: 'Kommt noch: „Me queda bien“ (indirekte Objektpronomen).' },
+  6: { titel: 'Lektion 6 · Así es la vida', frage: 'Tagesablauf, Perfekt, Pläne mit ir a.', bald: 'Kommt noch: Schulalltag und Fächer.' },
+  7: { titel: 'Lektion 7 · Relaciones personales', frage: 'Familie und Menschen beschreiben.', bald: 'Kommt noch: Verwandte, conocer, Aussehen und Charakter, Relativsätze mit que und donde.' },
+  8: { titel: 'Lektion 8 · Tiempo libre', frage: 'Freizeit, Vorschläge, sich verabreden.', bald: 'Kommt noch: Gerundium, Ordnungszahlen, saber und poder, conmigo und contigo.' },
+  9: { titel: 'Lektion 9 · De viaje', frage: 'Reisen, Wetter, Erlebtes erzählen.', bald: 'Kommt noch: Reise buchen und Hotel, Himmelsrichtungen, lo que.' },
+  10: { titel: 'Danach: über Band 1 hinaus', frage: 'Weiterführende Themen: Imperfecto, Imperativ, Zukunft, Subjuntivo, Gesundheit.' }
 };
 const T = (id, nr, jahr, titel, kurz, voraus) => ({ id, nr, jahr, titel, kurz, voraus: voraus || [], caminos: '' });
 const THEMEN = [
-  /* 1. Lernjahr */
-  T('es0', 0, 1, 'Sonidos y letras: Aussprache', 'Das Alphabet, die wichtigsten Regeln zum Aussprechen und die Betonung. Danach kannst du jedes spanische Wort lesen.'),
-  T('es1', 1, 1, '¡Hola! Begrüßen und sich vorstellen', 'Begrüßen, verabschieden, den Namen sagen, sagen woher du kommst: ser, llamarse und die wichtigsten Fragewörter.', ['es0']),
-  T('es2', 2, 1, 'Los números y mi edad', 'Zahlen von 0 bis 100, das Alter und das Verb tener (haben).', ['es1']),
-  T('es3', 3, 1, 'Mi familia: Artikel, Plural, Adjektive', 'Familie und Freunde beschreiben: el/la/un/una, Mehrzahl, mi/tu/su und Adjektive, die sich anpassen.', ['es1', 'es2']),
-  T('es4', 4, 1, 'En el colegio: Verben auf -ar', 'Schule und Fächer, Verben auf -ar (hablar, estudiar …), hay und die Verneinung mit no.', ['es3']),
-  T('es5', 5, 1, '¿Qué te gusta? Essen, Hobbys, -er- und -ir-Verben', 'Sagen, was dir gefällt (gustar), Verben auf -er und -ir, vosotros und „weil“ (porque).', ['es4']),
-  T('es6', 6, 1, 'La hora y el calendario', 'Wochentage, Monate, das Datum und die Uhrzeit: ¿Qué hora es? und ¿A qué hora …?', ['es2', 'es5']),
-  T('es7', 7, 1, 'Mi casa: Zimmer, Möbel, Orte', 'Die Wohnung beschreiben und sagen, wo etwas ist: estar, hay und Ortswörter wie encima de, debajo de, al lado de.', ['es4']),
-  T('es8', 8, 1, 'La ropa y los colores', 'Kleidung und Farben, Adjektive in der Angleichung, llevar und die Frage nach der Größe.', ['es3']),
-  /* 2. Lernjahr */
-  T('es9', 9, 2, 'Mi día: reflexive Verben', 'Den Tagesablauf erzählen: levantarse, ducharse, acostarse und die kleinen Wörter me, te, se.', ['es6', 'es7']),
-  T('es10', 10, 2, 'Verben mit Stammwechsel', 'Verben wie querer, poder, empezar, dormir: Der Vokal im Stamm verändert sich (e → ie, o → ue).', ['es5']),
-  T('es11', 11, 2, 'Quiero, puedo, prefiero: Wünsche und Möglichkeiten', 'Etwas wollen, können und lieber mögen: querer, poder, preferir mit Infinitiv; Vorschläge machen.', ['es10']),
-  T('es12', 12, 2, 'En la ciudad: Orte und Wege', 'Orte in der Stadt, nach dem Weg fragen und ihn erklären: ir a, hay, Richtungen und Ortswörter.', ['es7']),
-  T('es13', 13, 2, 'De compras: Preise und este/ese', 'Zahlen ab 100, Preise, im Geschäft einkaufen und zeigen, welches Ding du meinst (este, ese, aquel).', ['es8', 'es2']),
-  T('es14', 14, 2, 'El tiempo y las estaciones', 'Wetter und Jahreszeiten: hace sol, llueve, nieva; ser, estar und hay richtig einsetzen.', ['es6']),
-  /* 3. Lernjahr */
-  T('es15', 15, 3, 'Lo que he hecho: pretérito perfecto', 'Erzählen, was heute oder gerade passiert ist: haber + Partizip (he hablado, he comido, he escrito).', ['es9', 'es10']),
-  T('es16', 16, 3, 'Ayer: pretérito indefinido (regelmäßig)', 'Abgeschlossene Handlungen in der Vergangenheit: hablé, comí, viví und Zeitangaben wie ayer, el año pasado.', ['es15']),
-  T('es17', 17, 3, 'Indefinido: ser, ir, hacer und Co.', 'Die wichtigsten unregelmäßigen Formen des Indefinido: fui, hice, tuve, estuve, dije.', ['es16']),
-  T('es18', 18, 3, 'Lo, la, le: Objektpronomen', 'Nomen durch kleine Wörter ersetzen: lo, la, los, las, me, te, le, und wo sie im Satz stehen.', ['es11', 'es16']),
-  T('es19', 19, 3, 'Las vacaciones: ir a + Infinitiv', 'Reisen und Urlaub, Pläne machen: voy a viajar, vamos a comer; Verkehrsmittel und Unterkünfte.', ['es12', 'es15']),
-  T('es20', 20, 3, 'Comparar: más que, menos que, el más', 'Vergleichen und das Beste, Größte, Schnellste benennen: más … que, tan … como, el más, mejor, peor.', ['es13']),
-  /* 4. Lernjahr */
-  T('es21', 21, 4, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
-  T('es22', 22, 4, 'Indefinido o imperfecto?', 'Zwei Vergangenheitszeiten unterscheiden: Was geschah (Indefinido), wie war es (Imperfecto)?', ['es21']),
-  T('es23', 23, 4, 'El imperativo: Befehle und Ratschläge', 'Bitten, Anweisungen und Ratschläge: habla, come, escribe, no hables, haz, ven, pon.', ['es18']),
-  T('es24', 24, 4, 'El futuro y el condicional', 'Das Futuro (hablaré) für Pläne und Vermutungen, das Condicional (hablaría) für höfliche Bitten und Wünsche.', ['es19']),
-  T('es25', 25, 4, 'El subjuntivo: ein erster Einblick', 'Wünsche, Gefühle und Zweifel mit que + Subjuntivo: quiero que vengas, espero que sí, es posible que.', ['es23', 'es24']),
-  T('es26', 26, 4, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14', 'es23'])
+  T('es0', 0, 1, 'Sonidos y letras: Aussprache', 'Das Alphabet, die wichtigsten Regeln zum Aussprechen und die Betonung. Danach kannst du jedes spanische Wort lesen.', []),
+  T('es1', 1, 2, '¡Hola! Begrüßen und sich vorstellen', 'Begrüßen, verabschieden, den Namen sagen, sagen woher du kommst: ser, llamarse und die wichtigsten Fragewörter.', ['es0']),
+  T('es2', 2, 2, 'Los números y mi edad', 'Zahlen von 0 bis 100, das Alter und das Verb tener (haben).', ['es1']),
+  T('es3', 3, 2, 'Mi familia: Artikel, Plural, Adjektive', 'Familie und Freunde beschreiben: el/la/un/una, Mehrzahl, mi/tu/su und Adjektive, die sich anpassen.', ['es1', 'es2']),
+  T('es5', 4, 2, '¿Qué te gusta? Essen, Hobbys, -er- und -ir-Verben', 'Sagen, was dir gefällt (gustar), Verben auf -er und -ir, vosotros und „weil“ (porque).', ['es3']),
+  T('es4', 5, 3, 'En el colegio: Verben auf -ar', 'Schule und Fächer, Verben auf -ar (hablar, estudiar …), hay und die Verneinung mit no.', ['es5']),
+  T('es7', 6, 3, 'Mi casa: Zimmer, Möbel, Orte', 'Die Wohnung beschreiben und sagen, wo etwas ist: estar, hay und Ortswörter wie encima de, debajo de, al lado de.', ['es4']),
+  T('es12', 7, 3, 'En la ciudad: Orte und Wege', 'Orte in der Stadt, nach dem Weg fragen und ihn erklären: ir a, hay, Richtungen und Ortswörter.', ['es7']),
+  T('es10', 8, 4, 'Verben mit Stammwechsel', 'Verben wie querer, poder, empezar, dormir: Der Vokal im Stamm verändert sich (e → ie, o → ue).', ['es5']),
+  T('es6', 9, 4, 'La hora y el calendario', 'Wochentage, Monate, das Datum und die Uhrzeit: ¿Qué hora es? und ¿A qué hora …?', ['es2', 'es5']),
+  T('es18', 10, 4, 'Lo, la, le: Objektpronomen', 'Nomen durch kleine Wörter ersetzen: lo, la, los, las, me, te, le, und wo sie im Satz stehen.', ['es10']),
+  T('es8', 11, 5, 'La ropa y los colores', 'Kleidung und Farben, Adjektive in der Angleichung, llevar und die Frage nach der Größe.', ['es3']),
+  T('es13', 12, 5, 'De compras: Preise und este/ese', 'Zahlen ab 100, Preise, im Geschäft einkaufen und zeigen, welches Ding du meinst (este, ese, aquel).', ['es8', 'es2']),
+  T('es20', 13, 5, 'Comparar: más que, menos que, el más', 'Vergleichen und das Beste, Größte, Schnellste benennen: más … que, tan … como, el más, mejor, peor.', ['es13']),
+  T('es9', 14, 6, 'Mi día: reflexive Verben', 'Den Tagesablauf erzählen: levantarse, ducharse, acostarse und die kleinen Wörter me, te, se.', ['es6', 'es7']),
+  T('es15', 15, 6, 'Lo que he hecho: pretérito perfecto', 'Erzählen, was heute oder gerade passiert ist: haber + Partizip (he hablado, he comido, he escrito).', ['es9', 'es10']),
+  T('es19', 16, 6, 'Las vacaciones: ir a + Infinitiv', 'Reisen und Urlaub, Pläne machen: voy a viajar, vamos a comer; Verkehrsmittel und Unterkünfte.', ['es12', 'es15']),
+  T('es11', 17, 8, 'Quiero, puedo, prefiero: Wünsche und Möglichkeiten', 'Etwas wollen, können und lieber mögen: querer, poder, preferir mit Infinitiv; Vorschläge machen.', ['es10']),
+  T('es14', 18, 9, 'El tiempo y las estaciones', 'Wetter und Jahreszeiten: hace sol, llueve, nieva; ser, estar und hay richtig einsetzen.', ['es6']),
+  T('es16', 19, 9, 'Ayer: pretérito indefinido (regelmäßig)', 'Abgeschlossene Handlungen in der Vergangenheit: hablé, comí, viví und Zeitangaben wie ayer, el año pasado.', ['es15']),
+  T('es17', 20, 9, 'Indefinido: ser, ir, hacer und Co.', 'Die wichtigsten unregelmäßigen Formen des Indefinido: fui, hice, tuve, estuve, dije.', ['es16']),
+  T('es21', 21, 10, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
+  T('es22', 22, 10, 'Indefinido o imperfecto?', 'Zwei Vergangenheitszeiten unterscheiden: Was geschah (Indefinido), wie war es (Imperfecto)?', ['es21']),
+  T('es23', 23, 10, 'El imperativo: Befehle und Ratschläge', 'Bitten, Anweisungen und Ratschläge: habla, come, escribe, no hables, haz, ven, pon.', ['es18']),
+  T('es24', 24, 10, 'El futuro y el condicional', 'Das Futuro (hablaré) für Pläne und Vermutungen, das Condicional (hablaría) für höfliche Bitten und Wünsche.', ['es19']),
+  T('es25', 25, 10, 'El subjuntivo: ein erster Einblick', 'Wünsche, Gefühle und Zweifel mit que + Subjuntivo: quiero que vengas, espero que sí, es posible que.', ['es23', 'es24']),
+  T('es26', 26, 10, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14', 'es23'])
 ];
+/* Hinweis auf die passende Stelle im Buch (nur Lektion und Seite) */
+const CAMINOS = { es0: 'Lektion 1, S. 8', es1: 'Lektion 2 A, S. 22', es2: 'Lektion 2 C, S. 22', es3: 'Lektion 2 und 7, S. 22', es5: 'Lektion 2 C und 3 A', es4: 'Lektion 2 B und 3, S. 40', es7: 'Lektion 3, S. 40', es12: 'Lektion 3 B und C, S. 40',
+  es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
+  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es14: 'Lektion 9 B, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166' };
+THEMEN.forEach(t => { t.caminos = CAMINOS[t.id] || ''; });
 const BY = Object.fromEntries(THEMEN.map(t => [t.id, t]));
 const verfuegbar = t => !!(t && t.pool && t.pool.length);
 
