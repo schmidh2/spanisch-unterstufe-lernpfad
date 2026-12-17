@@ -5726,7 +5726,7 @@ function gewaehlteStimme() {
 }
 const TEMPO_NORMAL = 0.9, TEMPO_LANGSAM = 0.55;
 function sprich(text, langsam) {
-  if (!hatSynth) return false;
+  if (!hatSynth || text === undefined || text === null || String(text).trim() === '') return false;
   ttsLaden();
   const v = gewaehlteStimme();
   if (!v) { ttsHinweis(); return false; }
@@ -5758,7 +5758,8 @@ function sprechKnoepfe(text, klein) {
 /* Lautsprecher-Knöpfe im Text (data-sp) */
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button.spk');
-  if (b) sprich(b.dataset.sp, !!b.dataset.slow);
+  /* nur Knöpfe mit data-sp: Knöpfe mit eigenem onclick (Tabellen, Trainer) sprechen schon selbst, sonst käme „undefined“ */
+  if (b && b.dataset.sp !== undefined) sprich(b.dataset.sp, !!b.dataset.slow);
 });
 
 /* ==========================================================================
