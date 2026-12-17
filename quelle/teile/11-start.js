@@ -8,6 +8,7 @@ function route() {
   const s0 = seg[0], s1 = seg[1];
   if (s0 === 'thema') return view(() => themaPage(s1));
   if (s0 === 'ueben') return view(() => ueben(s1));
+  if (s0 === 'spiel') return view(() => spielPage(s1));
   if (s0 === 'vokabeln') return view(() => s1 === 'ueben' ? vokUeben(q) : vokabelnPage());
   if (s0 === 'konjugieren') return view(() => s1 === 'ueben' ? konjUeben() : konjugierenPage());
   if (s0 === 'eltern') return view(() => s1 === 'abfrage' ? elternAbfrage(q) : s1 === 'aussprache' ? ausspracheSeite() : elternPage());
