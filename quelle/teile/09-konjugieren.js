@@ -17,9 +17,9 @@ function formHtml(v, i) {
 }
 function konjTabelle(v) {
   return h('div', { class: 'tablewrap' }, h('table', { class: 'reg konj' },
-    h('caption', null, h('strong', { lang: 'es' }, v.inf), ' = ' + v.de + ` · ${v.zeit}` + (v.zeit === 'Presente' && ENDUNGEN[v.typ] ? ` (regelmäßig, Endung -${v.typ})` : v.typ === 'rückbezüglich' ? ' (rückbezüglich: das kleine Wort davor gehört dazu)' : v.typ === 'regelmäßig' ? ' (regelmäßig gebildet)' : ' (unregelmäßig: diese Formen musst du lernen)')),
+    h('caption', null, h('strong', { lang: 'es' }, v.inf), ' = ' + v.de + ` · ${v.zeit}` + (['Indefinido', 'Imperfecto', 'Subjuntivo'].includes(v.zeit) ? ' (die deutsche Spalte ist nur eine Orientierung, das Deutsche hat keine genaue Entsprechung)' : '') + (v.zeit === 'Presente' && ENDUNGEN[v.typ] ? ` (regelmäßig, Endung -${v.typ})` : v.typ === 'rückbezüglich' ? ' (rückbezüglich: das kleine Wort davor gehört dazu)' : v.typ === 'regelmäßig' ? ' (regelmäßig gebildet)' : ' (unregelmäßig: diese Formen musst du lernen)')),
     h('tr', null, h('th', null, 'Person'), h('th', null, 'Form'), h('th', null, 'Deutsch'), h('th', { 'aria-label': 'Vorlesen' }, '🔊')),
-    PERSONEN.map((pe, i) => h('tr', null, h('td', { lang: 'es' }, pe), h('td', { lang: 'es', class: 'form', html: formHtml(v, i) }), h('td', null, PERS_DE[i]),
+    PERSONEN.map((pe, i) => h('tr', null, h('td', { lang: 'es' }, pe), h('td', { lang: 'es', class: 'form', html: formHtml(v, i) }), h('td', null, (deutscheFormen(v) || PERS_DE)[i]),
       h('td', null, h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + PERS_KURZ[i] + ' ' + v.formen[i], onclick: () => sprich((v.typ === 'rückbezüglich' ? '' : PERS_KURZ[i] + ' ') + v.formen[i]) }, '🔊'))))));
 }
 
@@ -119,7 +119,7 @@ async function konjUeben() {
       h('div', { class: 'bar' }, h('span', { style: `width:${(Math.min(i, summe) / summe) * 100}%` })),
       h('div', { class: 'ex' },
         h('p', { class: 'ex-frage' }, v.zeit === 'Presente' ? 'Welche Form ist richtig?' : 'Welche Form ist richtig? Zeit: ' + v.zeit),
-        h('p', { class: 'vok-frage' }, h('span', { lang: 'es' }, PERSONEN[p]), ' + ', h('span', { lang: 'es' }, v.inf), h('span', { class: 'small' }, ` (${PERS_DE[p]} · ${v.de} · ${v.zeit})`)),
+        h('p', { class: 'vok-frage' }, h('span', { lang: 'es' }, PERSONEN[p]), ' + ', h('span', { lang: 'es' }, v.inf), h('span', { class: 'small' }, ` (${(deutscheFormen(v) || PERS_DE)[p]} · ${v.zeit})`)),
         f.inp, f.leiste, fb),
       hint, h('div', { class: 'btnrow' }, btn));
     if (window.matchMedia('(hover:hover)').matches) f.inp.focus();

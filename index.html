@@ -583,6 +583,62 @@ const VERBEN = [
   { inf: "ver", de: "sehen", typ: "unregelmäßig", zeit: "Plusquamperfekt", ab: "es57", formen: ["había visto", "habías visto", "había visto", "habíamos visto", "habíais visto", "habían visto"], bsp: ["Antes del sábado yo había visto esa película.", "Antes del sábado tú habías visto esa película.", "Antes del sábado ella había visto esa película.", "Antes del sábado nosotros habíamos visto esa película.", "Antes del sábado vosotros habíais visto esa película.", "Antes del sábado ellos habían visto esa película."] },
   { inf: "escribir", de: "schreiben", typ: "unregelmäßig", zeit: "Plusquamperfekt", ab: "es57", formen: ["había escrito", "habías escrito", "había escrito", "habíamos escrito", "habíais escrito", "habían escrito"], bsp: ["Antes de llamar yo había escrito una carta.", "Antes de llamar tú habías escrito una carta.", "Antes de llamar ella había escrito una carta.", "Antes de llamar nosotros habíamos escrito una carta.", "Antes de llamar vosotros habíais escrito una carta.", "Antes de llamar ellos habían escrito una carta."] }
 ];
+/* Deutsche Entsprechung der Verbformen (für die Spalte „Deutsch“ in den Verbtabellen).
+   pres = Präsens ohne Pronomen, prat = Präteritum, part = Partizip II, aux = haben / sein, inf = Infinitiv (für „werde sprechen“). */
+const PRON_DE = ['ich', 'du', 'er / sie / Sie', 'wir', 'ihr', 'sie / Sie'];
+const AUX_DE = { haben: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'], sein: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'] };
+const AUX_PLUSQ = { haben: ['hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten'], sein: ['war', 'warst', 'war', 'waren', 'wart', 'waren'] };
+const WERDEN = ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'], WUERDE = ['würde', 'würdest', 'würde', 'würden', 'würdet', 'würden'];
+const DE_VERB = {
+  ser: { pres: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], prat: ['war', 'warst', 'war', 'waren', 'wart', 'waren'], inf: 'sein' },
+  estar: { pres: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], prat: ['war', 'warst', 'war', 'waren', 'wart', 'waren'], inf: 'sein' },
+  llamarse: { pres: ['heiße', 'heißt', 'heißt', 'heißen', 'heißt', 'heißen'] },
+  tener: { pres: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'], prat: ['hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten'], inf: 'haben' },
+  hablar: { pres: ['spreche', 'sprichst', 'spricht', 'sprechen', 'sprecht', 'sprechen'], prat: ['sprach', 'sprachst', 'sprach', 'sprachen', 'spracht', 'sprachen'], part: 'gesprochen', aux: 'haben', inf: 'sprechen' },
+  estudiar: { pres: ['studiere', 'studierst', 'studiert', 'studieren', 'studiert', 'studieren'] },
+  trabajar: { pres: ['arbeite', 'arbeitest', 'arbeitet', 'arbeiten', 'arbeitet', 'arbeiten'] },
+  bailar: { pres: ['tanze', 'tanzt', 'tanzt', 'tanzen', 'tanzt', 'tanzen'] },
+  comer: { pres: ['esse', 'isst', 'isst', 'essen', 'esst', 'essen'], prat: ['aß', 'aßt', 'aß', 'aßen', 'aßt', 'aßen'], part: 'gegessen', aux: 'haben', inf: 'essen' },
+  beber: { pres: ['trinke', 'trinkst', 'trinkt', 'trinken', 'trinkt', 'trinken'] },
+  aprender: { pres: ['lerne', 'lernst', 'lernt', 'lernen', 'lernt', 'lernen'] },
+  leer: { pres: ['lese', 'liest', 'liest', 'lesen', 'lest', 'lesen'] },
+  vivir: { pres: ['wohne', 'wohnst', 'wohnt', 'wohnen', 'wohnt', 'wohnen'], prat: ['wohnte', 'wohntest', 'wohnte', 'wohnten', 'wohntet', 'wohnten'], part: 'gewohnt', aux: 'haben', inf: 'wohnen' },
+  escribir: { pres: ['schreibe', 'schreibst', 'schreibt', 'schreiben', 'schreibt', 'schreiben'], part: 'geschrieben', aux: 'haben', inf: 'schreiben' },
+  abrir: { pres: ['öffne', 'öffnest', 'öffnet', 'öffnen', 'öffnet', 'öffnen'] },
+  ir: { pres: ['gehe', 'gehst', 'geht', 'gehen', 'geht', 'gehen'], prat: ['ging', 'gingst', 'ging', 'gingen', 'gingt', 'gingen'], part: 'gegangen', aux: 'sein', inf: 'gehen' },
+  hacer: { pres: ['mache', 'machst', 'macht', 'machen', 'macht', 'machen'], prat: ['machte', 'machtest', 'machte', 'machten', 'machtet', 'machten'], part: 'gemacht', aux: 'haben', inf: 'machen' },
+  llevar: { pres: ['trage', 'trägst', 'trägt', 'tragen', 'tragt', 'tragen'] },
+  levantarse: { pres: ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'] },
+  ducharse: { pres: ['dusche mich', 'duschst dich', 'duscht sich', 'duschen uns', 'duscht euch', 'duschen sich'] },
+  acostarse: { pres: ['gehe ins Bett', 'gehst ins Bett', 'geht ins Bett', 'gehen ins Bett', 'geht ins Bett', 'gehen ins Bett'] },
+  querer: { pres: ['will', 'willst', 'will', 'wollen', 'wollt', 'wollen'] },
+  poder: { pres: ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], inf: 'können' },
+  preferir: { pres: ['mag lieber', 'magst lieber', 'mag lieber', 'mögen lieber', 'mögt lieber', 'mögen lieber'] },
+  empezar: { pres: ['beginne', 'beginnst', 'beginnt', 'beginnen', 'beginnt', 'beginnen'] },
+  dormir: { pres: ['schlafe', 'schläfst', 'schläft', 'schlafen', 'schlaft', 'schlafen'] },
+  salir: { pres: ['gehe aus', 'gehst aus', 'geht aus', 'gehen aus', 'geht aus', 'gehen aus'] },
+  venir: { pres: ['komme', 'kommst', 'kommt', 'kommen', 'kommt', 'kommen'] },
+  ver: { pres: ['sehe', 'siehst', 'sieht', 'sehen', 'seht', 'sehen'], prat: ['sah', 'sahst', 'sah', 'sahen', 'saht', 'sahen'], part: 'gesehen', aux: 'haben', inf: 'sehen' },
+  poner: { pres: ['stelle', 'stellst', 'stellt', 'stellen', 'stellt', 'stellen'] },
+  decir: { pres: ['sage', 'sagst', 'sagt', 'sagen', 'sagt', 'sagen'], prat: ['sagte', 'sagtest', 'sagte', 'sagten', 'sagtet', 'sagten'] },
+  'ser / ir': { pres: ['bin / gehe', 'bist / gehst', 'ist / geht', 'sind / gehen', 'seid / geht', 'sind / gehen'], prat: ['war / ging', 'warst / gingst', 'war / ging', 'waren / gingen', 'wart / gingt', 'waren / gingen'] }
+};
+/* Liefert sechs deutsche Formen mit Pronomen („ich spreche“) oder null, wenn die Daten fehlen. */
+function deutscheFormen(v) {
+  const d = DE_VERB[v.inf]; if (!d) return null;
+  const mit = (i, t) => PRON_DE[i] + ' ' + t;
+  const alle = f => { const r = [0, 1, 2, 3, 4, 5].map(f); return r.every(x => x && !/undefined/.test(x)) ? r : null; };
+  switch (v.zeit) {
+    case 'Presente': return alle(i => d.pres && mit(i, d.pres[i]));
+    case 'Perfecto': return alle(i => d.part && d.aux && mit(i, AUX_DE[d.aux][i] + ' ' + d.part));
+    case 'Plusquamperfekt': return alle(i => d.part && d.aux && mit(i, AUX_PLUSQ[d.aux][i] + ' ' + d.part));
+    case 'Indefinido': case 'Imperfecto': return alle(i => d.prat && mit(i, d.prat[i]));
+    case 'Futuro': return alle(i => d.inf && mit(i, WERDEN[i] + ' ' + d.inf));
+    case 'Condicional': return alle(i => d.inf && mit(i, WUERDE[i] + ' ' + d.inf));
+    case 'Subjuntivo': return alle(i => d.pres && 'dass ' + mit(i, d.pres[i]));
+  }
+  return null;
+}
 /* id: eindeutiger Schlüssel (Präsens = Infinitiv, damit gespeicherter Fortschritt gültig bleibt) */
 const ZEITEN = ['Presente', 'Perfecto', 'Indefinido', 'Imperfecto', 'Plusquamperfekt', 'Futuro', 'Condicional', 'Subjuntivo'];
 VERBEN.forEach(v => { v.zeit = v.zeit || 'Presente'; v.id = v.zeit === 'Presente' ? v.inf : v.inf + '|' + v.zeit; });
@@ -6590,9 +6646,9 @@ function formHtml(v, i) {
 }
 function konjTabelle(v) {
   return h('div', { class: 'tablewrap' }, h('table', { class: 'reg konj' },
-    h('caption', null, h('strong', { lang: 'es' }, v.inf), ' = ' + v.de + ` · ${v.zeit}` + (v.zeit === 'Presente' && ENDUNGEN[v.typ] ? ` (regelmäßig, Endung -${v.typ})` : v.typ === 'rückbezüglich' ? ' (rückbezüglich: das kleine Wort davor gehört dazu)' : v.typ === 'regelmäßig' ? ' (regelmäßig gebildet)' : ' (unregelmäßig: diese Formen musst du lernen)')),
+    h('caption', null, h('strong', { lang: 'es' }, v.inf), ' = ' + v.de + ` · ${v.zeit}` + (['Indefinido', 'Imperfecto', 'Subjuntivo'].includes(v.zeit) ? ' (die deutsche Spalte ist nur eine Orientierung, das Deutsche hat keine genaue Entsprechung)' : '') + (v.zeit === 'Presente' && ENDUNGEN[v.typ] ? ` (regelmäßig, Endung -${v.typ})` : v.typ === 'rückbezüglich' ? ' (rückbezüglich: das kleine Wort davor gehört dazu)' : v.typ === 'regelmäßig' ? ' (regelmäßig gebildet)' : ' (unregelmäßig: diese Formen musst du lernen)')),
     h('tr', null, h('th', null, 'Person'), h('th', null, 'Form'), h('th', null, 'Deutsch'), h('th', { 'aria-label': 'Vorlesen' }, '🔊')),
-    PERSONEN.map((pe, i) => h('tr', null, h('td', { lang: 'es' }, pe), h('td', { lang: 'es', class: 'form', html: formHtml(v, i) }), h('td', null, PERS_DE[i]),
+    PERSONEN.map((pe, i) => h('tr', null, h('td', { lang: 'es' }, pe), h('td', { lang: 'es', class: 'form', html: formHtml(v, i) }), h('td', null, (deutscheFormen(v) || PERS_DE)[i]),
       h('td', null, h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + PERS_KURZ[i] + ' ' + v.formen[i], onclick: () => sprich((v.typ === 'rückbezüglich' ? '' : PERS_KURZ[i] + ' ') + v.formen[i]) }, '🔊'))))));
 }
 
@@ -6692,7 +6748,7 @@ async function konjUeben() {
       h('div', { class: 'bar' }, h('span', { style: `width:${(Math.min(i, summe) / summe) * 100}%` })),
       h('div', { class: 'ex' },
         h('p', { class: 'ex-frage' }, v.zeit === 'Presente' ? 'Welche Form ist richtig?' : 'Welche Form ist richtig? Zeit: ' + v.zeit),
-        h('p', { class: 'vok-frage' }, h('span', { lang: 'es' }, PERSONEN[p]), ' + ', h('span', { lang: 'es' }, v.inf), h('span', { class: 'small' }, ` (${PERS_DE[p]} · ${v.de} · ${v.zeit})`)),
+        h('p', { class: 'vok-frage' }, h('span', { lang: 'es' }, PERSONEN[p]), ' + ', h('span', { lang: 'es' }, v.inf), h('span', { class: 'small' }, ` (${(deutscheFormen(v) || PERS_DE)[p]} · ${v.zeit})`)),
         f.inp, f.leiste, fb),
       hint, h('div', { class: 'btnrow' }, btn));
     if (window.matchMedia('(hover:hover)').matches) f.inp.focus();

@@ -37,10 +37,10 @@ const codeB = teileB.map(f => kopf('teile/' + f) + lies('teile', f)).join('\n');
 const fehler = [];
 const ctx = vm.createContext({});
 const probe = codeA + '\n' + codeM + `
-globalThis.__R = { THEMEN, BY, VERBEN, pruefeAntwort, alternativen, grundform };`;
+globalThis.__R = { THEMEN, BY, VERBEN, pruefeAntwort, alternativen, grundform, deutscheFormen };`;
 try { vm.runInContext(probe, ctx, { filename: 'teile+module' }); }
 catch (e) { console.error('Fehler beim Ausführen von Daten und Modulen:\n', e.stack.split('\n').slice(0, 6).join('\n')); process.exit(1); }
-const { THEMEN, VERBEN, pruefeAntwort, alternativen } = ctx.__R;
+const { THEMEN, VERBEN, pruefeAntwort, alternativen, deutscheFormen } = ctx.__R;
 
 let aufgaben = 0, karten = 0;
 const TYPEN = {};
@@ -88,6 +88,7 @@ for (const t of THEMEN) {
   aufgaben += t.pool.length;
 }
 for (const v of VERBEN) {
+  if (!deutscheFormen(v)) fehler.push(`Verb ${v.inf} (${v.zeit}): deutsche Formen fehlen in DE_VERB`);
   if (v.formen.length !== 6 || v.bsp.length !== 6) fehler.push(`Verb ${v.inf}: 6 Formen und 6 Beispielsätze nötig`);
   v.formen.forEach((f, i) => { if (!v.bsp[i] || !v.bsp[i].toLowerCase().includes(f.toLowerCase().replace(/^(me|te|se|nos|os) /, ''))) fehler.push(`Verb ${v.inf}: Beispielsatz ${i + 1} enthält die Form „${f}“ nicht`); });
 }
