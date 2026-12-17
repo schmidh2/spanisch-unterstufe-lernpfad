@@ -45,7 +45,7 @@ function konjugierenPage() {
   zeigeTab(aktiv); zeigeSel.value = aktiv;
   app.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, '← Zurück zum Lernpfad')),
     h('div', { class: 'titelblock' }, h('h1', null, 'Konjugieren'),
-      h('p', { class: 'lead' }, 'Verbformen lernen und trainieren: Präsens und die Zeiten aus den Kapiteln (Perfecto, Indefinido, Imperfecto, Futuro, Condicional, Subjuntivo), mit vosotros wie in Spanien. Fehlt nur ein Akzent, heißt es „fast richtig“.')),
+      h('p', { class: 'lead' }, 'Verbformen lernen und trainieren: Präsens und die Zeiten aus den Kapiteln (Perfecto, Indefinido, Imperfecto, Plusquamperfekt, Futuro, Condicional, Subjuntivo), mit vosotros wie in Spanien. Fehlt nur ein Akzent, heißt es „fast richtig“.')),
     h('section', { class: 'card' }, h('h2', null, 'Tabelle ansehen'),
       h('div', { class: 'field' }, h('label', null, 'Verb'), zeigeSel), tabBox),
     h('section', { class: 'card' }, h('h2', null, 'Die regelmäßigen Endungen'),
