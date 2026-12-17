@@ -1,6 +1,6 @@
 # Spanisch-Lernpfad Unterstufe – Projektnotizen
 
-Selbstlern-Seite für Schüler:innen der Spanisch-Unterstufe (1. bis 4. Lernjahr, 4 Wochenstunden, Lehrbuch „Caminos“ Band 1), erstellt von Mag. Harald Schmidt (Gymnasium Sacré Coeur Pressbaum, privates, nichtkommerzielles Angebot). Eltern ohne Spanischkenntnisse sollen beim Üben und Abfragen helfen können (Eltern-Modus). Das Projekt ist **völlig getrennt** von den Projekten Deutsch-Lernpfad, Digitale Grundbildung und Textsortenatlas (nichts dort ändern, nichts gemeinsam bauen).
+Selbstlern-Seite für Schüler:innen der Spanisch-Unterstufe (1. und 2. Lernjahr, 4 Wochenstunden, Lehrbuch „Caminos Austria“ Band 1 und Band 2), erstellt von Mag. Harald Schmidt (Gymnasium Sacré Coeur Pressbaum, privates, nichtkommerzielles Angebot). Eltern ohne Spanischkenntnisse sollen beim Üben und Abfragen helfen können (Eltern-Modus). Das Projekt ist **völlig getrennt** von den Projekten Deutsch-Lernpfad, Digitale Grundbildung und Textsortenatlas (nichts dort ändern, nichts gemeinsam bauen).
 
 ## Wichtig vorab
 - **Fachliche Prüfung:** Alle Inhalte (Erklärungen, Beispiele, Übungen, Aussprachehinweise, Verbformen) sind von Claude erstellt und **müssen vor dem Einsatz von einer Spanisch-Lehrkraft fachlich geprüft werden** (Kolleg:innen, die Spanisch unterrichten). Prüfpunkte, bei denen ich mir besonders eine Rückmeldung wünsche: siehe „Prüfliste für die Spanisch-Lehrkraft“.
@@ -9,7 +9,7 @@ Selbstlern-Seite für Schüler:innen der Spanisch-Unterstufe (1. bis 4. Lernjahr
 - **Reihenfolge:** (älterer Hinweis, jetzt erledigt: die Reihenfolge folgt dem Buch.)  Das Inhaltsverzeichnis des Buchs lag beim Bau noch nicht vor (die Lehrkraft schickt ein Foto). Die sechs Kapitel (Aussprache, Begrüßen/ser/llamarse, Zahlen/tener, Familie/Artikel/Plural/Adjektive, Schule/-ar-Verben/hay/estar, gustar/-er-/-ir-Verben/ir/hacer) folgen einem gängigen Aufbau des ersten Lernjahrs. Nach dem Foto: Reihenfolge, Titel und `caminos`-Feld (Hinweis auf die Buchlektion) in `quelle/teile/01-daten.js` anpassen, fehlende Themen als neue Kapitel ergänzen.
 
 ## Festlegungen der Lehrkraft (Dezember 2026)
-- 1. Lernjahr, Band 1 von „Caminos“; Lernen am **iPad und am Computer**.
+- Band 1 (1. Lernjahr) und Band 2 (2. Lernjahr) von „Caminos Austria“; Lernen am **iPad und am Computer**.
 - **Öffentlich** über GitHub Pages, **ohne Passwort**. Deshalb gibt es hier **keine Verschlüsselung und keine Freigabe-Codes** (anders als beim Deutsch-Lernpfad). Die Kapitel stehen im Klartext in `index.html`.
 - Ein GitHub-Repo wird **erst nach Rückfrage** angelegt und die Seite **erst nach Rückfrage** veröffentlicht. Bis dahin nur lokales Git.
 
@@ -88,3 +88,12 @@ Eingebettete Schriften · Kontrast mindestens 4,5 : 1 (Gelbtöne als Text `#6F4A
 - Fachliche Prüfung durch eine Spanisch-Lehrkraft; Test am echten iPad.
 - GitHub-Repo und GitHub Pages: **erst nach Rückfrage** der Lehrkraft.
 - Mögliche Erweiterungen: nos/os/les bei gustar, Zusatzspiele, Druckansicht der Abfragekarten, Imperativ im Trainer.
+
+## Stand 17.12.2026: Band 2 (zweites Lernjahr) ergänzt
+- **64 Kapitel (es0 bis es63)**, 1517 Aufgaben, 1213 Abfragekarten, 71 Verbtabellen. Band 1 = Lektionen 1 bis 9 (`LERNJAHRE` 1 bis 9), **Band 2 = Unidades 1 bis 9 (`LERNJAHRE` 11 bis 19)**. Die Startseite trennt beides mit den Überschriften „Band 1 · erstes Lernjahr“ und „Band 2 · zweites Lernjahr“ (`.bandtitel`).
+- **Quelle der Band-2-Reihenfolge:** Die Unidades und ihre Grammatik- und Wortschatz-Schwerpunkte stammen aus der öffentlich abrufbaren Jahresplanung des Verlags (Vorschlag zu „Caminos Austria 2“, HAK) sowie den Themenkreisen für die mündliche Reifeprüfung. Das **echte Inhaltsverzeichnis von Band 2 und die Buchseiten liegen nicht vor**: Das `caminos`-Feld nennt daher nur „Band 2, Unidad N“, keine Seiten. Wenn die Lehrkraft ein Foto des Inhaltsverzeichnisses schickt: Reihenfolge und Titel prüfen, ggf. Kapitel umstellen.
+- **Die „Rincón profesional“-Abschnitte (A, B, C: Büro, Firma, Beschwerdebrief im Beruf) und die „Evalúa tus competencias“-Seiten sind absichtlich nicht nachgebaut**, weil sie berufsbezogen (BHS) sind. Die Themen Arbeit, Bewerbung und Beschwerde stehen aber in es49 und es52.
+- Die früheren Kapitel „Danach“ wurden in Band 2 einsortiert: es21 und es22 (Imperfecto) in Unidad 1, es26 und es23 (Körper, Imperativ) in Unidad 3, es24 (Futuro und Condicional) in Unidad 6, es25 (Subjuntivo) in Unidad 8. Neu sind es40 bis es63 (24 Kapitel).
+- Neu im Trainer: Plusquamperfekt (`zeit: "Plusquamperfekt"`, 6 Verben). `ZEITEN` in `01-daten.js` enthält die neue Zeit.
+- **Geprüft:** `node bauen.mjs` (bestanden), Skript über alle 598 neuen Aufgaben (alle Lücken-Lösungen werden als richtig gewertet, keine doppelten Optionen oder Sortierteile, Zuordnungsindizes gültig, Klick-Wörter ohne Satzzeichen), Startseite und alle Kapitel- und Übungsrouten bei 375 px ohne Überlauf und ohne Konsolenfehler. **Nicht geprüft:** jede Aufgabe einzeln im Browser durchgespielt, Test am echten iPad, fachliche Prüfung durch eine Spanisch-Lehrkraft.
+- **Prüfpunkte für die Lehrkraft in Band 2:** Wohnungsanzeige (el piso, el salón, la habitación), Präpositionen und betonte Possessiva (es41), -ísimo und desde / hace / desde hace (es43), Verbgruppen (es45), ir / venir („¡Voy!“), Fragewörter und Condicional (es47), Pronomenkombination und `se lo` (es48), verneinter Imperativ (es50), Partizip als Adjektiv (es51), por / para (es53), Indefinitpronomen (es56), Plusquamperfekt (es57), Wünsche mit Subjuntivo und `ojalá` (es58), Konnektoren und `aunque` (es59), Feste (Fakten zu Nochevieja, Reyes, Fallas, Día de los Muertos in es60), Ausrufe und regionale Unterschiede (¡Vale! in Spanien, es62), falsche Freunde (es63). Der Wortschatz ist eigener Grundwortschatz und deckt sich vermutlich nicht mit dem Buch.

@@ -1,6 +1,6 @@
 # Spanisch-Lernpfad Unterstufe
 
-Selbstlern-Seite für Spanisch (Unterstufe, 1. bis 4. Lernjahr, 27 Kapitel) mit eigenen, erfundenen Inhalten, Hör-Aufgaben (Vorlesen am Gerät), Vokabeltrainer, Konjugationstrainer und Eltern-Modus. Läuft als eine einzige HTML-Datei ohne externe Anfragen.
+Selbstlern-Seite für Spanisch (Unterstufe, passend zu „Caminos Austria“ Band 1 und Band 2, 64 Kapitel) mit eigenen, erfundenen Inhalten, Hör-Aufgaben (Vorlesen am Gerät), Vokabeltrainer, Konjugationstrainer und Eltern-Modus. Läuft als eine einzige HTML-Datei ohne externe Anfragen.
 
 - Bauen: `node bauen.mjs` erzeugt `index.html`
 - Nur prüfen: `node bauen.mjs --pruefen`
