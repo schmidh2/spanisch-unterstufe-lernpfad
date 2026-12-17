@@ -3,8 +3,8 @@
    Themenstruktur, Kurzschreibweisen für Aufgaben, Verben.
    ========================================================================== */
 
-/* Reihenfolge nach „Caminos Austria“, Band 1 (9 Lektionen); danach weiterführende Themen. Alle Texte sind eigene.
-   `jahr` ist die Lektionsnummer (10 = über Band 1 hinaus). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
+/* Reihenfolge nach „Caminos Austria“: Band 1 (Lektionen 1 bis 9), Band 2 (Unidades 1 bis 9 = Nummern 11 bis 19). Alle Texte sind eigene.
+   `jahr` ist die Lektionsnummer (11 bis 19 = Band 2, Unidad 1 bis 9). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
 const LERNJAHRE = {
   1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Fragewörter, Zahlen 0 bis 10, Berufe.' },
   2: { titel: 'Lektion 2 · Encuentros', frage: 'Sich vorstellen, Herkunft, Verben, Zahlen, Familie.' },
@@ -15,7 +15,15 @@ const LERNJAHRE = {
   7: { titel: 'Lektion 7 · Relaciones personales', frage: 'Familie und Menschen beschreiben.' },
   8: { titel: 'Lektion 8 · Tiempo libre', frage: 'Freizeit, sich verabreden, Gerundio, Karten kaufen, saber und poder.' },
   9: { titel: 'Lektion 9 · De viaje', frage: 'Reisen, Hotel, Wetter, Himmelsrichtungen, Erlebtes erzählen.' },
-  10: { titel: 'Danach: über Band 1 hinaus', frage: 'Weiterführende Themen: Imperfecto, Imperativ, Zukunft, Subjuntivo, Gesundheit.' }
+  11: { titel: 'Unidad 1 · Vivir, antes y hoy', frage: 'Wohnen und Möbel, Wohnungsanzeigen, Präpositionen, früher und heute (Imperfecto und Indefinido).' },
+  12: { titel: 'Unidad 2 · Recuerdos de la infancia', frage: 'Kindheitserinnerungen, Märchen und Spiele, „sehr, sehr“ mit -ísimo, desde / hace.' },
+  13: { titel: 'Unidad 3 · Estar en forma', frage: 'Körper und Gesundheit, Ratschläge mit dem Imperativ, gesund essen, Verbgruppen wie tener que.' },
+  14: { titel: 'Unidad 4 · De fiesta', frage: 'Feste und Einladungen, Glückwünsche, Geschenke, ir / venir, Vorschläge mit dem Condicional.' },
+  15: { titel: 'Unidad 5 · ¡No hay problema!', frage: 'Probleme lösen und reklamieren, Sprachreise, Krankheit, verneinter Imperativ, Partizip als Adjektiv.' },
+  16: { titel: 'Unidad 6 · ¡Mucho trabajo!', frage: 'Arbeit und Praktikum, Zukunft (Futuro), por und para, Computer und soziale Netzwerke.' },
+  17: { titel: 'Unidad 7 · Nuevos horizontes', frage: 'Reisen und Migration, alguien / nadie / algo, das Plusquamperfekt.' },
+  18: { titel: 'Unidad 8 · ¡Que lo pases bien!', frage: 'Feste und Bräuche, Wünsche mit dem Subjuntivo, Konnektoren.' },
+  19: { titel: 'Unidad 9 · Nos entendemos bien', frage: 'Sprachen und Länder, mismo, Ausrufe, Indikativ oder Subjuntivo, Missverständnisse zwischen Kulturen.' }
 };
 const T = (id, nr, jahr, titel, kurz, voraus) => ({ id, nr, jahr, titel, kurz, voraus: voraus || [], caminos: '' });
 const THEMEN = [
@@ -53,17 +61,45 @@ const THEMEN = [
   T('es39', 0, 9, '¿Qué tiempo hace? Himmelsrichtungen und Urlaubserlebnisse', 'Himmelsrichtungen, Wetterbericht und vom Urlaub erzählen: Zeitmarker für Perfecto und Indefinido.', ['es14', 'es15']),
   T('es16', 19, 9, 'Ayer: pretérito indefinido (regelmäßig)', 'Abgeschlossene Handlungen in der Vergangenheit: hablé, comí, viví und Zeitangaben wie ayer, el año pasado.', ['es15']),
   T('es17', 20, 9, 'Indefinido: ser, ir, hacer und Co.', 'Die wichtigsten unregelmäßigen Formen des Indefinido: fui, hice, tuve, estuve, dije.', ['es16']),
-  T('es21', 21, 10, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
-  T('es22', 22, 10, 'Indefinido o imperfecto?', 'Zwei Vergangenheitszeiten unterscheiden: Was geschah (Indefinido), wie war es (Imperfecto)?', ['es21']),
-  T('es23', 23, 10, 'El imperativo: Befehle und Ratschläge', 'Bitten, Anweisungen und Ratschläge: habla, come, escribe, no hables, haz, ven, pon.', ['es18']),
-  T('es24', 24, 10, 'El futuro y el condicional', 'Das Futuro (hablaré) für Pläne und Vermutungen, das Condicional (hablaría) für höfliche Bitten und Wünsche.', ['es19']),
-  T('es25', 25, 10, 'El subjuntivo: ein erster Einblick', 'Wünsche, Gefühle und Zweifel mit que + Subjuntivo: quiero que vengas, espero que sí, es posible que.', ['es23', 'es24']),
-  T('es26', 26, 10, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14', 'es23'])
+  /* Band 2 */
+  T('es40', 0, 11, 'Mi casa y mi barrio: Wohnen, Möbel, Anzeige', 'Wohnungen und Möbel beschreiben, eine Wohnungsanzeige verstehen und schreiben, sich nach einer Wohnung erkundigen.', ['es7']),
+  T('es41', 0, 11, 'Preposiciones: a, en, de, desde, hasta, entre', 'Die wichtigsten Präpositionen sicher einsetzen, mit Ort, Zeit und Richtung, und die betonten Possessivwörter (el mío).', ['es40', 'es33']),
+  T('es21', 0, 11, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
+  T('es22', 0, 11, 'Indefinido o imperfecto?', 'Zwei Vergangenheitszeiten unterscheiden: Was geschah (Indefinido), wie war es (Imperfecto)?', ['es21']),
+  T('es42', 0, 12, 'Cuando éramos pequeños: Märchen, Spiele, Kindheit', 'Von der Kindheit erzählen: Spiele, Märchen und Erinnerungen mit Imperfecto und Indefinido, dazu Erzählwörter wie un día, de repente.', ['es22']),
+  T('es43', 0, 12, 'Riquísimo: -ísimo, desde, hace, desde hace', 'Das absolute „sehr“ (grandísimo, riquísimo) und Zeitangaben: Seit wann? Wie lange schon? Vor wie langer Zeit?', ['es42']),
+  T('es26', 0, 13, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14']),
+  T('es23', 0, 13, 'El imperativo: Befehle und Ratschläge', 'Bitten, Anweisungen und Ratschläge: habla, come, escribe, no hables, haz, ven, pon.', ['es18', 'es26']),
+  T('es44', 0, 13, 'Come bien, vive bien: Ernährung und Fitness', 'Gesund essen und sich fit halten: Ernährung, Sport, Gewohnheiten, Adverbien auf -mente und ein Blogeintrag.', ['es28', 'es23']),
+  T('es45', 0, 13, 'Tengo que, acabo de: Verbgruppen', 'Verb plus Infinitiv oder Gerundio: tener que, hay que, deber, acabar de, volver a, empezar a, seguir, estar a punto de.', ['es36', 'es44']),
+  T('es46', 0, 14, 'De fiesta: Feste, Einladungen, Glückwünsche', 'Feste feiern, einladen, annehmen und absagen, gratulieren, Geschenke überreichen und darauf reagieren.', ['es35']),
+  T('es47', 0, 14, '¿Vienes o voy? ir, venir, Fragewörter, Condicional', 'ir und venir unterscheiden, alle Fragewörter, Vorschläge und höfliche Wünsche mit dem Condicional.', ['es46', 'es12']),
+  T('es48', 0, 14, 'Se lo doy: Pronomen kombinieren', 'Das direkte und das indirekte Pronomen zusammen: se lo doy, te lo regalo, me lo trae.', ['es18', 'es46']),
+  T('es49', 0, 15, 'Hay un problema: Probleme und Beschwerden', 'Probleme beschreiben, sich beschweren und darauf reagieren, Sprachreise und Ferien mit Pannen.', ['es46']),
+  T('es50', 0, 15, 'No te preocupes: Krankheit, verneinter Imperativ', 'Beschwerden beschreiben, Medikamente und Ratschläge, der verneinte Imperativ (no comas, no te levantes).', ['es23', 'es26']),
+  T('es51', 0, 15, 'Está roto, está cerrado: Partizip als Adjektiv', 'Das Partizip als Eigenschaftswort (abierto, roto, cansado) und Zustände beschreiben: estar + Partizip.', ['es15', 'es49']),
+  T('es52', 0, 16, 'Mucho trabajo: Beruf, Praktikum, Bewerbung', 'Stellenanzeige, Praktikum, Lebenslauf und Bewerbungsschreiben in einfachen Worten.', ['es27', 'es51']),
+  T('es24', 0, 16, 'El futuro y el condicional', 'Das Futuro (hablaré) für Pläne und Vermutungen, das Condicional (hablaría) für höfliche Bitten und Wünsche.', ['es19', 'es47']),
+  T('es53', 0, 16, 'Por o para? Zwei kleine Wörter', 'por und para unterscheiden: Grund, Zweck, Zeit, Weg, Empfänger.', ['es52']),
+  T('es54', 0, 16, 'Internet y redes: Computer, Netzwerke, Neuigkeiten', 'Computer, Internet und soziale Netzwerke: Wortschatz, sicher im Netz, Ratschläge und Meinung.', ['es52', 'es24']),
+  T('es55', 0, 17, 'Nuevos horizontes: Reisen und Migration', 'Reisen, Pilgern, Migration und Gründe, ein Land zu verlassen oder zu besuchen, Erfahrungen in der Fremde.', ['es38', 'es17']),
+  T('es56', 0, 17, 'Alguien, nadie, algo, nada: Indefinitpronomen', 'Unbestimmte Wörter: alguien, nadie, algo, nada, alguno, ninguno, todo, cada, otro.', ['es55']),
+  T('es57', 0, 17, 'Ya había salido: Plusquamperfekt', 'Das Plusquamperfekt (había + Partizip): etwas, das schon vorher passiert war.', ['es15', 'es22']),
+  T('es25', 0, 18, 'El subjuntivo: ein erster Einblick', 'Wünsche, Gefühle und Zweifel mit que + Subjuntivo: quiero que vengas, espero que sí, es posible que.', ['es23', 'es24']),
+  T('es58', 0, 18, '¡Que lo pases bien! Wünsche mit dem Subjuntivo', 'Gute Wünsche und Grüße: ¡Que lo pases bien!, ¡Ojalá!, Wünsche zu Festen und für andere.', ['es25', 'es46']),
+  T('es59', 0, 18, 'Sin embargo, por eso: Konnektoren', 'Sätze verbinden: pero, sin embargo, por eso, además, aunque, así que, porque, cuando, mientras.', ['es22', 'es25']),
+  T('es60', 0, 18, 'Fiestas y tradiciones: Año Nuevo, Reyes, Navidad', 'Feste und Bräuche in Spanien und Lateinamerika vergleichen und kurz davon erzählen.', ['es58', 'es59']),
+  T('es61', 0, 19, 'Hablamos español: Sprachen, Länder, Nationalitäten', 'Länder, Nationalitäten und Sprachen der spanischsprachigen Welt, Sprachen lernen, Spanglish.', ['es60']),
+  T('es62', 0, 19, '¡Vaya! ¡Anda! Ausrufe und mismo', 'Kleine Wörter, die jeder in Spanien sagt: Ausrufe (¡Vaya!, ¡Anda!, ¡Ojalá!) und mismo / mismos.', ['es61']),
+  T('es63', 0, 19, 'Creo que o no creo que? Indikativ oder Subjuntivo', 'Meinung und Zweifel: creo que + Indikativ, no creo que + Subjuntivo, und Missverständnisse zwischen Kulturen.', ['es25', 'es62'])
 ];
-/* Hinweis auf die passende Stelle im Buch (nur Lektion und Seite) */
+/* Hinweis auf die passende Stelle im Buch (nur Lektion bzw. Unidad und Seite) */
 const CAMINOS = { es0: 'Lektion 1 A, S. 8', es27: 'Lektion 1 B und C, S. 8', es1: 'Lektion 2 A, S. 22', es2: 'Lektion 2 C, S. 22', es3: 'Lektion 2 und 7, S. 22', es5: 'Lektion 2 C und 3 A', es4: 'Lektion 2 B und 3, S. 40', es7: 'Lektion 3, S. 40', es12: 'Lektion 3 B und C, S. 40',
   es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es28: 'Lektion 4 A, S. 62', es31: 'Lektion 6 A, S. 102', es32: 'Lektion 7 A, S. 126', es33: 'Lektion 7 B, S. 126', es34: 'Lektion 7 C, S. 126', es29: 'Lektion 4 B, S. 62', es30: 'Lektion 5 B, S. 84', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
-  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es35: 'Lektion 8 A, S. 148', es36: 'Lektion 8 B, S. 148', es14: 'Lektion 9 B, S. 166', es37: 'Lektion 8 C, S. 148', es38: 'Lektion 9 A, S. 166', es39: 'Lektion 9 B und C, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166' };
+  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es35: 'Lektion 8 A, S. 148', es36: 'Lektion 8 B, S. 148', es14: 'Lektion 9 B, S. 166', es37: 'Lektion 8 C, S. 148', es38: 'Lektion 9 A, S. 166', es39: 'Lektion 9 B und C, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166',
+  es40: 'Band 2, Unidad 1', es41: 'Band 2, Unidad 1', es21: 'Band 2, Unidad 1 und 2', es22: 'Band 2, Unidad 1 und 2', es42: 'Band 2, Unidad 2', es43: 'Band 2, Unidad 2', es26: 'Band 2, Unidad 3', es23: 'Band 2, Unidad 3 und 5', es44: 'Band 2, Unidad 3', es45: 'Band 2, Unidad 3',
+  es46: 'Band 2, Unidad 4', es47: 'Band 2, Unidad 4', es48: 'Band 2, Unidad 4', es49: 'Band 2, Unidad 5', es50: 'Band 2, Unidad 5', es51: 'Band 2, Unidad 5', es52: 'Band 2, Unidad 6', es24: 'Band 2, Unidad 4 und 6', es53: 'Band 2, Unidad 6', es54: 'Band 2, Unidad 6',
+  es55: 'Band 2, Unidad 7', es56: 'Band 2, Unidad 7', es57: 'Band 2, Unidad 7', es25: 'Band 2, Unidad 8', es58: 'Band 2, Unidad 8', es59: 'Band 2, Unidad 8', es60: 'Band 2, Unidad 8', es61: 'Band 2, Unidad 9', es62: 'Band 2, Unidad 9', es63: 'Band 2, Unidad 9' };
 THEMEN.forEach((t, i) => { t.nr = i; t.caminos = CAMINOS[t.id] || ''; });
 const BY = Object.fromEntries(THEMEN.map(t => [t.id, t]));
 const verfuegbar = t => !!(t && t.pool && t.pool.length);

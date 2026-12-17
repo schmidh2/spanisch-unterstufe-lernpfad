@@ -90,6 +90,7 @@
   .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;align-items:start}
   .lane{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:var(--radius);padding:18px 16px 8px;box-shadow:var(--shadow);scroll-margin-top:84px}
   .lane h2{color:var(--acc);margin-bottom:.1em;display:flex;align-items:center;gap:14px;font-size:clamp(1.25rem,4.5vw,1.6rem)}
+  .lanes>h2.bandtitel{grid-column:1/-1;margin:.6em 0 0;padding:.3em .6em;background:var(--accent-strong);color:#fff;border-radius:8px;font-size:clamp(1.15rem,4vw,1.4rem)}
   .lane h2::after,.abschnitt>h2::after{content:"";flex:1 1 40px;min-width:24px;height:5px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .lane-q{color:var(--ink-soft);margin-bottom:16px}
   .pfad{list-style:none;margin:0;padding:0;position:relative}

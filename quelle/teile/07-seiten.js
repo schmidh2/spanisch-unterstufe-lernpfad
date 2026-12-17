@@ -16,7 +16,7 @@ function home() {
   const fact = (n, d) => h('div', { class: 'fact' }, h('span', { class: 'n' }, n), h('span', { class: 'd' }, d));
   app.append(h('section', { class: 'hero' }, h('div', { class: 'hero-grid' },
     h('div', null,
-      h('p', { class: 'eyebrow' }, 'Spanisch · Unterstufe · passend zu Caminos Austria, Band 1'),
+      h('p', { class: 'eyebrow' }, 'Spanisch · Unterstufe · passend zu Caminos Austria, Band 1 und 2'),
       h('h1', null, 'Dein Weg durch Spanisch'),
       h('p', { class: 'lead' }, 'Üben, hören, schreiben: Jedes Kapitel hat Erklärungen und Aufgaben, du kannst dir alles vorlesen lassen, und mit dem Vokabeltrainer lernst du deine Wörter aus dem Buch.'),
       emp ? h('p', { style: 'margin-top:20px' }, h('a', { class: 'btn', href: '#/thema/' + emp.id }, 'Weiter mit: ' + emp.titel)) : null),
@@ -57,8 +57,12 @@ function home() {
     });
     return h('section', { class: 'lane', id: 'jahr-' + jahr }, h('h2', null, LERNJAHRE[jahr].titel), h('p', { class: 'lane-q' }, LERNJAHRE[jahr].frage), list, LERNJAHRE[jahr].bald ? h('p', { class: 'small bald' }, LERNJAHRE[jahr].bald) : null);
   };
-  app.append(h('p', { class: 'small' }, 'Die Reihenfolge folgt den Lektionen von Caminos Austria, Band 1. Eigene Texte und Übungen, nichts aus dem Buch.'),
-    h('div', { class: 'lanes' }, Object.keys(LERNJAHRE).map(j => jahrNode(+j))));
+  app.append(h('p', { class: 'small' }, 'Die Reihenfolge folgt den Lektionen von Caminos Austria, Band 1 und Band 2. Eigene Texte und Übungen, nichts aus dem Buch.'),
+    h('div', { class: 'lanes' }, Object.keys(LERNJAHRE).flatMap(j => {
+      const k = jahrNode(+j);
+      return +j === 1 ? [h('h2', { class: 'bandtitel' }, 'Band 1 · erstes Lernjahr'), k]
+        : +j === 11 ? [h('h2', { class: 'bandtitel' }, 'Band 2 · zweites Lernjahr'), k] : [k];
+    })));
 }
 
 /* Kapitelseite -------------------------------------------------------------------- */

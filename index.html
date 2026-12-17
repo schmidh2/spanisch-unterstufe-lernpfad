@@ -108,6 +108,7 @@
   .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;align-items:start}
   .lane{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:var(--radius);padding:18px 16px 8px;box-shadow:var(--shadow);scroll-margin-top:84px}
   .lane h2{color:var(--acc);margin-bottom:.1em;display:flex;align-items:center;gap:14px;font-size:clamp(1.25rem,4.5vw,1.6rem)}
+  .lanes>h2.bandtitel{grid-column:1/-1;margin:.6em 0 0;padding:.3em .6em;background:var(--accent-strong);color:#fff;border-radius:8px;font-size:clamp(1.15rem,4vw,1.4rem)}
   .lane h2::after,.abschnitt>h2::after{content:"";flex:1 1 40px;min-width:24px;height:5px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .lane-q{color:var(--ink-soft);margin-bottom:16px}
   .pfad{list-style:none;margin:0;padding:0;position:relative}
@@ -376,8 +377,8 @@
    Themenstruktur, Kurzschreibweisen für Aufgaben, Verben.
    ========================================================================== */
 
-/* Reihenfolge nach „Caminos Austria“, Band 1 (9 Lektionen); danach weiterführende Themen. Alle Texte sind eigene.
-   `jahr` ist die Lektionsnummer (10 = über Band 1 hinaus). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
+/* Reihenfolge nach „Caminos Austria“: Band 1 (Lektionen 1 bis 9), Band 2 (Unidades 1 bis 9 = Nummern 11 bis 19). Alle Texte sind eigene.
+   `jahr` ist die Lektionsnummer (11 bis 19 = Band 2, Unidad 1 bis 9). `caminos` ist nur ein Hinweis auf die passende Buchstelle. */
 const LERNJAHRE = {
   1: { titel: 'Lektion 1 · El mundo del español', frage: 'Erste Wörter, Aussprache, Fragewörter, Zahlen 0 bis 10, Berufe.' },
   2: { titel: 'Lektion 2 · Encuentros', frage: 'Sich vorstellen, Herkunft, Verben, Zahlen, Familie.' },
@@ -388,7 +389,15 @@ const LERNJAHRE = {
   7: { titel: 'Lektion 7 · Relaciones personales', frage: 'Familie und Menschen beschreiben.' },
   8: { titel: 'Lektion 8 · Tiempo libre', frage: 'Freizeit, sich verabreden, Gerundio, Karten kaufen, saber und poder.' },
   9: { titel: 'Lektion 9 · De viaje', frage: 'Reisen, Hotel, Wetter, Himmelsrichtungen, Erlebtes erzählen.' },
-  10: { titel: 'Danach: über Band 1 hinaus', frage: 'Weiterführende Themen: Imperfecto, Imperativ, Zukunft, Subjuntivo, Gesundheit.' }
+  11: { titel: 'Unidad 1 · Vivir, antes y hoy', frage: 'Wohnen und Möbel, Wohnungsanzeigen, Präpositionen, früher und heute (Imperfecto und Indefinido).' },
+  12: { titel: 'Unidad 2 · Recuerdos de la infancia', frage: 'Kindheitserinnerungen, Märchen und Spiele, „sehr, sehr“ mit -ísimo, desde / hace.' },
+  13: { titel: 'Unidad 3 · Estar en forma', frage: 'Körper und Gesundheit, Ratschläge mit dem Imperativ, gesund essen, Verbgruppen wie tener que.' },
+  14: { titel: 'Unidad 4 · De fiesta', frage: 'Feste und Einladungen, Glückwünsche, Geschenke, ir / venir, Vorschläge mit dem Condicional.' },
+  15: { titel: 'Unidad 5 · ¡No hay problema!', frage: 'Probleme lösen und reklamieren, Sprachreise, Krankheit, verneinter Imperativ, Partizip als Adjektiv.' },
+  16: { titel: 'Unidad 6 · ¡Mucho trabajo!', frage: 'Arbeit und Praktikum, Zukunft (Futuro), por und para, Computer und soziale Netzwerke.' },
+  17: { titel: 'Unidad 7 · Nuevos horizontes', frage: 'Reisen und Migration, alguien / nadie / algo, das Plusquamperfekt.' },
+  18: { titel: 'Unidad 8 · ¡Que lo pases bien!', frage: 'Feste und Bräuche, Wünsche mit dem Subjuntivo, Konnektoren.' },
+  19: { titel: 'Unidad 9 · Nos entendemos bien', frage: 'Sprachen und Länder, mismo, Ausrufe, Indikativ oder Subjuntivo, Missverständnisse zwischen Kulturen.' }
 };
 const T = (id, nr, jahr, titel, kurz, voraus) => ({ id, nr, jahr, titel, kurz, voraus: voraus || [], caminos: '' });
 const THEMEN = [
@@ -426,17 +435,45 @@ const THEMEN = [
   T('es39', 0, 9, '¿Qué tiempo hace? Himmelsrichtungen und Urlaubserlebnisse', 'Himmelsrichtungen, Wetterbericht und vom Urlaub erzählen: Zeitmarker für Perfecto und Indefinido.', ['es14', 'es15']),
   T('es16', 19, 9, 'Ayer: pretérito indefinido (regelmäßig)', 'Abgeschlossene Handlungen in der Vergangenheit: hablé, comí, viví und Zeitangaben wie ayer, el año pasado.', ['es15']),
   T('es17', 20, 9, 'Indefinido: ser, ir, hacer und Co.', 'Die wichtigsten unregelmäßigen Formen des Indefinido: fui, hice, tuve, estuve, dije.', ['es16']),
-  T('es21', 21, 10, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
-  T('es22', 22, 10, 'Indefinido o imperfecto?', 'Zwei Vergangenheitszeiten unterscheiden: Was geschah (Indefinido), wie war es (Imperfecto)?', ['es21']),
-  T('es23', 23, 10, 'El imperativo: Befehle und Ratschläge', 'Bitten, Anweisungen und Ratschläge: habla, come, escribe, no hables, haz, ven, pon.', ['es18']),
-  T('es24', 24, 10, 'El futuro y el condicional', 'Das Futuro (hablaré) für Pläne und Vermutungen, das Condicional (hablaría) für höfliche Bitten und Wünsche.', ['es19']),
-  T('es25', 25, 10, 'El subjuntivo: ein erster Einblick', 'Wünsche, Gefühle und Zweifel mit que + Subjuntivo: quiero que vengas, espero que sí, es posible que.', ['es23', 'es24']),
-  T('es26', 26, 10, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14', 'es23'])
+  /* Band 2 */
+  T('es40', 0, 11, 'Mi casa y mi barrio: Wohnen, Möbel, Anzeige', 'Wohnungen und Möbel beschreiben, eine Wohnungsanzeige verstehen und schreiben, sich nach einer Wohnung erkundigen.', ['es7']),
+  T('es41', 0, 11, 'Preposiciones: a, en, de, desde, hasta, entre', 'Die wichtigsten Präpositionen sicher einsetzen, mit Ort, Zeit und Richtung, und die betonten Possessivwörter (el mío).', ['es40', 'es33']),
+  T('es21', 0, 11, 'Cuando era niño: pretérito imperfecto', 'Gewohnheiten und Beschreibungen in der Vergangenheit: hablaba, comía, era, iba.', ['es17']),
+  T('es22', 0, 11, 'Indefinido o imperfecto?', 'Zwei Vergangenheitszeiten unterscheiden: Was geschah (Indefinido), wie war es (Imperfecto)?', ['es21']),
+  T('es42', 0, 12, 'Cuando éramos pequeños: Märchen, Spiele, Kindheit', 'Von der Kindheit erzählen: Spiele, Märchen und Erinnerungen mit Imperfecto und Indefinido, dazu Erzählwörter wie un día, de repente.', ['es22']),
+  T('es43', 0, 12, 'Riquísimo: -ísimo, desde, hace, desde hace', 'Das absolute „sehr“ (grandísimo, riquísimo) und Zeitangaben: Seit wann? Wie lange schon? Vor wie langer Zeit?', ['es42']),
+  T('es26', 0, 13, 'Salud y cuerpo', 'Beim Arzt, Körperteile und Beschwerden: me duele, tener que, deber, mejor + Infinitiv.', ['es14']),
+  T('es23', 0, 13, 'El imperativo: Befehle und Ratschläge', 'Bitten, Anweisungen und Ratschläge: habla, come, escribe, no hables, haz, ven, pon.', ['es18', 'es26']),
+  T('es44', 0, 13, 'Come bien, vive bien: Ernährung und Fitness', 'Gesund essen und sich fit halten: Ernährung, Sport, Gewohnheiten, Adverbien auf -mente und ein Blogeintrag.', ['es28', 'es23']),
+  T('es45', 0, 13, 'Tengo que, acabo de: Verbgruppen', 'Verb plus Infinitiv oder Gerundio: tener que, hay que, deber, acabar de, volver a, empezar a, seguir, estar a punto de.', ['es36', 'es44']),
+  T('es46', 0, 14, 'De fiesta: Feste, Einladungen, Glückwünsche', 'Feste feiern, einladen, annehmen und absagen, gratulieren, Geschenke überreichen und darauf reagieren.', ['es35']),
+  T('es47', 0, 14, '¿Vienes o voy? ir, venir, Fragewörter, Condicional', 'ir und venir unterscheiden, alle Fragewörter, Vorschläge und höfliche Wünsche mit dem Condicional.', ['es46', 'es12']),
+  T('es48', 0, 14, 'Se lo doy: Pronomen kombinieren', 'Das direkte und das indirekte Pronomen zusammen: se lo doy, te lo regalo, me lo trae.', ['es18', 'es46']),
+  T('es49', 0, 15, 'Hay un problema: Probleme und Beschwerden', 'Probleme beschreiben, sich beschweren und darauf reagieren, Sprachreise und Ferien mit Pannen.', ['es46']),
+  T('es50', 0, 15, 'No te preocupes: Krankheit, verneinter Imperativ', 'Beschwerden beschreiben, Medikamente und Ratschläge, der verneinte Imperativ (no comas, no te levantes).', ['es23', 'es26']),
+  T('es51', 0, 15, 'Está roto, está cerrado: Partizip als Adjektiv', 'Das Partizip als Eigenschaftswort (abierto, roto, cansado) und Zustände beschreiben: estar + Partizip.', ['es15', 'es49']),
+  T('es52', 0, 16, 'Mucho trabajo: Beruf, Praktikum, Bewerbung', 'Stellenanzeige, Praktikum, Lebenslauf und Bewerbungsschreiben in einfachen Worten.', ['es27', 'es51']),
+  T('es24', 0, 16, 'El futuro y el condicional', 'Das Futuro (hablaré) für Pläne und Vermutungen, das Condicional (hablaría) für höfliche Bitten und Wünsche.', ['es19', 'es47']),
+  T('es53', 0, 16, 'Por o para? Zwei kleine Wörter', 'por und para unterscheiden: Grund, Zweck, Zeit, Weg, Empfänger.', ['es52']),
+  T('es54', 0, 16, 'Internet y redes: Computer, Netzwerke, Neuigkeiten', 'Computer, Internet und soziale Netzwerke: Wortschatz, sicher im Netz, Ratschläge und Meinung.', ['es52', 'es24']),
+  T('es55', 0, 17, 'Nuevos horizontes: Reisen und Migration', 'Reisen, Pilgern, Migration und Gründe, ein Land zu verlassen oder zu besuchen, Erfahrungen in der Fremde.', ['es38', 'es17']),
+  T('es56', 0, 17, 'Alguien, nadie, algo, nada: Indefinitpronomen', 'Unbestimmte Wörter: alguien, nadie, algo, nada, alguno, ninguno, todo, cada, otro.', ['es55']),
+  T('es57', 0, 17, 'Ya había salido: Plusquamperfekt', 'Das Plusquamperfekt (había + Partizip): etwas, das schon vorher passiert war.', ['es15', 'es22']),
+  T('es25', 0, 18, 'El subjuntivo: ein erster Einblick', 'Wünsche, Gefühle und Zweifel mit que + Subjuntivo: quiero que vengas, espero que sí, es posible que.', ['es23', 'es24']),
+  T('es58', 0, 18, '¡Que lo pases bien! Wünsche mit dem Subjuntivo', 'Gute Wünsche und Grüße: ¡Que lo pases bien!, ¡Ojalá!, Wünsche zu Festen und für andere.', ['es25', 'es46']),
+  T('es59', 0, 18, 'Sin embargo, por eso: Konnektoren', 'Sätze verbinden: pero, sin embargo, por eso, además, aunque, así que, porque, cuando, mientras.', ['es22', 'es25']),
+  T('es60', 0, 18, 'Fiestas y tradiciones: Año Nuevo, Reyes, Navidad', 'Feste und Bräuche in Spanien und Lateinamerika vergleichen und kurz davon erzählen.', ['es58', 'es59']),
+  T('es61', 0, 19, 'Hablamos español: Sprachen, Länder, Nationalitäten', 'Länder, Nationalitäten und Sprachen der spanischsprachigen Welt, Sprachen lernen, Spanglish.', ['es60']),
+  T('es62', 0, 19, '¡Vaya! ¡Anda! Ausrufe und mismo', 'Kleine Wörter, die jeder in Spanien sagt: Ausrufe (¡Vaya!, ¡Anda!, ¡Ojalá!) und mismo / mismos.', ['es61']),
+  T('es63', 0, 19, 'Creo que o no creo que? Indikativ oder Subjuntivo', 'Meinung und Zweifel: creo que + Indikativ, no creo que + Subjuntivo, und Missverständnisse zwischen Kulturen.', ['es25', 'es62'])
 ];
-/* Hinweis auf die passende Stelle im Buch (nur Lektion und Seite) */
+/* Hinweis auf die passende Stelle im Buch (nur Lektion bzw. Unidad und Seite) */
 const CAMINOS = { es0: 'Lektion 1 A, S. 8', es27: 'Lektion 1 B und C, S. 8', es1: 'Lektion 2 A, S. 22', es2: 'Lektion 2 C, S. 22', es3: 'Lektion 2 und 7, S. 22', es5: 'Lektion 2 C und 3 A', es4: 'Lektion 2 B und 3, S. 40', es7: 'Lektion 3, S. 40', es12: 'Lektion 3 B und C, S. 40',
   es10: 'Lektion 4, S. 62', es6: 'Lektion 4 C und 9, S. 62', es18: 'Lektion 4 A, S. 62', es28: 'Lektion 4 A, S. 62', es31: 'Lektion 6 A, S. 102', es32: 'Lektion 7 A, S. 126', es33: 'Lektion 7 B, S. 126', es34: 'Lektion 7 C, S. 126', es29: 'Lektion 4 B, S. 62', es30: 'Lektion 5 B, S. 84', es8: 'Lektion 5 A, S. 84', es13: 'Lektion 3 B und 5, S. 84', es20: 'Lektion 5 C, S. 84',
-  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es35: 'Lektion 8 A, S. 148', es36: 'Lektion 8 B, S. 148', es14: 'Lektion 9 B, S. 166', es37: 'Lektion 8 C, S. 148', es38: 'Lektion 9 A, S. 166', es39: 'Lektion 9 B und C, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166' };
+  es9: 'Lektion 6 A, S. 102', es15: 'Lektion 6 B, S. 102', es19: 'Lektion 6 C, S. 102', es11: 'Lektion 8 A, S. 148', es35: 'Lektion 8 A, S. 148', es36: 'Lektion 8 B, S. 148', es14: 'Lektion 9 B, S. 166', es37: 'Lektion 8 C, S. 148', es38: 'Lektion 9 A, S. 166', es39: 'Lektion 9 B und C, S. 166', es16: 'Lektion 9 C, S. 166', es17: 'Lektion 9 C, S. 166',
+  es40: 'Band 2, Unidad 1', es41: 'Band 2, Unidad 1', es21: 'Band 2, Unidad 1 und 2', es22: 'Band 2, Unidad 1 und 2', es42: 'Band 2, Unidad 2', es43: 'Band 2, Unidad 2', es26: 'Band 2, Unidad 3', es23: 'Band 2, Unidad 3 und 5', es44: 'Band 2, Unidad 3', es45: 'Band 2, Unidad 3',
+  es46: 'Band 2, Unidad 4', es47: 'Band 2, Unidad 4', es48: 'Band 2, Unidad 4', es49: 'Band 2, Unidad 5', es50: 'Band 2, Unidad 5', es51: 'Band 2, Unidad 5', es52: 'Band 2, Unidad 6', es24: 'Band 2, Unidad 4 und 6', es53: 'Band 2, Unidad 6', es54: 'Band 2, Unidad 6',
+  es55: 'Band 2, Unidad 7', es56: 'Band 2, Unidad 7', es57: 'Band 2, Unidad 7', es25: 'Band 2, Unidad 8', es58: 'Band 2, Unidad 8', es59: 'Band 2, Unidad 8', es60: 'Band 2, Unidad 8', es61: 'Band 2, Unidad 9', es62: 'Band 2, Unidad 9', es63: 'Band 2, Unidad 9' };
 THEMEN.forEach((t, i) => { t.nr = i; t.caminos = CAMINOS[t.id] || ''; });
 const BY = Object.fromEntries(THEMEN.map(t => [t.id, t]));
 const verfuegbar = t => !!(t && t.pool && t.pool.length);
@@ -3309,6 +3346,779 @@ Object.assign(THEMEN.find(t => t.id === 'es4'), {
 }
 
 {
+/* ===== module/es40.js ===== */
+/* Kapitel 40 (Band 2, Unidad 1): Mi casa y mi barrio – Wohnen, Möbel, Wohnungsanzeige. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es40'), {
+  inhalt: [
+    { h: 'Wohnen: Haus, Wohnung, Nachbarschaft', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('el piso'), 'die Wohnung (Spanien)', V('la casa'), 'das Haus'],
+        [V('el edificio'), 'das Gebäude', V('la planta'), 'das Stockwerk'],
+        [V('el ascensor'), 'der Aufzug', V('la escalera'), 'die Treppe'],
+        [V('el balcón'), 'der Balkon', V('la terraza'), 'die Terrasse'],
+        [V('el jardín'), 'der Garten', V('el garaje'), 'die Garage'],
+        [V('el barrio'), 'das Viertel', V('el vecino / la vecina'), 'der Nachbar / die Nachbarin']
+      ])}
+      <p>${V('Vivo en un piso en la tercera planta.')} · ${V('Mi barrio es tranquilo.')} · ${V('Hay un parque cerca de mi casa.')}</p>` },
+    { h: 'Möbel und Geräte', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('el sofá'), 'das Sofa', V('el armario'), 'der Schrank'],
+        [V('la estantería'), 'das Regal', V('el escritorio'), 'der Schreibtisch'],
+        [V('la lámpara'), 'die Lampe', V('la alfombra'), 'der Teppich'],
+        [V('la cortina'), 'der Vorhang', V('el espejo'), 'der Spiegel'],
+        [V('el frigorífico'), 'der Kühlschrank', V('la lavadora'), 'die Waschmaschine']
+      ])}
+      <p>Ist ein Zimmer eingerichtet, sagst du ${V('amueblado')}, ist es leer, ${V('sin amueblar')}.</p>` },
+    { h: 'Eine Wohnungsanzeige verstehen', html: `
+      <p class="es">${V('Se alquila piso luminoso y tranquilo. 80 metros cuadrados, 3 habitaciones, 2 baños, salón con balcón. Cerca del metro. Amueblado. Alquiler: 750 euros al mes.')}</p>
+      ${tab(['Spanisch', 'Deutsch'], [
+        [V('se alquila / se vende'), 'zu vermieten / zu verkaufen'], [V('el alquiler'), 'die Miete'], [V('metros cuadrados (m²)'), 'Quadratmeter'],
+        [V('la habitación'), 'das Zimmer (meist: Schlafzimmer)'], [V('el salón'), 'das Wohnzimmer'], [V('luminoso / tranquilo / céntrico'), 'hell / ruhig / zentral'],
+        [V('ruidoso'), 'laut'], [V('al mes'), 'pro Monat']
+      ])}
+      <p><b>Achtung:</b> ${V('la habitación')} heißt in Anzeigen meist <i>Schlafzimmer</i>. Das Wohnzimmer heißt ${V('el salón')} (oder ${V('el cuarto de estar')}).</p>` },
+    { h: 'Sich nach einer Wohnung erkundigen', html: `
+      ${tab(['Spanisch', 'Deutsch'], [
+        [V('Buenos días, llamo por el anuncio del piso.'), 'Guten Tag, ich rufe wegen der Wohnungsanzeige an.'],
+        [V('¿Cuántas habitaciones tiene?'), 'Wie viele Zimmer hat sie?'],
+        [V('¿Está amueblado?'), 'Ist sie möbliert?'],
+        [V('¿Cuánto es el alquiler?'), 'Wie hoch ist die Miete?'],
+        [V('¿Hay ascensor?'), 'Gibt es einen Aufzug?'],
+        [V('¿Cuándo puedo ver el piso?'), 'Wann kann ich die Wohnung ansehen?'],
+        [V('Está a diez minutos del metro.'), 'Sie ist zehn Minuten von der U-Bahn entfernt.']
+      ])}
+      <p>${V('alquilar')} bedeutet <b>mieten</b> und auch <b>vermieten</b>. ${V('comprar')} ist kaufen, ${V('vender')} verkaufen.</p>` }
+  ],
+  merke: `<ul>
+    <li>In Spanien: <b>el piso</b> = Wohnung, <b>la casa</b> = Haus, <b>el salón</b> = Wohnzimmer, <b>la habitación</b> = Schlafzimmer / Zimmer.</li>
+    <li><b>Se alquila</b> = zu vermieten, <b>se vende</b> = zu verkaufen. <b>el alquiler</b> = die Miete.</li>
+    <li><b>amueblado</b> = möbliert. Adjektive richten sich nach dem Nomen: <i>un piso luminoso</i>, <i>una casa luminosa</i>.</li>
+    <li>Fragen am Telefon: <b>¿Cuántas habitaciones tiene? ¿Está amueblado? ¿Cuánto es el alquiler? ¿Hay ascensor?</b></li></ul>`,
+  fehler: `<p><b>el piso</b> ist <i>die Wohnung</i>, nicht der Fußboden! Der Boden heißt ${V('el suelo')}. Und ${V('la habitación')} ist nicht das Wohnzimmer, sondern ein Zimmer, meist das Schlafzimmer. Das Wohnzimmer ist ${V('el salón')}.</p>`,
+  eltern: `<ul>
+    <li>Lesen Sie die Anzeige im Kapitel vor und fragen Sie: <i>¿Cuántas habitaciones tiene?</i> Das Kind sucht die Zahl im Text.</li>
+    <li>Fragen Sie nach der eigenen Wohnung: <i>¿Vives en un piso o en una casa?</i> – <i>Vivo en…</i></li>
+    <li>Aussprache: <i>habitación</i> (das h bleibt stumm), <i>alquiler</i> (qu = k).</li></ul>`,
+  karten: [
+    ['el piso', 'die Wohnung'], ['la casa', 'das Haus'], ['el edificio', 'das Gebäude'], ['la planta', 'das Stockwerk'], ['el ascensor', 'der Aufzug'], ['la escalera', 'die Treppe'],
+    ['el balcón', 'der Balkon'], ['la terraza', 'die Terrasse'], ['el barrio', 'das Viertel'], ['el vecino', 'der Nachbar'], ['el sofá', 'das Sofa'], ['el armario', 'der Schrank'],
+    ['la estantería', 'das Regal'], ['la alfombra', 'der Teppich'], ['la cortina', 'der Vorhang'], ['el frigorífico', 'der Kühlschrank'], ['la lavadora', 'die Waschmaschine'],
+    ['alquilar', 'mieten / vermieten'], ['el alquiler', 'die Miete'], ['amueblado', 'möbliert'], ['luminoso', 'hell'], ['tranquilo', 'ruhig'], ['el salón', 'das Wohnzimmer'], ['¿Cuántas habitaciones tiene?', 'Wie viele Zimmer hat es?']
+  ],
+  pool: [
+    A('Was ist „el piso“ in Spanien?', ['die Wohnung', 'der Boden', 'das Dach', 'das Zimmer'], 0, 'el piso = die Wohnung. Der Boden ist el suelo.'),
+    A('Wie heißt das Wohnzimmer?', ['el salón', 'la cocina', 'el baño', 'la habitación'], 0, 'el salón = Wohnzimmer.'),
+    A('Was bedeutet „Se alquila piso“?', ['Wohnung zu vermieten', 'Wohnung zu verkaufen', 'Wohnung gesucht', 'Wohnung verkauft'], 0, 'alquilar = mieten / vermieten.'),
+    A('Wie heißt „der Aufzug“?', ['el ascensor', 'la escalera', 'el balcón', 'el garaje'], 0, 'el ascensor = der Aufzug.'),
+    A('Was bedeutet „amueblado“?', ['möbliert', 'laut', 'hell', 'billig'], 0, 'amueblado = möbliert (mit Möbeln).'),
+    A('Wie fragst du nach der Miete?', ['¿Cuánto es el alquiler?', '¿Cuántas habitaciones tiene?', '¿Hay ascensor?', '¿Está amueblado?'], 0, 'alquiler = Miete.'),
+    A('Welches Adjektiv passt? „Es una casa ___.“ (hell)', ['luminosa', 'luminoso', 'luminosos', 'luminosas'], 0, 'casa ist weiblich: luminosa.'),
+    A('Was ist das Gegenteil von „tranquilo“?', ['ruidoso', 'luminoso', 'céntrico', 'amueblado'], 0, 'tranquilo = ruhig, ruidoso = laut.'),
+    L('Vivo en un ___ en la tercera planta. (Wohnung)', ['piso'], 'el piso.', 'Schreibe das Wort.'),
+    L('Mi madre ___ un piso en el centro. (alquilar, sie)', ['alquila'], 'alquilar: ella alquila.', 'Setze die Verbform ein.'),
+    L('¿Cuántas ___ tiene el piso? (Zimmer)', ['habitaciones'], 'Mehrzahl: habitaciones.', 'Schreibe das Wort.'),
+    L('El ___ es muy alto: 750 euros. (Miete)', ['alquiler'], 'el alquiler.', 'Schreibe das Wort.'),
+    L('El piso está a diez minutos ___ metro. (des / vom)', ['del'], 'de + el = del.', 'Welches Wort fehlt?'),
+    Z('Wohnung oder Möbel?', ['Wohnung / Haus', 'Möbel'], [['el balcón', 0], ['la escalera', 0], ['el sofá', 1], ['el armario', 1]], 'Balkon und Treppe gehören zum Haus, Sofa und Schrank sind Möbel.'),
+    Z('Ordne zu: Fragen an einen Vermieter.', ['Zimmer', 'Preis', 'Ausstattung'], [['¿Cuántas habitaciones tiene?', 0], ['¿Cuánto es el alquiler?', 1], ['¿Está amueblado?', 2], ['¿Hay ascensor?', 2]], 'Zimmer, Preis (alquiler) und Ausstattung (amueblado, ascensor).'),
+    K('Klicke alle Möbel an.', 'En mi salón hay un *sofá* y una *estantería* y una gran ventana', 'sofá und estantería sind Möbel.'),
+    K('Klicke die Adjektive an, die den Ort loben.', 'El piso es *luminoso* y *tranquilo* pero el garaje es pequeño', 'luminoso und tranquilo.'),
+    S('Ordne die Wörter zu einem Satz.', ['Llamo', 'por', 'el', 'anuncio', 'del', 'piso'], 'Llamo por el anuncio del piso.', true),
+    S('Ordne die Wörter zu einer Frage.', ['¿Cuánto', 'es', 'el', 'alquiler', 'al', 'mes?'], '¿Cuánto es el alquiler al mes?', true),
+    H('El piso tiene tres habitaciones y dos baños.', 'Du hörst einen Satz. Wie viele Zimmer hat die Wohnung?', ['drei', 'zwei', 'vier', 'fünf'], 0, 'tres habitaciones = drei Zimmer.'),
+    H('Se alquila piso amueblado cerca del metro.', 'Du hörst eine Anzeige. Was ist besonders?', ['möbliert und nah an der U-Bahn', 'leer und teuer', 'mit Garten', 'zu verkaufen'], 0, 'amueblado = möbliert, cerca del metro.'),
+    H('¿Cuándo puedo ver el piso?', 'Du hörst eine Frage. Was will die Person wissen?', ['wann sie die Wohnung ansehen kann', 'wie viel die Miete ist', 'ob es einen Aufzug gibt', 'wo der Bahnhof ist'], 0, 'ver el piso = die Wohnung ansehen.'),
+    D('El piso es luminoso y tranquilo.', ['El piso es luminoso y tranquilo.'], 'Die Wohnung ist hell und ruhig.'),
+    D('¿Cuánto es el alquiler?', ['¿Cuánto es el alquiler?', 'Cuánto es el alquiler?', 'Cuanto es el alquiler?'], 'Wie hoch ist die Miete?')
+  ]
+});
+
+}
+
+{
+/* ===== module/es41.js ===== */
+/* Kapitel 41 (Band 2, Unidad 1): Preposiciones – a, en, de, desde, hasta, entre, con, sin, sobre; betonte Possessivwörter. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es41'), {
+  inhalt: [
+    { h: 'a, en, de: die drei wichtigsten', html: `
+      ${tab(['Präposition', 'Bedeutung', 'Beispiel'], [
+        [V('a'), 'Richtung, Uhrzeit, Person als Objekt', V('Voy a Madrid. · A las ocho. · Veo a Marta.')],
+        [V('en'), 'Ort (in, an, auf), Verkehrsmittel, Monat', V('Estoy en casa. · Voy en tren. · En mayo.')],
+        [V('de'), 'Herkunft, Besitz, Material, Thema', V('Soy de Viena. · El libro de Ana. · Una mesa de madera.')]
+      ])}
+      <p>Merkhilfe: <b>a</b> = hin zu, <b>en</b> = drinnen / daran, <b>de</b> = von … her. Mit dem Artikel el werden daraus <b>al</b> und <b>del</b>.</p>` },
+    { h: 'Mehr Präpositionen', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Beispiel'], [
+        [V('desde'), 'seit, von … an', V('Vivo aquí desde 2020.')],
+        [V('hasta'), 'bis', V('Trabajo hasta las cinco.')],
+        [V('entre'), 'zwischen, unter', V('Mi casa está entre el parque y el colegio.')],
+        [V('con / sin'), 'mit / ohne', V('Café con leche, sin azúcar.')],
+        [V('sobre'), 'auf, über', V('El libro está sobre la mesa. · Un libro sobre España.')],
+        [V('hacia'), 'in Richtung', V('Voy hacia el centro.')],
+        [V('durante'), 'während', V('Durante el verano viajo mucho.')],
+        [V('según'), 'laut, nach', V('Según mi hermana, es un buen piso.')]
+      ])}` },
+    { h: 'Betonte Possessivwörter: mío, tuyo, suyo …', html: `
+      <p>Neben <i>mi, tu, su</i> gibt es die langen Formen, die <b>nach</b> dem Nomen oder nach <i>ser</i> stehen. Sie richten sich in Geschlecht und Zahl nach dem Nomen.</p>
+      ${tab(['Person', 'männlich', 'weiblich', 'Mehrzahl'], [
+        ['mein', V('mío'), V('mía'), V('míos / mías')], ['dein', V('tuyo'), V('tuya'), V('tuyos / tuyas')], ['sein / ihr / Ihr', V('suyo'), V('suya'), V('suyos / suyas')],
+        ['unser', V('nuestro'), V('nuestra'), V('nuestros / nuestras')], ['euer', V('vuestro'), V('vuestra'), V('vuestros / vuestras')]
+      ])}
+      <p>${V('Este libro es mío.')} · ${V('¿Es tuya esta mochila?')} · ${V('Un amigo mío vive en Sevilla.')} · ${V('Una prima suya trabaja aquí.')}</p>
+      <p>Mit Artikel ersetzt das Wort ein Nomen: ${V('Mi casa es pequeña, la tuya es grande.')} (<i>meine … deine</i>)</p>` }
+  ],
+  merke: `<ul>
+    <li><b>a</b> + el = <b>al</b>, <b>de</b> + el = <b>del</b>. Vor einer bekannten Person steht <b>a</b>: <i>Veo a Marta</i>.</li>
+    <li><b>desde</b> (seit) und <b>hasta</b> (bis) für Zeit und Ort. <b>entre</b> = zwischen, <b>sin</b> = ohne, <b>sobre</b> = auf / über.</li>
+    <li>Lange Possessiva: <b>mío/a, tuyo/a, suyo/a, nuestro/a, vuestro/a</b>. Sie stehen <b>nach</b> dem Nomen oder nach <i>ser</i>.</li>
+    <li><b>un amigo mío</b> = einer meiner Freunde. <b>el mío / la mía</b> = der / die meine (ohne Nomen).</li></ul>`,
+  fehler: `<p><s>${E('Es mi.')}</s> → ${E('Es mío.')} Nach <i>ser</i> brauchst du die lange Form. Und <s>${E('un mi amigo')}</s> → ${E('un amigo mío')} oder ${E('mi amigo')}. Beachte auch: <i>suyo</i> kann „sein“, „ihr“ oder „Ihr“ heißen; klar wird es oft nur im Zusammenhang.</p>`,
+  eltern: `<ul>
+    <li>Zeigen Sie auf Dinge im Raum und fragen Sie: <i>¿Es tuyo?</i> – <i>Sí, es mío. / No, es de papá.</i></li>
+    <li>Fragen Sie nach dem Weg im Zimmer: <i>¿Dónde está el libro?</i> – <i>Está sobre la mesa / entre … / al lado de …</i></li></ul>`,
+  karten: [
+    ['desde', 'seit / von … an'], ['hasta', 'bis'], ['entre', 'zwischen'], ['con', 'mit'], ['sin', 'ohne'], ['sobre', 'auf / über'], ['hacia', 'in Richtung'], ['durante', 'während'], ['según', 'laut / nach'],
+    ['al', 'zum (a + el)'], ['del', 'vom (de + el)'], ['mío', 'mein (nachgestellt)'], ['tuyo', 'dein (nachgestellt)'], ['suyo', 'sein / ihr / Ihr (nachgestellt)'], ['nuestro', 'unser'], ['vuestro', 'euer'],
+    ['Es mío.', 'Es gehört mir.'], ['Es tuya.', 'Es gehört dir. (weiblich)'], ['un amigo mío', 'ein Freund von mir'], ['la tuya', 'die deine'], ['Veo a Marta.', 'Ich sehe Marta.']
+  ],
+  pool: [
+    A('Welche Präposition passt? „Voy ___ Madrid.“', ['a', 'en', 'de', 'con'], 0, 'Richtung → a.'),
+    A('Welche Präposition passt? „Estoy ___ casa.“', ['en', 'a', 'de', 'hasta'], 0, 'Ort → en.'),
+    A('Welche Präposition passt? „Soy ___ Viena.“', ['de', 'a', 'en', 'sin'], 0, 'Herkunft → de.'),
+    A('Was bedeutet „hasta las cinco“?', ['bis fünf Uhr', 'ab fünf Uhr', 'um fünf Uhr', 'vor fünf Uhr'], 0, 'hasta = bis.'),
+    A('Was bedeutet „sin azúcar“?', ['ohne Zucker', 'mit Zucker', 'viel Zucker', 'wenig Zucker'], 0, 'sin = ohne.'),
+    A('Welche Form stimmt? „Esa mochila es ___.“ (meine)', ['mía', 'mío', 'mi', 'míos'], 0, 'mochila ist weiblich: mía.'),
+    A('Welche Form stimmt? „Estos libros son ___.“ (deine)', ['tuyos', 'tuyo', 'tuya', 'tu'], 0, 'libros: männlich Mehrzahl → tuyos.'),
+    A('Was heißt „un amigo mío“?', ['ein Freund von mir', 'mein einziger Freund', 'mein Freund Mío', 'meine Freunde'], 0, 'un amigo mío = einer meiner Freunde.'),
+    A('Ich gehe zum Bahnhof. „Voy ___ estación.“', ['a la', 'en la', 'de la', 'sin la'], 0, 'a la estación (Richtung).'),
+    L('Voy ___ colegio. (zum, a + el)', ['al'], 'a + el = al.', 'Welches Wort fehlt?'),
+    L('El libro es ___ mi hermana. (von)', ['de'], 'de = von (Besitz).', 'Welches Wort fehlt?'),
+    L('Vivo aquí ___ 2021. (seit)', ['desde'], 'desde = seit.', 'Welches Wort fehlt?'),
+    L('Este bolígrafo es ___ . (meiner)', ['mío', 'mio'], 'bolígrafo ist männlich: mío.', 'Schreibe das Wort.'),
+    L('Mi casa es pequeña, la ___ es grande. (deine)', ['tuya'], 'la casa → la tuya.', 'Schreibe das Wort.'),
+    Z('a, en oder de?', ['a', 'en', 'de'], [['Voy ___ Granada.', 0], ['Vivo ___ Granada.', 1], ['Soy ___ Granada.', 2], ['Estoy ___ casa.', 1]], 'Richtung a, Ort en, Herkunft de.'),
+    Z('Welche Form passt zum Nomen?', ['mío', 'mía', 'míos', 'mías'], [['el libro', 0], ['la mochila', 1], ['los zapatos', 2], ['las llaves', 3]], 'Die lange Form richtet sich nach dem Nomen.'),
+    K('Klicke alle Präpositionen an.', 'Vivo *en* un piso *entre* el parque y el colegio', 'en und entre.'),
+    K('Klicke die langen Possessivwörter an.', 'La mochila *tuya* es azul y la *mía* es verde', 'tuya und mía.'),
+    S('Ordne die Wörter zu einem Satz.', ['Esta', 'mochila', 'es', 'mía'], 'Esta mochila es mía.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Estudio', 'desde', 'octubre', 'hasta', 'junio'], 'Estudio desde octubre hasta junio.', true),
+    H('Este libro es mío.', 'Du hörst einen Satz. Wem gehört das Buch?', ['mir', 'dir', 'ihr', 'uns'], 0, 'mío = mein.'),
+    H('El parque está entre mi casa y el colegio.', 'Du hörst einen Satz. Wo liegt der Park?', ['zwischen Haus und Schule', 'hinter der Schule', 'vor dem Haus', 'neben dem Haus'], 0, 'entre = zwischen.'),
+    H('¿Es tuya esta mochila?', 'Du hörst eine Frage. Was will die Person wissen?', ['ob der Rucksack dir gehört', 'wie viel er kostet', 'wo der Rucksack ist', 'von wem du ihn hast'], 0, 'tuya = dein.'),
+    D('Voy al colegio en bicicleta.', ['Voy al colegio en bicicleta.'], 'Ich fahre mit dem Fahrrad zur Schule.'),
+    D('Este libro es mío.', ['Este libro es mío.', 'Este libro es mio.'], 'Dieses Buch gehört mir.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es42.js ===== */
+/* Kapitel 42 (Band 2, Unidad 2): Cuando éramos pequeños – Kindheit, Spiele, Märchen, Erzählwörter. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es42'), {
+  inhalt: [
+    { h: 'Spiele und Kindheit', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('el juguete'), 'das Spielzeug', V('la muñeca'), 'die Puppe'],
+        [V('el patio'), 'der Hof / Schulhof', V('el columpio'), 'die Schaukel'],
+        [V('el escondite'), 'das Versteckspiel', V('la comba'), 'das Seilspringen'],
+        [V('el cumpleaños'), 'der Geburtstag', V('los abuelos'), 'die Großeltern'],
+        [V('de pequeño / de pequeña'), 'als Kind', V('antes'), 'früher']
+      ])}
+      <p>${V('De pequeño, jugaba mucho en el patio.')} · ${V('Mis abuelos vivían en un pueblo.')} · ${V('Nos encantaba el escondite.')}</p>` },
+    { h: 'Märchen: ein Märchen erzählen', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('el cuento'), 'das Märchen / die Geschichte', V('el bosque'), 'der Wald'],
+        [V('el lobo'), 'der Wolf', V('la bruja'), 'die Hexe'],
+        [V('el príncipe / la princesa'), 'Prinz / Prinzessin', V('el dragón'), 'der Drache'],
+        [V('el rey / la reina'), 'König / Königin', V('el castillo'), 'das Schloss']
+      ])}
+      <p>${V('Érase una vez una niña que se llamaba Caperucita Roja.')} <i>(Es war einmal …; Caperucita Roja = Rotkäppchen.)</i></p>
+      <p>Märchen beginnen mit dem <b>Imperfecto</b> (<i>vivía, era, tenía</i>): so beschreibst du die Ausgangslage. Wenn etwas Neues <b>passiert</b>, folgt das <b>Indefinido</b> (<i>llegó, vio, dijo</i>).</p>` },
+    { h: 'Erzählwörter', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('un día'), 'eines Tages', V('de repente'), 'plötzlich'],
+        [V('entonces'), 'dann, da', V('después'), 'danach'],
+        [V('al final'), 'am Ende', V('mientras'), 'während'],
+        [V('primero'), 'zuerst', V('por fin'), 'endlich']
+      ])}
+      <p>${V('Un día, la niña caminaba por el bosque. De repente apareció un lobo.')} <i>(Hintergrund: caminaba, Ereignis: apareció.)</i></p>
+      <p>Ende: ${V('Y vivieron felices.')} oder ${V('Y colorín colorado, este cuento se ha acabado.')} (so enden spanische Märchen).</p>` }
+  ],
+  merke: `<ul>
+    <li><b>De pequeño</b> / <b>de pequeña</b> = als Kind. <b>Antes</b> = früher. <b>Érase una vez</b> = es war einmal.</li>
+    <li>Ausgangslage und Beschreibung: <b>Imperfecto</b> (<i>vivía, era, tenía, hacía frío</i>).</li>
+    <li>Ereignisse nacheinander: <b>Indefinido</b> (<i>llegó, vio, dijo, entró</i>).</li>
+    <li>Erzählwörter: <b>un día, de repente, entonces, después, al final, por fin</b>.</li></ul>`,
+  fehler: `<p>Nicht alles in einer Zeit erzählen! <s>${E('Era un día y llegó un lobo.')}</s> → ${E('Un día llegó un lobo.')} <i>un día</i> kündigt ein Ereignis an, also Indefinido. Beschreibungen (<i>hacía frío, estaba oscuro</i>) bleiben im Imperfecto.</p>`,
+  eltern: `<ul>
+    <li>Erzählen Sie gemeinsam ein bekanntes Märchen auf Deutsch und lassen Sie das Kind jeden Satz mit einem der Erzählwörter einleiten: <i>Un día … De repente … Al final …</i></li>
+    <li>Fragen Sie: <i>¿Con qué jugabas de pequeño?</i> Mögliche Antwort: <i>Jugaba con …</i></li></ul>`,
+  karten: [
+    ['el juguete', 'das Spielzeug'], ['la muñeca', 'die Puppe'], ['el patio', 'der Hof'], ['el columpio', 'die Schaukel'], ['el escondite', 'das Versteckspiel'], ['de pequeño', 'als Kind'], ['antes', 'früher'],
+    ['el cuento', 'das Märchen'], ['el bosque', 'der Wald'], ['el lobo', 'der Wolf'], ['la bruja', 'die Hexe'], ['el dragón', 'der Drache'], ['el castillo', 'das Schloss'], ['Érase una vez', 'Es war einmal'],
+    ['un día', 'eines Tages'], ['de repente', 'plötzlich'], ['entonces', 'dann / da'], ['después', 'danach'], ['al final', 'am Ende'], ['por fin', 'endlich'], ['mientras', 'während']
+  ],
+  pool: [
+    A('Was bedeutet „Érase una vez“?', ['Es war einmal', 'Noch einmal', 'Eines Tages', 'Am Ende'], 0, 'So beginnen Märchen.'),
+    A('Was bedeutet „de repente“?', ['plötzlich', 'endlich', 'danach', 'früher'], 0, 'de repente = plötzlich.'),
+    A('Wie sagst du „als Kind“?', ['de pequeño', 'de repente', 'por fin', 'al final'], 0, 'de pequeño / de pequeña.'),
+    A('Welche Zeit passt für die Ausgangslage? „Una niña ___ en un pueblo.“', ['vivía', 'vivió', 'ha vivido', 'vive'], 0, 'Beschreibung → Imperfecto: vivía.'),
+    A('Welche Zeit passt für ein Ereignis? „De repente, el lobo ___.“ (aparecer)', ['apareció', 'aparecía', 'aparece', 'ha aparecido'], 0, 'Ereignis → Indefinido.'),
+    A('Wie heißt „die Hexe“?', ['la bruja', 'la reina', 'la princesa', 'la muñeca'], 0, 'la bruja = Hexe.'),
+    A('Wie heißt „das Versteckspiel“?', ['el escondite', 'el columpio', 'el patio', 'el juguete'], 0, 'el escondite.'),
+    A('Welches Wort passt? „___ jugaba con mis primos.“ (früher)', ['Antes', 'Entonces', 'Mientras', 'Por fin'], 0, 'antes = früher.'),
+    L('De ___ jugaba en el patio. (als Kind)', ['pequeño', 'pequena'], 'de pequeño.', 'Schreibe das Wort.'),
+    L('Mis abuelos ___ en un pueblo. (vivir, Imperfecto)', ['vivían', 'vivian'], 'ellos vivían.', 'Setze die Verbform ein.'),
+    L('Yo ___ muchas muñecas. (tener, Imperfecto)', ['tenía', 'tenia'], 'yo tenía.', 'Setze die Verbform ein.'),
+    L('Un día, el príncipe ___ al castillo. (llegar, Indefinido)', ['llegó', 'llego'], 'él llegó.', 'Setze die Verbform ein.'),
+    L('Después de mucho tiempo, ___ fin, llegó la princesa. (endlich)', ['por'], 'por fin.', 'Welches Wort fehlt?'),
+    Z('Imperfecto oder Indefinido?', ['Imperfecto (Beschreibung)', 'Indefinido (Ereignis)'], [['era grande', 0], ['hacía frío', 0], ['llegó', 1], ['abrió la puerta', 1]], 'Beschreibung und Zustand: Imperfecto, einzelne Handlung: Indefinido.'),
+    Z('Ordne die Erzählwörter.', ['Anfang', 'Mitte', 'Ende'], [['érase una vez', 0], ['de repente', 1], ['entonces', 1], ['por fin', 2], ['al final', 2]], 'Anfang, Wendepunkt, Schluss.'),
+    K('Klicke die Erzählwörter an.', '*Entonces* el lobo salió corriendo y *después* volvió al bosque', 'entonces und después sind Erzählwörter.'),
+    K('Klicke die Märchenfiguren an.', 'En el castillo vivían una *princesa* y un *dragón* muy grande', 'princesa und dragón.'),
+    S('Ordne die Wörter zu einem Satz.', ['De', 'pequeño', 'jugaba', 'en', 'el', 'patio'], 'De pequeño jugaba en el patio.', true),
+    S('Ordne die Sätze zu einer kurzen Geschichte.', ['Érase una vez una princesa.', 'Un día apareció un dragón.', 'Entonces llegó un príncipe.', 'Al final todos vivieron felices.'], 'Anfang, Ereignis, Wendung, Schluss.', false),
+    H('Érase una vez un rey que vivía en un castillo.', 'Du hörst einen Märchenanfang. Wer lebte im Schloss?', ['ein König', 'eine Hexe', 'ein Wolf', 'ein Drache'], 0, 'rey = König.'),
+    H('De repente apareció un lobo en el bosque.', 'Du hörst einen Satz. Was passierte?', ['Ein Wolf erschien.', 'Es regnete.', 'Ein Drache schlief.', 'Die Prinzessin lachte.'], 0, 'apareció un lobo = ein Wolf erschien.'),
+    H('Antes jugaba con mis primos en el patio.', 'Du hörst einen Satz. Mit wem spielte die Person?', ['mit den Cousins', 'mit den Großeltern', 'mit der Schwester', 'allein'], 0, 'primos = Cousins.'),
+    D('Érase una vez una niña.', ['Érase una vez una niña.', 'Erase una vez una niña.'], 'Es war einmal ein Mädchen.'),
+    D('De pequeño jugaba mucho.', ['De pequeño jugaba mucho.', 'De pequeña jugaba mucho.'], 'Als Kind spielte ich viel.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es43.js ===== */
+/* Kapitel 43 (Band 2, Unidad 2): Riquísimo – absoluter Superlativ auf -ísimo; desde, hace, desde hace. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es43'), {
+  inhalt: [
+    { h: 'Sehr, sehr: die Endung -ísimo', html: `
+      <p>Mit <b>muy</b> sagst du „sehr“ (<i>muy grande</i>). Spanisch kann das auch am Wort selbst zeigen: Du hängst <b>-ísimo</b> an. Das heißt „riesig, wunderbar, extrem“.</p>
+      ${tab(['Grundwort', '-ísimo', 'Deutsch'], [
+        [V('grande'), V('grandísimo'), 'riesig'], [V('bueno'), V('buenísimo'), 'hervorragend'], [V('malo'), V('malísimo'), 'sehr schlecht'],
+        [V('alto'), V('altísimo'), 'sehr hoch / sehr groß'], [V('guapo'), V('guapísimo'), 'sehr hübsch'], [V('fácil'), V('facilísimo'), 'kinderleicht'],
+        [V('difícil'), V('dificilísimo'), 'extrem schwer'], [V('mucho'), V('muchísimo'), 'sehr viel']
+      ])}
+      <p>Regeln: <b>Endvokal weg</b> (<i>grande → grand-ísimo</i>), nach einem Konsonanten wird einfach angehängt (<i>fácil → facilísimo</i>). Das Wort richtet sich nach dem Nomen: <i>una casa grandísima, unos libros buenísimos</i>.</p>` },
+    { h: 'Rechtschreibung bei -ísimo', html: `
+      <p>Damit die Aussprache gleich bleibt, ändert sich manchmal der Buchstabe:</p>
+      ${tab(['Grundwort', 'Änderung', 'Ergebnis'], [
+        [V('rico'), 'c → qu', V('riquísimo')], [V('largo'), 'g → gu', V('larguísimo')], [V('poco'), 'c → qu', V('poquísimo')], [V('feliz'), 'z → c', V('felicísimo')]
+      ])}
+      <p>${V('La tarta está riquísima.')} · ${V('Tengo muchísimo sueño.')} · ${V('Mi abuelo es simpatiquísimo.')}</p>` },
+    { h: 'desde, hace, desde hace', html: `
+      ${tab(['Spanisch', 'Frage', 'Beispiel'], [
+        [V('desde + Zeitpunkt'), '¿Desde cuándo? (seit wann)', V('Vivo aquí desde 2020. · Estudio desde enero.')],
+        [V('desde hace + Zeitspanne'), '¿Desde hace cuánto? (seit wie langer Zeit)', V('Vivo aquí desde hace cuatro años.')],
+        [V('hace + Zeitspanne'), '¿Cuándo? / vor wie langer Zeit', V('Llegué hace dos días.')],
+        [V('hace + Zeit + que + Präsens'), 'seit … (Dauer betont)', V('Hace tres años que vivo aquí.')]
+      ])}
+      <p>Merke: <b>hace + Zeit</b> mit einem Verb in der Vergangenheit heißt <b>vor</b>: <i>Llegué hace dos días.</i> (Ich bin vor zwei Tagen angekommen.) Mit <b>desde hace</b> im Präsens heißt es <b>seit</b>: <i>Vivo aquí desde hace dos años.</i></p>` }
+  ],
+  merke: `<ul>
+    <li><b>-ísimo/-a/-os/-as</b> = „sehr, sehr“: <i>grandísimo, buenísimo, facilísimo</i>. Endvokal weg, dann anhängen.</li>
+    <li>Rechtschreibung: <i>rico → riquísimo, largo → larguísimo, feliz → felicísimo</i>. <i>mucho → muchísimo</i>.</li>
+    <li><b>desde</b> + Zeitpunkt (seit 2020, seit Montag). <b>desde hace</b> + Zeitspanne (seit zwei Jahren).</li>
+    <li><b>hace</b> + Zeitspanne + Vergangenheit = vor … : <i>Llegué hace dos días.</i></li></ul>`,
+  fehler: `<p>Nicht <s>${E('muy riquísimo')}</s>, denn <i>-ísimo</i> heißt schon „sehr“. Sag <i>riquísimo</i> oder <i>muy rico</i>. Und <s>${E('Vivo aquí hace dos años.')}</s> → ${E('Vivo aquí desde hace dos años.')} (oder <i>Hace dos años que vivo aquí</i>).</p>`,
+  eltern: `<ul>
+    <li>Lassen Sie das Kind Lieblingsdinge übertreiben: <i>El helado está riquísimo. La película es buenísima.</i></li>
+    <li>Fragen Sie: <i>¿Desde cuándo estudias español?</i> – <i>Estudio español desde septiembre.</i> Oder: <i>¿Desde hace cuánto tiempo?</i> – <i>Desde hace tres meses.</i></li></ul>`,
+  karten: [
+    ['grandísimo', 'riesig'], ['buenísimo', 'hervorragend'], ['malísimo', 'sehr schlecht'], ['altísimo', 'sehr hoch'], ['guapísimo', 'sehr hübsch'], ['facilísimo', 'kinderleicht'], ['dificilísimo', 'extrem schwer'],
+    ['muchísimo', 'sehr viel'], ['riquísimo', 'sehr lecker'], ['larguísimo', 'sehr lang'], ['poquísimo', 'sehr wenig'], ['felicísimo', 'überglücklich'], ['desde', 'seit (Zeitpunkt)'], ['desde hace', 'seit (Zeitspanne)'],
+    ['hace dos días', 'vor zwei Tagen'], ['Desde cuándo?', 'Seit wann?'], ['Hace tres años que vivo aquí.', 'Ich wohne seit drei Jahren hier.'], ['Llegué hace una hora.', 'Ich bin vor einer Stunde angekommen.']
+  ],
+  pool: [
+    A('Was bedeutet „riquísimo“?', ['sehr lecker', 'sehr reich', 'sehr teuer', 'ein bisschen lecker'], 0, 'rico → riquísimo.'),
+    A('Wie heißt „sehr gut“ mit -ísimo?', ['buenísimo', 'bueníssimo', 'bonísimo', 'buenosísimo'], 0, 'bueno → buenísimo.'),
+    A('Wie heißt „extrem schwer“?', ['dificilísimo', 'difícilísimo', 'dificilimo', 'difíciso'], 0, 'difícil → dificilísimo (Akzent fällt weg).'),
+    A('Wie heißt „sehr lang“?', ['larguísimo', 'largísimo', 'largisimo', 'largoísimo'], 0, 'g → gu: larguísimo.'),
+    A('Wie heißt „sehr wenig“?', ['poquísimo', 'pocísimo', 'poquisimo', 'pocoísimo'], 0, 'c → qu: poquísimo.'),
+    A('Was passt? „Vivo aquí ___ 2019.“', ['desde', 'hace', 'durante', 'hasta'], 0, 'Zeitpunkt → desde.'),
+    A('Was passt? „Vivo aquí ___ hace tres años.“', ['desde', 'en', 'a', 'por'], 0, 'desde hace = seit (Zeitspanne).'),
+    A('Was bedeutet „Llegué hace dos días“?', ['Ich bin vor zwei Tagen angekommen.', 'Ich bin seit zwei Tagen hier.', 'Ich komme in zwei Tagen.', 'Ich bleibe zwei Tage.'], 0, 'hace + Zeit + Vergangenheit = vor.'),
+    L('La tarta está ___ . (sehr lecker, rica)', ['riquísima', 'riquisima'], 'rica → riquísima.', 'Schreibe das Wort.'),
+    L('Tengo ___ sueño. (sehr viel)', ['muchísimo', 'muchisimo'], 'mucho → muchísimo.', 'Schreibe das Wort.'),
+    L('Esta casa es ___ . (sehr groß, grande, weiblich)', ['grandísima', 'grandisima'], 'grande → grandísima.', 'Schreibe das Wort.'),
+    L('Estudio español ___ septiembre. (seit)', ['desde'], 'desde + Zeitpunkt.', 'Welches Wort fehlt?'),
+    L('Vivo aquí desde ___ cinco años. (seit)', ['hace'], 'desde hace.', 'Welches Wort fehlt?'),
+    L('___ tres años que vivo aquí. (Es sind)', ['hace'], 'Hace tres años que vivo aquí.', 'Welches Wort fehlt?'),
+    Z('desde oder desde hace?', ['desde', 'desde hace'], [['enero', 0], ['dos meses', 1], ['2019', 0], ['una semana', 1]], 'Zeitpunkt: desde, Zeitspanne: desde hace.'),
+    Z('Welche Rechtschreibänderung gehört dazu?', ['c → qu', 'g → gu', 'z → c'], [['rico', 0], ['poco', 0], ['largo', 1], ['feliz', 2]], 'rico → riquísimo, poco → poquísimo, largo → larguísimo, feliz → felicísimo.'),
+    K('Klicke die -ísimo-Wörter an.', 'El helado está *riquísimo* y la película es *buenísima* pero el cine es muy pequeño', 'riquísimo und buenísima.'),
+    K('Klicke alle Wörter an, die „vor / seit“ ausdrücken.', 'Vivo aquí *desde* hace dos años y llegué *hace* tres días', 'desde und hace.'),
+    S('Ordne die Wörter zu einem Satz.', ['Mi', 'abuelo', 'es', 'simpatiquísimo'], 'Mi abuelo es simpatiquísimo.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Llegué', 'a', 'casa', 'hace', 'una', 'hora'], 'Llegué a casa hace una hora.', true),
+    H('Esta tarta está riquísima.', 'Du hörst einen Satz. Was sagt die Person?', ['Die Torte ist sehr lecker.', 'Die Torte ist sehr groß.', 'Die Torte ist alt.', 'Die Torte ist teuer.'], 0, 'riquísima = sehr lecker.'),
+    H('Vivo aquí desde hace tres años.', 'Du hörst einen Satz. Wie lange wohnt die Person dort?', ['seit drei Jahren', 'seit drei Monaten', 'seit drei Wochen', 'seit 2003'], 0, 'desde hace tres años = seit drei Jahren.'),
+    H('Llegué hace dos días.', 'Du hörst einen Satz. Wann kam die Person an?', ['vor zwei Tagen', 'in zwei Tagen', 'vor zwei Stunden', 'vor zwei Wochen'], 0, 'hace dos días = vor zwei Tagen.'),
+    D('La película es buenísima.', ['La película es buenísima.', 'La pelicula es buenisima.'], 'Der Film ist hervorragend.'),
+    D('Vivo aquí desde hace dos años.', ['Vivo aquí desde hace dos años.', 'Vivo aqui desde hace dos años.', 'Vivo aquí desde hace dos anos.'], 'Ich wohne seit zwei Jahren hier.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es44.js ===== */
+/* Kapitel 44 (Band 2, Unidad 3): Come bien, vive bien – Ernährung, Fitness, Adverbien auf -mente, Blogeintrag. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es44'), {
+  inhalt: [
+    { h: 'Gesund essen', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('la fruta'), 'das Obst', V('la verdura'), 'das Gemüse'],
+        [V('el pescado'), 'der Fisch', V('la carne'), 'das Fleisch'],
+        [V('las legumbres'), 'die Hülsenfrüchte', V('los cereales'), 'das Getreide / Müsli'],
+        [V('el aceite de oliva'), 'das Olivenöl', V('los dulces'), 'die Süßigkeiten'],
+        [V('una dieta equilibrada'), 'eine ausgewogene Ernährung', V('saludable'), 'gesund']
+      ])}
+      <p>${V('Como fruta todos los días.')} · ${V('Los dulces no son muy saludables.')} · ${V('Es importante beber agua.')} · ${V('Una dieta equilibrada tiene de todo un poco.')}</p>` },
+    { h: 'Wie oft? Fit bleiben', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('siempre'), 'immer', V('a menudo'), 'oft'],
+        [V('a veces'), 'manchmal', V('casi nunca'), 'fast nie'],
+        [V('nunca'), 'nie', V('todos los días'), 'jeden Tag'],
+        [V('una vez a la semana'), 'einmal pro Woche', V('dos veces al mes'), 'zweimal im Monat']
+      ])}
+      <p>${V('Hago deporte tres veces a la semana.')} · ${V('Corro por el parque.')} · ${V('Nado en verano.')} · ${V('Duermo ocho horas cada noche.')} · ${V('Cuidarse')} bedeutet <i>auf sich achten</i>: ${V('Me cuido mucho.')}</p>` },
+    { h: 'Adverbien auf -mente', html: `
+      <p>Aus einem Adjektiv wird ein Adverb (Wie? Auf welche Weise?), indem du <b>-mente</b> an die <b>weibliche Form</b> hängst.</p>
+      ${tab(['Adjektiv', 'weiblich', 'Adverb', 'Deutsch'], [
+        [V('lento'), 'lenta', V('lentamente'), 'langsam'], [V('rápido'), 'rápida', V('rápidamente'), 'schnell'], [V('claro'), 'clara', V('claramente'), 'deutlich'],
+        [V('fácil'), 'fácil', V('fácilmente'), 'leicht'], [V('feliz'), 'feliz', V('felizmente'), 'glücklicherweise'], [V('normal'), 'normal', V('normalmente'), 'normalerweise']
+      ])}
+      <p>Der Akzent des Adjektivs bleibt: <i>rápido → rápidamente</i>. Stehen zwei Adverbien nebeneinander, hat nur das letzte -mente: ${V('Habla lenta y claramente.')}</p>
+      <p>Oft nimmt man auch <b>con + Nomen</b>: ${V('con cuidado')} (vorsichtig), ${V('con calma')} (ruhig).</p>` },
+    { h: 'Ein kleiner Blogeintrag', html: `
+      <p class="es">${V('Hola a todos. Antes comía muchos dulces, pero ahora como más fruta y verdura. Hago deporte dos veces a la semana y duermo ocho horas. Normalmente me siento mucho mejor. ¡Cuidaos!')}</p>
+      <p>Nützlich: ${V('Antes … pero ahora …')} (früher … aber jetzt …), ${V('Normalmente')} (normalerweise), ${V('Me siento mejor')} (ich fühle mich besser).</p>` }
+  ],
+  merke: `<ul>
+    <li>Ernährung: <b>la fruta, la verdura, el pescado, la carne, las legumbres</b>. <b>saludable</b> = gesund.</li>
+    <li>Häufigkeit: <b>siempre, a menudo, a veces, casi nunca, nunca</b> · <b>una vez a la semana</b>, <b>dos veces al mes</b>.</li>
+    <li>Adverb: <b>weibliche Form + -mente</b>: <i>lenta → lentamente</i>, <i>fácil → fácilmente</i>. Der Akzent bleibt: <i>rápidamente</i>.</li>
+    <li>Zwei Adverbien: nur das <b>letzte</b> bekommt -mente: <i>lenta y claramente</i>.</li></ul>`,
+  fehler: `<p><s>${E('lentomente')}</s> → ${E('lentamente')}, denn du brauchst die <b>weibliche</b> Form (<i>lenta</i>). Und „pro Woche“ heißt <i>a la semana</i>, nicht <s>por semana</s>: ${E('Hago deporte dos veces a la semana.')}</p>`,
+  eltern: `<ul>
+    <li>Fragen Sie: <i>¿Con qué frecuencia haces deporte?</i> – <i>Hago deporte … veces a la semana.</i> Das Kind benutzt <i>una vez / dos veces a la semana</i>.</li>
+    <li>Fragen Sie nach dem Frühstück: <i>¿Qué desayunas normalmente?</i></li></ul>`,
+  karten: [
+    ['la fruta', 'das Obst'], ['la verdura', 'das Gemüse'], ['el pescado', 'der Fisch'], ['la carne', 'das Fleisch'], ['las legumbres', 'die Hülsenfrüchte'], ['los dulces', 'die Süßigkeiten'],
+    ['saludable', 'gesund (für die Gesundheit)'], ['una dieta equilibrada', 'eine ausgewogene Ernährung'], ['siempre', 'immer'], ['a menudo', 'oft'], ['a veces', 'manchmal'], ['casi nunca', 'fast nie'],
+    ['una vez a la semana', 'einmal pro Woche'], ['hacer deporte', 'Sport treiben'], ['correr', 'laufen'], ['nadar', 'schwimmen'], ['lentamente', 'langsam'], ['rápidamente', 'schnell'],
+    ['fácilmente', 'leicht'], ['normalmente', 'normalerweise'], ['cuidarse', 'auf sich achten'], ['Me siento mejor.', 'Ich fühle mich besser.']
+  ],
+  pool: [
+    A('Was bedeutet „a veces“?', ['manchmal', 'oft', 'immer', 'nie'], 0, 'a veces = manchmal.'),
+    A('Was bedeutet „casi nunca“?', ['fast nie', 'fast immer', 'manchmal', 'jeden Tag'], 0, 'casi nunca = fast nie.'),
+    A('Was bedeutet „una dieta equilibrada“?', ['eine ausgewogene Ernährung', 'eine Diät zum Abnehmen', 'ein Rezept', 'ein Frühstück'], 0, 'equilibrada = ausgewogen.'),
+    A('Wie heißt „das Gemüse“?', ['la verdura', 'la fruta', 'la carne', 'el pescado'], 0, 'la verdura = Gemüse.'),
+    A('Welches Adverb entsteht aus „rápido“?', ['rápidamente', 'rapidomente', 'rápidomente', 'rapidamente'], 0, 'rápida + mente, Akzent bleibt.'),
+    A('Welches Adverb entsteht aus „fácil“?', ['fácilmente', 'facilamente', 'fácilomente', 'fácil-mente'], 0, 'fácil bleibt, + mente.'),
+    A('Was bedeutet „dos veces a la semana“?', ['zweimal pro Woche', 'jede zweite Woche', 'zwei Wochen lang', 'seit zwei Wochen'], 0, 'a la semana = pro Woche.'),
+    A('Wie sagst du „Ich treibe Sport“?', ['Hago deporte.', 'Soy deporte.', 'Tengo deporte.', 'Voy deporte.'], 0, 'hacer deporte.'),
+    L('Hago deporte ___ veces a la semana. (zwei)', ['dos'], 'dos veces.', 'Schreibe das Wort.'),
+    L('Hablo ___ . (langsam, lento)', ['lentamente'], 'lenta + mente.', 'Schreibe das Wort.'),
+    L('___ como fruta. (immer)', ['siempre'], 'siempre = immer.', 'Schreibe das Wort.'),
+    L('Los dulces no son muy ___ . (gesund)', ['saludables'], 'Mehrzahl: saludables.', 'Schreibe das Wort.'),
+    L('Duermo ocho horas ___ noche. (jede)', ['cada'], 'cada noche.', 'Welches Wort fehlt?'),
+    L('Antes comía dulces, pero ___ como fruta. (jetzt)', ['ahora'], 'ahora = jetzt.', 'Schreibe das Wort.'),
+    Z('Wie oft? Ordne zu.', ['immer / oft', 'selten / nie'], [['siempre', 0], ['a menudo', 0], ['casi nunca', 1], ['nunca', 1]], 'siempre und a menudo = oft, casi nunca und nunca = selten.'),
+    Z('Gesund oder weniger gesund?', ['gesund', 'weniger gesund'], [['la fruta', 0], ['las legumbres', 0], ['los dulces', 1], ['las patatas fritas', 1]], 'Obst und Hülsenfrüchte sind gesund, Süßes und Pommes weniger.'),
+    K('Klicke die Adverbien auf -mente an.', 'Ella habla *lentamente* y camina *rápidamente* por el parque', 'lentamente und rápidamente.'),
+    K('Klicke die Sportarten an.', 'Los fines de semana *corro* por el parque y en verano *nado* en el lago', 'corro und nado.'),
+    S('Ordne die Wörter zu einem Satz.', ['Hago', 'deporte', 'tres', 'veces', 'a', 'la', 'semana'], 'Hago deporte tres veces a la semana.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Normalmente', 'desayuno', 'fruta', 'y', 'pan'], 'Normalmente desayuno fruta y pan.', true),
+    H('Como fruta todos los días y bebo mucha agua.', 'Du hörst einen Satz. Was macht die Person?', ['Sie isst Obst und trinkt viel Wasser.', 'Sie isst nur Fleisch.', 'Sie trinkt keinen Saft.', 'Sie isst nie Obst.'], 0, 'fruta, agua.'),
+    H('Hago deporte dos veces a la semana.', 'Du hörst einen Satz. Wie oft treibt die Person Sport?', ['zweimal pro Woche', 'jeden Tag', 'einmal im Monat', 'nie'], 0, 'dos veces a la semana.'),
+    H('Habla lenta y claramente.', 'Du hörst einen Satz. Wie spricht die Person?', ['langsam und deutlich', 'schnell und laut', 'leise und kurz', 'ruhig und freundlich'], 0, 'lentamente, claramente.'),
+    D('Hago deporte todos los días.', ['Hago deporte todos los días.', 'Hago deporte todos los dias.'], 'Ich treibe jeden Tag Sport.'),
+    D('Como fruta y verdura.', ['Como fruta y verdura.'], 'Ich esse Obst und Gemüse.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es45.js ===== */
+/* Kapitel 45 (Band 2, Unidad 3): Tengo que, acabo de – verbale Periphrasen. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es45'), {
+  inhalt: [
+    { h: 'Verb + Infinitiv: Pflicht und Rat', html: `
+      ${tab(['Spanisch', 'Bedeutung', 'Beispiel'], [
+        [V('tener que + Infinitiv'), 'müssen (persönlich)', V('Tengo que estudiar.')],
+        [V('hay que + Infinitiv'), 'man muss (allgemein)', V('Hay que dormir ocho horas.')],
+        [V('deber + Infinitiv'), 'sollen', V('Debes beber más agua.')],
+        [V('poder + Infinitiv'), 'können, dürfen', V('¿Puedo salir?')],
+        [V('ir a + Infinitiv'), 'etwas vorhaben', V('Voy a correr.')]
+      ])}
+      <p>Merke: <b>tener que</b> bekommt die Endung zur Person (<i>tengo, tienes, …</i>), <b>hay que</b> bleibt immer gleich.</p>` },
+    { h: 'Verb + a + Infinitiv: anfangen, wiederholen', html: `
+      ${tab(['Spanisch', 'Bedeutung', 'Beispiel'], [
+        [V('empezar a + Infinitiv'), 'anfangen zu', V('Empiezo a trabajar a las ocho.')],
+        [V('ponerse a + Infinitiv'), 'losgehen mit, sich daran machen', V('Me pongo a estudiar.')],
+        [V('volver a + Infinitiv'), 'wieder tun', V('Vuelvo a leer el libro.')],
+        [V('acabar de + Infinitiv'), 'gerade eben getan haben', V('Acabo de llegar.')],
+        [V('dejar de + Infinitiv'), 'aufhören zu', V('Dejo de fumar. · Deja de llover.')]
+      ])}
+      <p><b>Wichtig:</b> ${V('acabar de + Infinitiv')} heißt „gerade eben getan“. ${V('Acabo de comer.')} = Ich habe gerade gegessen.</p>` },
+    { h: 'Verb + Gerundio: andauern', html: `
+      ${tab(['Spanisch', 'Bedeutung', 'Beispiel'], [
+        [V('estar + Gerundio'), 'gerade dabei sein', V('Estoy comiendo.')],
+        [V('seguir + Gerundio'), 'weiterhin tun', V('Sigo estudiando español.')],
+        [V('llevar + Zeit + Gerundio'), 'seit … etwas tun', V('Llevo dos años estudiando español.')],
+        [V('estar a punto de + Infinitiv'), 'kurz davor sein', V('Estoy a punto de salir.')]
+      ])}
+      <p>Das Gerundio kennst du aus <i>estar</i> (Kapitel Gerundio): -ar → <b>-ando</b>, -er / -ir → <b>-iendo</b>.</p>` }
+  ],
+  merke: `<ul>
+    <li><b>tener que</b> (ich muss) · <b>hay que</b> (man muss) · <b>deber</b> (sollen) + Infinitiv.</li>
+    <li><b>empezar a, ponerse a, volver a</b> + Infinitiv: anfangen, loslegen, wieder tun.</li>
+    <li><b>acabar de</b> + Infinitiv = gerade eben getan. <b>dejar de</b> = aufhören zu.</li>
+    <li><b>seguir</b> + Gerundio = weiterhin. <b>llevar</b> + Zeit + Gerundio = seit … tun.</li>
+    <li>Nur das <b>erste</b> Verb wird gebeugt, das zweite bleibt Infinitiv bzw. Gerundio.</li></ul>`,
+  fehler: `<p><s>${E('Acabo de comí.')}</s> → ${E('Acabo de comer.')} Nach <i>acabar de</i> kommt der <b>Infinitiv</b>. Und <s>${E('Tengo estudiar.')}</s> → ${E('Tengo que estudiar.')} Das <i>que</i> darf bei <i>tener que</i> nicht fehlen. Bei <i>hay que</i> gibt es keine Personen (es heißt nie <i>hayo que</i>): <i>tienes que</i> bedeutet „du musst“, <i>hay que</i> „man muss“.</p>`,
+  eltern: `<ul>
+    <li>Stellen Sie Fragen im Alltag: <i>¿Qué tienes que hacer hoy?</i> – <i>Tengo que estudiar / recoger mi habitación.</i></li>
+    <li>Spielen Sie „gerade eben“: Sie sagen <i>¿Has comido?</i>, das Kind antwortet <i>Sí, acabo de comer.</i></li></ul>`,
+  karten: [
+    ['tener que', 'müssen'], ['hay que', 'man muss'], ['deber', 'sollen'], ['empezar a', 'anfangen zu'], ['ponerse a', 'sich daranmachen'], ['volver a', 'wieder tun'], ['acabar de', 'gerade eben getan haben'],
+    ['dejar de', 'aufhören zu'], ['seguir + Gerundio', 'weiterhin tun'], ['llevar + Zeit + Gerundio', 'seit … tun'], ['estar a punto de', 'kurz davor sein'], ['Acabo de llegar.', 'Ich bin gerade angekommen.'],
+    ['Tengo que estudiar.', 'Ich muss lernen.'], ['Hay que dormir ocho horas.', 'Man muss acht Stunden schlafen.'], ['Sigo estudiando.', 'Ich lerne weiter.'], ['Vuelvo a intentarlo.', 'Ich versuche es wieder.'],
+    ['Deja de llover.', 'Es hört auf zu regnen.'], ['Llevo dos años estudiando.', 'Ich lerne seit zwei Jahren.']
+  ],
+  pool: [
+    A('Was bedeutet „Acabo de llegar“?', ['Ich bin gerade angekommen.', 'Ich komme gleich an.', 'Ich will ankommen.', 'Ich komme nie an.'], 0, 'acabar de = gerade eben.'),
+    A('Wie sagst du „Ich muss lernen“?', ['Tengo que estudiar.', 'Tengo estudiar.', 'Hay estudiar.', 'Debo de estudiar.'], 0, 'tener que + Infinitiv.'),
+    A('Was passt für „man muss“?', ['hay que', 'tienes que', 'tengo que', 'tenemos'], 0, 'hay que = man muss.'),
+    A('Was bedeutet „volver a leer“?', ['wieder lesen', 'zurückgeben', 'zu Ende lesen', 'vorlesen'], 0, 'volver a = wieder.'),
+    A('Was bedeutet „dejar de fumar“?', ['mit dem Rauchen aufhören', 'zu rauchen anfangen', 'weiter rauchen', 'wieder rauchen'], 0, 'dejar de = aufhören.'),
+    A('Was bedeutet „seguir estudiando“?', ['weiter lernen', 'wieder lernen', 'aufhören zu lernen', 'gleich lernen'], 0, 'seguir + Gerundio = weiterhin.'),
+    A('Was bedeutet „Estoy a punto de salir“?', ['Ich bin kurz davor wegzugehen.', 'Ich bin gerade zurückgekommen.', 'Ich gehe nie aus.', 'Ich gehe nicht weg.'], 0, 'estar a punto de = kurz davor.'),
+    A('Was ist richtig?', ['Acabo de comer.', 'Acabo de comí.', 'Acabo comer.', 'Acabo de comiendo.'], 0, 'acabar de + Infinitiv.'),
+    L('___ que dormir ocho horas. (man muss)', ['hay', 'Hay'], 'Hay que = man muss.', 'Welches Wort fehlt?'),
+    L('Tengo ___ estudiar para el examen. (müssen)', ['que'], 'tener que.', 'Welches Wort fehlt?'),
+    L('Acabo ___ salir de casa. (gerade eben)', ['de'], 'acabar de.', 'Welches Wort fehlt?'),
+    L('Empiezo ___ trabajar a las ocho. (zu)', ['a'], 'empezar a.', 'Welches Wort fehlt?'),
+    L('Sigo ___ español. (weiter lernen, estudiar)', ['estudiando'], 'seguir + Gerundio.', 'Setze die Verbform ein.'),
+    L('Llevo dos años ___ español. (lernend, estudiar)', ['estudiando'], 'llevar + Zeit + Gerundio.', 'Setze die Verbform ein.'),
+    Z('Pflicht oder Plan?', ['Pflicht', 'Plan'], [['tener que estudiar', 0], ['hay que ir al médico', 0], ['ir a viajar', 1], ['querer salir', 1]], 'tener que und hay que = Pflicht; ir a und querer = Plan oder Wunsch.'),
+    Z('Anfang, Ende oder Wiederholung?', ['Anfang', 'Ende', 'Wiederholung'], [['empezar a', 0], ['ponerse a', 0], ['dejar de', 1], ['volver a', 2]], 'Anfang: empezar a, ponerse a. Ende: dejar de. Wiederholung: volver a.'),
+    K('Klicke die Verben der Pflicht an.', 'Hoy *tengo* que ir al médico y *hay* que comprar leche', 'tengo que und hay que drücken Pflicht aus.'),
+    K('Klicke das Gerundio an.', 'Mi hermana sigue *durmiendo* y yo estoy leyendo', 'durmiendo ist das Gerundio.'),
+    S('Ordne die Wörter zu einem Satz.', ['Acabo', 'de', 'llegar', 'a', 'casa'], 'Acabo de llegar a casa.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Hay', 'que', 'beber', 'mucha', 'agua'], 'Hay que beber mucha agua.', true),
+    H('Tengo que estudiar para el examen.', 'Du hörst einen Satz. Was muss die Person?', ['lernen', 'schlafen', 'kochen', 'einkaufen'], 0, 'estudiar = lernen.'),
+    H('Acabo de comer, no tengo hambre.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie hat gerade gegessen.', 'Sie will essen.', 'Sie isst nie.', 'Sie hat Hunger.'], 0, 'acabo de comer = gerade gegessen.'),
+    H('Llevo tres años estudiando español.', 'Du hörst einen Satz. Wie lange lernt die Person Spanisch?', ['seit drei Jahren', 'seit drei Monaten', 'seit drei Wochen', 'seit drei Tagen'], 0, 'tres años.'),
+    D('Tengo que estudiar.', ['Tengo que estudiar.'], 'Ich muss lernen.'),
+    D('Acabo de llegar.', ['Acabo de llegar.'], 'Ich bin gerade angekommen.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es46.js ===== */
+/* Kapitel 46 (Band 2, Unidad 4): De fiesta – Feste, Einladungen, Glückwünsche, Geschenke. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es46'), {
+  inhalt: [
+    { h: 'Feste und Feiern', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('la fiesta'), 'das Fest, die Party', V('el cumpleaños'), 'der Geburtstag'],
+        [V('la boda'), 'die Hochzeit', V('la Navidad'), 'Weihnachten'],
+        [V('el Año Nuevo'), 'Neujahr', V('el aniversario'), 'der Jahrestag'],
+        [V('el invitado / la invitada'), 'der Gast', V('el regalo'), 'das Geschenk'],
+        [V('la tarta'), 'die Torte', V('las velas'), 'die Kerzen']
+      ])}
+      <p>${V('Hacemos una fiesta en casa.')} · ${V('Mi cumpleaños es en mayo.')} · ${V('Los invitados traen regalos.')}</p>` },
+    { h: 'Einladen, zusagen, absagen', html: `
+      ${tab(['Situation', 'Spanisch', 'Deutsch'], [
+        ['Einladen', V('¿Quieres venir a mi fiesta?'), 'Möchtest du zu meiner Party kommen?'],
+        ['Einladen', V('Te invito a mi cumpleaños.'), 'Ich lade dich zu meinem Geburtstag ein.'],
+        ['Zusagen', V('¡Claro! Con mucho gusto.'), 'Klar! Sehr gern.'],
+        ['Zusagen', V('Sí, me encantaría ir.'), 'Ja, ich würde sehr gern kommen.'],
+        ['Absagen', V('Lo siento, no puedo.'), 'Es tut mir leid, ich kann nicht.'],
+        ['Absagen', V('Gracias, pero tengo otro plan.'), 'Danke, aber ich habe etwas anderes vor.']
+      ])}
+      <p>Für Zeit und Ort: ${V('Es el sábado a las siete en mi casa.')} · ${V('Puedes traer algo de beber.')}</p>` },
+    { h: 'Gratulieren und beschenken', html: `
+      ${tab(['Spanisch', 'Deutsch'], [
+        [V('¡Feliz cumpleaños!'), 'Alles Gute zum Geburtstag!'], [V('¡Felicidades!'), 'Gratuliere! / Herzlichen Glückwunsch!'], [V('¡Enhorabuena!'), 'Gratuliere! (zu einem Erfolg)'],
+        [V('¡Feliz Navidad!'), 'Frohe Weihnachten!'], [V('¡Feliz Año Nuevo!'), 'Ein glückliches neues Jahr!'], [V('¡Que lo pases bien!'), 'Viel Spaß!'],
+        [V('Esto es para ti.'), 'Das ist für dich.'], [V('¡Qué bonito! Muchas gracias.'), 'Wie schön! Vielen Dank.'], [V('No hacía falta.'), 'Das wäre nicht nötig gewesen.']
+      ])}
+      <p>Beim Anstoßen: ${V('¡Salud!')} · ${V('¡Brindemos!')} (Stoßen wir an!)</p>` }
+  ],
+  merke: `<ul>
+    <li><b>la fiesta, el cumpleaños, la boda, el regalo, el invitado</b>.</li>
+    <li>Einladen: <b>¿Quieres venir a…? Te invito a…</b> · Zusagen: <b>¡Claro! / Me encantaría.</b> · Absagen: <b>Lo siento, no puedo.</b></li>
+    <li>Gratulieren: <b>¡Feliz cumpleaños! ¡Felicidades! ¡Enhorabuena!</b> · Beim Beschenken: <b>Esto es para ti.</b></li>
+    <li><b>¡Felicidades!</b> sagst du zu jedem Fest, <b>¡Enhorabuena!</b> zu einem Erfolg (Prüfung, Baby, neue Arbeit).</li></ul>`,
+  fehler: `<p><i>el invitado</i> ist der Gast (auch: der Eingeladene). Die Einladung heißt ${V('la invitación')}. Und: <s>${E('Te invito al mi fiesta.')}</s> → ${E('Te invito a mi fiesta.')} (kein Artikel vor <i>mi</i>.)</p>`,
+  eltern: `<ul>
+    <li>Spielen Sie eine Einladung: Sie sagen <i>¿Quieres venir a mi fiesta el sábado?</i> Das Kind sagt zu oder ab (mit Grund).</li>
+    <li>Gratulieren Sie auf Spanisch, wenn jemand Geburtstag hat: <i>¡Feliz cumpleaños!</i></li></ul>`,
+  karten: [
+    ['la fiesta', 'das Fest'], ['el cumpleaños', 'der Geburtstag'], ['la boda', 'die Hochzeit'], ['el regalo', 'das Geschenk'], ['el invitado', 'der Gast'], ['la invitación', 'die Einladung'], ['la tarta', 'die Torte'],
+    ['¡Feliz cumpleaños!', 'Alles Gute zum Geburtstag!'], ['¡Felicidades!', 'Glückwunsch!'], ['¡Enhorabuena!', 'Gratuliere! (zu einem Erfolg)'], ['¡Feliz Navidad!', 'Frohe Weihnachten!'], ['¡Salud!', 'Prost!'],
+    ['Te invito a mi fiesta.', 'Ich lade dich zu meiner Party ein.'], ['Me encantaría.', 'Ich würde sehr gern.'], ['Lo siento, no puedo.', 'Tut mir leid, ich kann nicht.'], ['Esto es para ti.', 'Das ist für dich.'],
+    ['No hacía falta.', 'Das wäre nicht nötig gewesen.'], ['¿Quieres venir a mi fiesta?', 'Möchtest du zu meiner Party kommen?'], ['Con mucho gusto.', 'Sehr gern.'], ['brindar', 'anstoßen']
+  ],
+  pool: [
+    A('Was sagst du zum Geburtstag?', ['¡Feliz cumpleaños!', '¡Feliz Navidad!', '¡Enhorabuena!', '¡Buen provecho!'], 0, 'cumpleaños = Geburtstag.'),
+    A('Was passt zu einer bestandenen Prüfung?', ['¡Enhorabuena!', '¡Feliz Navidad!', 'Lo siento.', '¡Buen viaje!'], 0, 'Enhorabuena = Gratuliere zu einem Erfolg.'),
+    A('Was bedeutet „Lo siento, no puedo“?', ['Es tut mir leid, ich kann nicht.', 'Ich spüre es nicht.', 'Ich möchte nicht.', 'Das ist nicht möglich.'], 0, 'lo siento = es tut mir leid.'),
+    A('Wie sagst du „die Einladung“?', ['la invitación', 'el invitado', 'la fiesta', 'el regalo'], 0, 'la invitación.'),
+    A('Wie lädst du jemanden ein?', ['Te invito a mi fiesta.', 'Te invito mi fiesta.', 'Invito te fiesta.', 'Me invito a fiesta.'], 0, 'invitar a + Ort / Fest.'),
+    A('Was bedeutet „Esto es para ti“?', ['Das ist für dich.', 'Das gehört dir.', 'Das kommt von dir.', 'Das ist wie du.'], 0, 'para ti = für dich.'),
+    A('Was sagst du, wenn du gerne zusagst?', ['¡Claro! Con mucho gusto.', 'Lo siento, no puedo.', 'No hacía falta.', 'No quiero.'], 0, 'Con mucho gusto = sehr gern.'),
+    A('Was bedeutet „la boda“?', ['die Hochzeit', 'die Torte', 'das Fest', 'die Party'], 0, 'la boda = Hochzeit.'),
+    L('¡Feliz ___ ! (Geburtstag)', ['cumpleaños', 'cumpleanos'], 'cumpleaños.', 'Schreibe das Wort.'),
+    L('Te ___ a mi fiesta. (einladen, ich)', ['invito'], 'invitar: yo invito.', 'Setze die Verbform ein.'),
+    L('Esto es para ___ . (dich)', ['ti'], 'para ti.', 'Schreibe das Wort.'),
+    L('¡___! (Gratuliere zu einem Erfolg)', ['Enhorabuena', 'enhorabuena'], 'Enhorabuena.', 'Schreibe das Wort.'),
+    L('Lo ___ , no puedo. (es tut mir leid)', ['siento'], 'lo siento.', 'Setze die Verbform ein.'),
+    L('Los ___ traen regalos. (die Gäste)', ['invitados'], 'los invitados.', 'Schreibe das Wort.'),
+    Z('Zusagen oder absagen?', ['Zusagen', 'Absagen'], [['Me encantaría ir.', 0], ['¡Claro! Con mucho gusto.', 0], ['Lo siento, no puedo.', 1], ['Tengo otro plan.', 1]], 'Me encantaría und con mucho gusto = Zusage.'),
+    Z('Zu welchem Anlass?', ['Geburtstag', 'Weihnachten', 'Neujahr'], [['¡Feliz cumpleaños!', 0], ['¡Feliz Navidad!', 1], ['¡Feliz Año Nuevo!', 2], ['Feliz cumpleaños, abuela.', 0]], 'Jeder Wunsch hat seinen Anlass.'),
+    K('Klicke die Feste an.', 'Mi *cumpleaños* es en mayo y la *boda* de mi tía es en junio', 'cumpleaños und boda.'),
+    K('Klicke die Gegenstände an, die zu einer Geburtstagsfeier gehören.', 'Hay una *tarta* con *velas* y muchos globos en la fiesta', 'tarta und velas.'),
+    S('Ordne die Wörter zu einem Satz.', ['Te', 'invito', 'a', 'mi', 'cumpleaños'], 'Te invito a mi cumpleaños.', true),
+    S('Ordne die Sätze zu einem Gespräch.', ['¿Quieres venir a mi fiesta?', 'Sí, me encantaría. ¿Cuándo es?', 'Es el sábado a las siete.', '¡Perfecto! Gracias.'], 'Einladung, Zusage, Zeit, Dank.', false),
+    H('¡Feliz cumpleaños! Esto es para ti.', 'Du hörst zwei Sätze. Was passiert?', ['Jemand gratuliert und schenkt etwas.', 'Jemand sagt ab.', 'Jemand sucht den Weg.', 'Jemand bestellt Essen.'], 0, 'Feliz cumpleaños + regalo.'),
+    H('Lo siento, no puedo ir a la fiesta.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie sagt ab.', 'Sie sagt zu.', 'Sie lädt ein.', 'Sie gratuliert.'], 0, 'no puedo = ich kann nicht.'),
+    H('La fiesta es el sábado a las siete en mi casa.', 'Du hörst einen Satz. Wann ist die Party?', ['Samstag um sieben', 'Sonntag um sieben', 'Samstag um acht', 'Freitag um sieben'], 0, 'sábado, las siete.'),
+    D('¡Feliz cumpleaños!', ['¡Feliz cumpleaños!', 'Feliz cumpleaños', 'Feliz cumpleaños!'], 'Alles Gute zum Geburtstag!'),
+    D('Te invito a mi fiesta.', ['Te invito a mi fiesta.'], 'Ich lade dich zu meiner Party ein.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es47.js ===== */
+/* Kapitel 47 (Band 2, Unidad 4): ¿Vienes o voy? – ir und venir, Fragewörter, Vorschläge und höfliche Wünsche mit dem Condicional. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es47'), {
+  inhalt: [
+    { h: 'ir oder venir?', html: `
+      <p>Beide heißen „gehen / kommen“. Es kommt auf die <b>Blickrichtung</b> an:</p>
+      ${tab(['Verb', 'Richtung', 'Beispiel'], [
+        [V('venir'), 'zu dem Ort hin, wo ich (oder du) bin / sein werde', V('¿Vienes a mi fiesta? · Vengo a tu casa a las ocho.')],
+        [V('ir'), 'von mir weg, an einen anderen Ort', V('Voy al cine. · ¿Vas a la playa?')]
+      ])}
+      <p>Wenn dich jemand ruft, antwortest du auf Spanisch mit <b>ir</b>: ${V('¡Voy!')} oder ${V('Ya voy.')} = Ich komme gleich! Das unterscheidet sich vom Deutschen und ist sehr häufig.</p>
+      <p>${V('ir')}: ${V('voy, vas, va, vamos, vais, van')} · ${V('venir')}: ${V('vengo, vienes, viene, venimos, venís, vienen')}</p>` },
+    { h: 'Alle Fragewörter auf einen Blick', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Beispiel'], [
+        [V('¿qué?'), 'was', V('¿Qué quieres?')], [V('¿quién? / ¿quiénes?'), 'wer', V('¿Quién viene?')], [V('¿cuál? / ¿cuáles?'), 'welcher', V('¿Cuál es tu favorito?')],
+        [V('¿cuándo?'), 'wann', V('¿Cuándo es la fiesta?')], [V('¿dónde?'), 'wo', V('¿Dónde vives?')], [V('¿adónde?'), 'wohin', V('¿Adónde vas?')],
+        [V('¿cómo?'), 'wie', V('¿Cómo estás?')], [V('¿cuánto / cuánta / cuántos / cuántas?'), 'wie viel / viele', V('¿Cuántos años tienes?')], [V('¿por qué?'), 'warum', V('¿Por qué llegas tarde?')]
+      ])}
+      <p>${V('¿Por qué?')} (getrennt, mit Akzent) fragt nach dem Grund. Die Antwort ist ${V('porque')} (zusammen, ohne Akzent): ${V('Porque tengo clase.')}</p>
+      <p>${V('¿Qué?')} fragt nach etwas Allgemeinem (<i>¿Qué libro?</i>). ${V('¿Cuál?')} wählt aus einer Gruppe (<i>¿Cuál prefieres?</i>).</p>` },
+    { h: 'Vorschläge und Wünsche mit dem Condicional', html: `
+      <p>Das <b>Condicional</b> bildest du aus dem <b>ganzen Infinitiv</b> plus <b>-ía, -ías, -ía, -íamos, -íais, -ían</b>. Es klingt freundlich und höflich.</p>
+      ${tab(['Spanisch', 'Deutsch'], [
+        [V('Me gustaría ir al cine.'), 'Ich würde gern ins Kino gehen.'], [V('¿Podrías ayudarme?'), 'Könntest du mir helfen?'], [V('Podríamos ir a la playa.'), 'Wir könnten an den Strand gehen.'],
+        [V('Deberías descansar.'), 'Du solltest dich ausruhen.'], [V('Querría un café, por favor.'), 'Ich hätte gern einen Kaffee.'], [V('Yo en tu lugar iría.'), 'An deiner Stelle würde ich gehen.']
+      ])}
+      <p>Unregelmäßig sind die Stämme (nur im Stamm, die Endung bleibt): <i>tener → tendría, hacer → haría, poder → podría, querer → querría, venir → vendría, salir → saldría, decir → diría</i>.</p>` }
+  ],
+  merke: `<ul>
+    <li><b>venir</b> = zum Ort des Sprechers / Hörers hin. <b>ir</b> = weg oder zu einem anderen Ort. <b>¡Voy!</b> = Ich komme gleich!</li>
+    <li>Fragewörter: <b>qué, quién, cuál, cuándo, dónde, adónde, cómo, cuánto, por qué</b>. Alle mit Akzent und ¿ ? .</li>
+    <li><b>¿por qué?</b> (Frage) · <b>porque</b> (weil).</li>
+    <li>Condicional = Infinitiv + <b>-ía, -ías, -ía, -íamos, -íais, -ían</b>: <i>me gustaría, podríamos, deberías</i>.</li>
+    <li>Unregelmäßig: <b>tendría, haría, podría, querría, vendría, saldría, diría</b>.</li></ul>`,
+  fehler: `<p>Beim Rufen sagst du nicht <s>${E('¡Vengo!')}</s>, sondern ${E('¡Voy!')} Und: <s>${E('¿Por qué no vienes? Porqué tengo clase.')}</s> → ${E('Porque tengo clase.')} Die Antwort schreibst du <b>zusammen</b> und <b>ohne Akzent</b>.</p>`,
+  eltern: `<ul>
+    <li>Rufen Sie das Kind aus dem Nebenzimmer: <i>¡Ven aquí!</i> – <i>¡Voy!</i></li>
+    <li>Lassen Sie das Kind freundlich bitten: <i>¿Podrías abrir la ventana?</i> Es hilft, die Form <i>podrías</i> mit „Könntest du …“ zu verbinden.</li></ul>`,
+  karten: [
+    ['venir', 'kommen (zum Sprecher hin)'], ['ir', 'gehen / fahren'], ['¡Voy!', 'Ich komme gleich!'], ['¿Adónde vas?', 'Wohin gehst du?'], ['¿Dónde estás?', 'Wo bist du?'], ['¿Cuándo?', 'Wann?'], ['¿Quién?', 'Wer?'],
+    ['¿Cuál?', 'Welcher?'], ['¿Cuántos?', 'Wie viele?'], ['¿Por qué?', 'Warum?'], ['porque', 'weil'], ['Me gustaría…', 'Ich würde gern …'], ['¿Podrías ayudarme?', 'Könntest du mir helfen?'],
+    ['Podríamos…', 'Wir könnten …'], ['Deberías…', 'Du solltest …'], ['Querría…', 'Ich hätte gern …'], ['tendría', 'ich / er hätte'], ['haría', 'ich / er würde machen'], ['vendría', 'ich / er würde kommen'], ['saldría', 'ich / er würde ausgehen']
+  ],
+  pool: [
+    A('Du wirst gerufen. Was antwortest du?', ['¡Voy!', '¡Vengo!', '¡Voy aquí!', '¡Voy a!'], 0, 'Auf Spanisch: ¡Voy!'),
+    A('Welches Verb passt? „¿___ a mi fiesta?“ (Kommst du)', ['Vienes', 'Vas', 'Vais', 'Vamos'], 0, 'zum Ort des Sprechers hin: venir.'),
+    A('Was bedeutet „¿Adónde vas?“', ['Wohin gehst du?', 'Wo bist du?', 'Woher kommst du?', 'Wann gehst du?'], 0, 'adónde = wohin.'),
+    A('Welches Fragewort fragt nach dem Grund?', ['¿Por qué?', '¿Cómo?', '¿Cuál?', '¿Cuándo?'], 0, 'por qué = warum.'),
+    A('Was ist die Antwort auf „¿Por qué?“', ['Porque…', 'Por qué…', 'Porqué…', 'Por que…'], 0, 'Antwort: porque (zusammen, kein Akzent).'),
+    A('Wie bildest du das Condicional von „gustar“ (3. Person)?', ['gustaría', 'gustará', 'gustaba', 'gustó'], 0, 'Infinitiv + ía.'),
+    A('Was bedeutet „¿Podrías ayudarme?“', ['Könntest du mir helfen?', 'Kannst du mir helfen?', 'Hast du mir geholfen?', 'Hilfst du mir?'], 0, 'podrías = du könntest.'),
+    A('Wie heißt „ich hätte“ im Condicional?', ['tendría', 'tenería', 'tendré', 'tuve'], 0, 'tener → tendría (Stamm tendr-).'),
+    L('¡___ ! (Ich komme gleich!)', ['Voy', 'voy'], 'ir: voy.', 'Setze die Verbform ein.'),
+    L('¿___ vas? (wohin)', ['Adónde', 'adónde', 'Adonde', 'adonde'], 'adónde = wohin.', 'Schreibe das Wort.'),
+    L('¿___ años tienes? (wie viele)', ['Cuántos', 'cuántos', 'Cuantos', 'cuantos'], 'cuántos.', 'Schreibe das Wort.'),
+    L('Me ___ ir al cine. (gustar, Condicional)', ['gustaría', 'gustaria'], 'me gustaría = ich würde gern.', 'Setze die Verbform ein.'),
+    L('Nosotros ___ ir a la playa. (poder, Condicional)', ['podríamos', 'podriamos'], 'podr + íamos.', 'Setze die Verbform ein.'),
+    L('No voy ___ tengo clase. (weil)', ['porque'], 'porque = weil.', 'Schreibe das Wort.'),
+    Z('Frage oder Antwort?', ['Frage (por qué)', 'Antwort (porque)'], [['¿___ no vienes?', 0], ['___ tengo clase.', 1], ['¿___ llegas tarde?', 0], ['___ estoy cansado.', 1]], 'Frage: por qué, Antwort: porque.'),
+    Z('Welche Wörter gehören zusammen?', ['Zeit', 'Ort', 'Person'], [['¿Cuándo?', 0], ['¿Dónde?', 1], ['¿Quién?', 2], ['¿Adónde?', 1]], 'cuándo = Zeit, dónde / adónde = Ort, quién = Person.'),
+    K('Klicke die Fragewörter an.', 'Quiero saber *cuándo* es la fiesta y *dónde* vive Ana', 'cuándo und dónde sind Fragewörter, auch in der indirekten Frage mit Akzent.'),
+    K('Klicke die Condicional-Formen an.', 'Me *gustaría* ir contigo y *podríamos* ir al cine pero *deberías* descansar', 'gustaría, podríamos, deberías.'),
+    S('Ordne die Wörter zu einer Frage.', ['¿Adónde', 'vas', 'el', 'sábado?'], '¿Adónde vas el sábado?', true),
+    S('Ordne die Wörter zu einem Satz.', ['Podríamos', 'ir', 'al', 'cine', 'juntos'], 'Podríamos ir al cine juntos.', true),
+    H('¿Vienes a mi fiesta el sábado?', 'Du hörst eine Frage. Was will die Person wissen?', ['ob du am Samstag zur Party kommst', 'wo die Party ist', 'wie du heißt', 'wann die Schule beginnt'], 0, 'venir a mi fiesta.'),
+    H('Me gustaría un helado de chocolate, por favor.', 'Du hörst einen Satz. Was möchte die Person?', ['ein Schokoladeneis', 'eine Torte', 'einen Kaffee', 'ein Wasser'], 0, 'helado de chocolate.'),
+    H('¿Podrías abrir la ventana, por favor?', 'Du hörst eine Bitte. Was soll geschehen?', ['das Fenster öffnen', 'die Tür schließen', 'das Licht ausmachen', 'ein Buch bringen'], 0, 'abrir la ventana.'),
+    D('¿Adónde vas?', ['¿Adónde vas?', 'Adónde vas?', 'Adonde vas?'], 'Wohin gehst du?'),
+    D('Me gustaría ir al cine.', ['Me gustaría ir al cine.', 'Me gustaria ir al cine.'], 'Ich würde gern ins Kino gehen.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es48.js ===== */
+/* Kapitel 48 (Band 2, Unidad 4): Se lo doy – direktes und indirektes Pronomen zusammen. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es48'), {
+  inhalt: [
+    { h: 'Zwei Pronomen im Satz', html: `
+      <p>Viele Verben haben zwei Ergänzungen: <b>was</b> (direktes Objekt) und <b>wem</b> (indirektes Objekt). Beide kannst du durch kleine Wörter ersetzen.</p>
+      ${tab(['wem? (indirekt)', 'was? (direkt)'], [
+        [V('me, te, le, nos, os, les'), V('lo, la, los, las')]
+      ])}
+      <p>${V('Doy el regalo a mi madre.')} → ${V('Se lo doy.')} (Ich gebe es ihr.)<br>${V('Te regalo un libro.')} → ${V('Te lo regalo.')} (Ich schenke es dir.)</p>
+      <p><b>Reihenfolge:</b> immer zuerst das <b>indirekte</b> (wem), dann das <b>direkte</b> (was), beide <b>vor</b> dem Verb: <i>me lo da, te la trae, nos los explica</i>.</p>` },
+    { h: 'le / les werden zu se', html: `
+      <p>Vor <i>lo, la, los, las</i> darf nie <i>le / les</i> stehen. Dort wird daraus <b>se</b>:</p>
+      ${tab(['Statt', 'sagst du', 'Deutsch'], [
+        [E('<s>le lo doy</s>'), V('se lo doy'), 'ich gebe es ihm / ihr / Ihnen'], [E('<s>les la explico</s>'), V('se la explico'), 'ich erkläre sie ihnen / Ihnen'],
+        [V('Le regalo flores a Ana.'), V('Se las regalo.'), 'Ich schenke sie ihr.']
+      ])}
+      <p>Weil <i>se</i> vieles heißen kann (ihm, ihr, ihnen, Ihnen), setzt man oft zur Klärung dazu: ${V('Se lo doy a Ana.')} · ${V('Se lo doy a ellos.')}</p>` },
+    { h: 'Mit Infinitiv und Gerundio', html: `
+      <p>Bei Infinitiv und Gerundio hast du zwei Möglichkeiten: <b>vor</b> dem konjugierten Verb oder <b>angehängt</b> (zusammengeschrieben, mit Akzent):</p>
+      ${tab(['vor dem Verb', 'angehängt'], [
+        [V('Te lo voy a dar.'), V('Voy a dártelo.')], [V('Se lo estoy explicando.'), V('Estoy explicándoselo.')], [V('Me lo quiero comprar.'), V('Quiero comprármelo.')]
+      ])}
+      <p>Beim Anhängen entsteht ein Akzent, damit die Betonung bleibt: <i>dar → dármelo, explicando → explicándomelo</i>.</p>` }
+  ],
+  merke: `<ul>
+    <li>Reihenfolge: <b>wem</b> (me, te, le, nos, os, les) vor <b>was</b> (lo, la, los, las): <i>me lo da</i>.</li>
+    <li><b>le / les + lo / la / los / las → se lo / se la / se los / se las</b>.</li>
+    <li>Bei Infinitiv: <b>te lo voy a dar</b> oder <b>voy a dártelo</b> (angehängt, mit Akzent).</li>
+    <li>Zur Klärung: <b>Se lo doy a Ana.</b> / <b>a ellos</b>.</li></ul>`,
+  fehler: `<p><s>${E('Le lo doy.')}</s> → ${E('Se lo doy.')} <s>${E('Lo me da.')}</s> → ${E('Me lo da.')} Zwei Regeln: <b>nie</b> <i>le lo</i>, und das <b>indirekte</b> Pronomen steht immer <b>vor</b> dem direkten.</p>`,
+  eltern: `<ul>
+    <li>Das Kind sagt einen Satz, Sie fragen nach: <i>¿Quién te da el regalo?</i> – <i>Mi tía me lo da.</i></li>
+    <li>Spiel „Wer hat was?“: Sie zeigen auf einen Gegenstand und fragen <i>¿Me lo das?</i> Das Kind antwortet <i>Te lo doy / Se lo doy a …</i></li></ul>`,
+  karten: [
+    ['me lo da', 'er / sie gibt es mir'], ['te lo doy', 'ich gebe es dir'], ['se lo doy', 'ich gebe es ihm / ihr / Ihnen'], ['nos lo explica', 'er erklärt es uns'], ['os lo regalo', 'ich schenke es euch'],
+    ['se la explico', 'ich erkläre sie ihm / ihr'], ['se los traigo', 'ich bringe sie ihm / ihr'], ['se las compro', 'ich kaufe sie ihm / ihr'], ['dar', 'geben'], ['regalar', 'schenken'], ['enseñar', 'zeigen / beibringen'],
+    ['explicar', 'erklären'], ['traer', 'bringen'], ['prestar', 'leihen'], ['mandar', 'schicken'], ['decir', 'sagen'], ['Voy a dártelo.', 'Ich werde es dir geben.'], ['Te lo voy a dar.', 'Ich werde es dir geben.']
+  ],
+  pool: [
+    A('Wie ersetzt du „Doy el libro a Ana“?', ['Se lo doy.', 'Le lo doy.', 'Lo le doy.', 'Se doy lo.'], 0, 'le + lo = se lo.'),
+    A('Welche Reihenfolge stimmt?', ['Me lo da.', 'Lo me da.', 'Da me lo.', 'Me da lo.'], 0, 'indirekt (me) vor direkt (lo).'),
+    A('Was bedeutet „Te lo regalo“?', ['Ich schenke es dir.', 'Du schenkst es mir.', 'Ich schenke dir nichts.', 'Er schenkt es dir.'], 0, 'te = dir, lo = es.'),
+    A('Was ersetzt „la“ in „Se la explico“?', ['die Lektion (weiblich)', 'das Buch (männlich)', 'die Bücher', 'die Person'], 0, 'la = weiblich, Einzahl.'),
+    A('Was ersetzt „los“ in „Se los traigo“?', ['männliche Dinge (Mehrzahl)', 'weibliche Dinge', 'ein Ding (männlich)', 'die Person'], 0, 'los = männlich, Mehrzahl.'),
+    A('Welche Form ist richtig?', ['Voy a dártelo.', 'Voy a darlote.', 'Voy a dar telo.', 'Voy a dárlote.'], 0, 'angehängt: dártelo (mit Akzent).'),
+    A('Wie sagst du „Ich zeige sie dir“ (die Fotos)?', ['Te las enseño.', 'Te los enseño.', 'Las te enseño.', 'Se las enseño.'], 0, 'fotos → las; wem = te.'),
+    A('Wie sagst du „Er erklärt es uns“ (el problema)?', ['Nos lo explica.', 'Lo nos explica.', 'Se lo explica.', 'Nos la explica.'], 0, 'wem = nos, was = lo.'),
+    L('Mi madre ___ da. (es mir)', ['me lo'], 'me lo da.', 'Ergänze die beiden Pronomen.'),
+    L('Yo ___ doy. (es dir)', ['te lo'], 'te lo doy.', 'Ergänze die beiden Pronomen.'),
+    L('Yo ___ regalo a Ana. (sie, die Blumen)', ['se las'], 'las = Blumen, se = ihr.', 'Ergänze die beiden Pronomen.'),
+    L('Yo ___ explico a mis amigos. (sie, die Regel)', ['se la'], 'se la explico.', 'Ergänze die beiden Pronomen.'),
+    L('Voy a ___ . (dir geben, Infinitiv angehängt; lo = es)', ['dártelo', 'dartelo'], 'dar + te + lo = dártelo.', 'Schreibe das Wort.'),
+    L('___ lo doy a Pablo. (ihm)', ['Se', 'se'], 'le lo → se lo.', 'Welches Wort fehlt?'),
+    Z('Welches Pronomen steht für „wem“, welches für „was“?', ['wem (indirekt)', 'was (direkt)'], [['me', 0], ['te', 0], ['lo', 1], ['las', 1]], 'me, te, le, nos, os, les = wem; lo, la, los, las = was.'),
+    Z('Ordne zu: le / se?', ['le / les', 'se'], [['Le doy un libro.', 0], ['Se lo doy.', 1], ['Les explico la regla.', 0], ['Se la explico.', 1]], 'Vor lo, la, los, las wird le zu se.'),
+    K('Klicke die Wörter an, die „le“ ersetzen.', 'Yo *se* lo doy a Ana y tú *se* lo das a Pablo', 'Vor lo wird le zu se.'),
+    K('Klicke das Pronomen an, das „es“ ersetzt.', 'Mi padre me *lo* regala el sábado', 'lo = es.'),
+    S('Ordne die Wörter zu einem Satz.', ['Mi', 'madre', 'me', 'lo', 'da'], 'Mi madre me lo da.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Se', 'lo', 'doy', 'a', 'Pablo'], 'Se lo doy a Pablo.', true),
+    H('Te lo regalo por tu cumpleaños.', 'Du hörst einen Satz. Was geschieht?', ['Etwas wird dir zum Geburtstag geschenkt.', 'Etwas wird verkauft.', 'Etwas wird verloren.', 'Etwas wird geliehen.'], 0, 'regalar = schenken.'),
+    H('Se lo explico a mi hermana.', 'Du hörst einen Satz. Wem wird etwas erklärt?', ['der Schwester', 'dem Bruder', 'den Eltern', 'dir'], 0, 'a mi hermana.'),
+    H('Voy a dártelo mañana.', 'Du hörst einen Satz. Wann?', ['morgen', 'heute', 'gestern', 'nächste Woche'], 0, 'mañana = morgen.'),
+    D('Me lo da mi tía.', ['Me lo da mi tía.', 'Me lo da mi tia.'], 'Meine Tante gibt es mir.'),
+    D('Se lo doy a Ana.', ['Se lo doy a Ana.'], 'Ich gebe es Ana.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es49.js ===== */
+/* Kapitel 49 (Band 2, Unidad 5): Hay un problema – Probleme, Beschwerden, Sprachreise, Ferien mit Pannen. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es49'), {
+  inhalt: [
+    { h: 'Probleme nennen', html: `
+      ${tab(['Spanisch', 'Deutsch'], [
+        [V('Hay un problema.'), 'Es gibt ein Problem.'], [V('No funciona.'), 'Es funktioniert nicht.'], [V('Está roto / rota.'), 'Es ist kaputt.'],
+        [V('Falta algo.'), 'Es fehlt etwas.'], [V('Hace mucho ruido.'), 'Es ist sehr laut.'], [V('Está sucio / sucia.'), 'Es ist schmutzig.'],
+        [V('No hay agua caliente.'), 'Es gibt kein warmes Wasser.'], [V('He perdido mi maleta.'), 'Ich habe meinen Koffer verloren.']
+      ])}
+      <p>Geräte: ${V('la calefacción')} (Heizung), ${V('el aire acondicionado')} (Klimaanlage), ${V('la llave')} (Schlüssel), ${V('el wifi')} (WLAN), ${V('la ducha')} (Dusche).</p>` },
+    { h: 'Sich höflich beschweren', html: `
+      ${tab(['Spanisch', 'Deutsch'], [
+        [V('Perdone, tengo una queja.'), 'Entschuldigung, ich habe eine Beschwerde.'], [V('La ducha no funciona.'), 'Die Dusche funktioniert nicht.'],
+        [V('¿Puede arreglarlo, por favor?'), 'Können Sie das bitte reparieren?'], [V('Quiero hablar con el director.'), 'Ich möchte mit dem Direktor sprechen.'],
+        [V('Necesito otra habitación.'), 'Ich brauche ein anderes Zimmer.'], [V('No estoy contento / contenta.'), 'Ich bin nicht zufrieden.']
+      ])}
+      <p>Und die Antwort der anderen Seite: ${V('Lo siento mucho.')} · ${V('Ahora mismo lo soluciono.')} (Ich löse das sofort.) · ${V('Le damos otra habitación.')} (Wir geben Ihnen ein anderes Zimmer.) · ${V('Sin problema.')}</p>` },
+    { h: 'Sprachreise und Gastfamilie', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('el curso de idiomas'), 'der Sprachkurs', V('la familia de acogida'), 'die Gastfamilie'],
+        [V('la residencia'), 'das Wohnheim', V('el profesor / la profesora'), 'Lehrer / Lehrerin'],
+        [V('la excursión'), 'der Ausflug', V('el horario'), 'der Zeitplan']
+      ])}
+      <p class="es">${V('Estoy en Valencia en un curso de idiomas. Vivo con una familia muy amable, pero mi habitación es pequeña y no hay wifi. ¿Podría hablar con la profesora?')}</p>
+      <p>Mit <b>¿Podría …?</b> (Könnte ich …?) fragst du besonders höflich (Condicional).</p>` }
+  ],
+  merke: `<ul>
+    <li><b>No funciona</b> (geht nicht), <b>está roto</b> (kaputt), <b>falta</b> (fehlt), <b>hay un problema</b>.</li>
+    <li>Beschweren: <b>Perdone, tengo una queja. ¿Puede arreglarlo? Necesito…</b></li>
+    <li>Höflich fragen: <b>¿Podría…?</b> · mit „Sie“: <b>usted</b>-Form (<i>puede, tiene</i>).</li>
+    <li>Antwort der Gegenseite: <b>Lo siento mucho. Ahora mismo lo soluciono.</b></li></ul>`,
+  fehler: `<p>Bei fremden Erwachsenen, an der Rezeption und im Sekretariat verwendest du die <b>höfliche Form (usted)</b>: <s>${E('¿Puedes arreglarlo?')}</s> unter Freunden, aber ${E('¿Puede arreglarlo?')} im Hotel. Und: <i>funcionar</i> heißt „funktionieren“, <s>${E('Mi móvil no funciono.')}</s> → ${E('Mi móvil no funciona.')}</p>`,
+  eltern: `<ul>
+    <li>Rollenspiel „Hotel“: Sie sind die Rezeption, das Kind beschwert sich: <i>Perdone, la ducha no funciona.</i> Antworten Sie mit <i>Lo siento. Ahora mismo lo soluciono.</i></li>
+    <li>Das Kind nennt drei Dinge, die „no funcionan“ (wifi, ducha, calefacción).</li></ul>`,
+  karten: [
+    ['el problema', 'das Problem'], ['no funciona', 'funktioniert nicht'], ['está roto', 'ist kaputt'], ['faltar', 'fehlen'], ['sucio', 'schmutzig'], ['el ruido', 'der Lärm'], ['la queja', 'die Beschwerde'],
+    ['arreglar', 'reparieren / in Ordnung bringen'], ['la calefacción', 'die Heizung'], ['el aire acondicionado', 'die Klimaanlage'], ['la llave', 'der Schlüssel'], ['la ducha', 'die Dusche'], ['el curso de idiomas', 'der Sprachkurs'],
+    ['la familia de acogida', 'die Gastfamilie'], ['la excursión', 'der Ausflug'], ['Perdone.', 'Entschuldigung.'], ['Lo siento mucho.', 'Es tut mir sehr leid.'], ['Ahora mismo.', 'Sofort.'], ['Necesito otra habitación.', 'Ich brauche ein anderes Zimmer.'], ['No estoy contento.', 'Ich bin nicht zufrieden.']
+  ],
+  pool: [
+    A('Was bedeutet „No funciona“?', ['Es funktioniert nicht.', 'Es ist neu.', 'Es ist teuer.', 'Es fehlt.'], 0, 'funcionar = funktionieren.'),
+    A('Was bedeutet „Está roto“?', ['Es ist kaputt.', 'Es ist rot.', 'Es ist neu.', 'Es ist sauber.'], 0, 'roto = kaputt.'),
+    A('Wie bittest du im Hotel höflich um Hilfe?', ['¿Puede arreglarlo, por favor?', '¿Puedes arreglarlo?', 'Arregla lo.', '¿Arreglo?'], 0, 'usted-Form: puede.'),
+    A('Was bedeutet „Tengo una queja“?', ['Ich habe eine Beschwerde.', 'Ich habe eine Frage.', 'Ich habe ein Problem mit dir.', 'Ich bin müde.'], 0, 'la queja = Beschwerde.'),
+    A('Was bedeutet „la familia de acogida“?', ['die Gastfamilie', 'die große Familie', 'die Familie im Hotel', 'die Familie des Lehrers'], 0, 'acogida = Aufnahme.'),
+    A('Wie sagst du „Die Heizung funktioniert nicht“?', ['La calefacción no funciona.', 'La calefacción no funcionas.', 'Calefacción no es.', 'La calefacción no hay.'], 0, 'funciona (3. Person).'),
+    A('Was antwortet die Rezeption freundlich?', ['Lo siento mucho. Ahora mismo lo soluciono.', 'No me importa.', 'Es su problema.', 'Hasta luego.'], 0, 'Entschuldigung und sofortige Hilfe.'),
+    A('Was bedeutet „Falta una toalla“?', ['Es fehlt ein Handtuch.', 'Das Handtuch ist neu.', 'Es gibt zu viele Handtücher.', 'Das Handtuch ist nass.'], 0, 'faltar = fehlen.'),
+    L('La ducha no ___ . (funcionar)', ['funciona'], 'ella funciona.', 'Setze die Verbform ein.'),
+    L('Mi habitación está ___ . (schmutzig)', ['sucia'], 'habitación weiblich: sucia.', 'Schreibe das Wort.'),
+    L('Perdone, tengo una ___ . (Beschwerde)', ['queja'], 'una queja.', 'Schreibe das Wort.'),
+    L('No hay ___ caliente. (Wasser)', ['agua'], 'el agua.', 'Schreibe das Wort.'),
+    L('Necesito ___ habitación. (eine andere)', ['otra'], 'otra habitación.', 'Schreibe das Wort.'),
+    L('¿___ hablar con el director? (Könnte ich)', ['Podría', 'podría', 'Podria', 'podria'], 'Condicional von poder.', 'Setze die Verbform ein.'),
+    Z('Hotelproblem oder Lösung?', ['Problem', 'Lösung'], [['No funciona el wifi.', 0], ['Hace mucho ruido.', 0], ['Ahora mismo lo arreglo.', 1], ['Le damos otra habitación.', 1]], 'Das sind Probleme und Lösungsvorschläge.'),
+    Z('Wie sprichst du? tú oder usted?', ['tú (Freund)', 'usted (Rezeption)'], [['¿Puedes ayudarme?', 0], ['¿Puede ayudarme?', 1], ['¿Tienes la llave?', 0], ['¿Tiene la llave?', 1]], 'Puede, tiene = usted.'),
+    K('Klicke an, was nicht funktioniert.', 'En mi habitación la *calefacción* no funciona y la *ducha* tampoco', 'calefacción und ducha.'),
+    K('Klicke die Verbform an, die „ich löse“ bedeutet.', 'Lo siento mucho y ahora mismo *soluciono* el problema', 'soluciono = ich löse.'),
+    S('Ordne die Wörter zu einem Satz.', ['Perdone,', 'tengo', 'una', 'queja'], 'Perdone, tengo una queja.', true),
+    S('Ordne die Sätze zu einem Gespräch.', ['Perdone, la ducha no funciona.', 'Lo siento mucho. ¿Qué habitación es?', 'La 205, en la segunda planta.', 'Ahora mismo mando a un técnico.'], 'Problem, Frage, Antwort, Lösung.', false),
+    H('Perdone, la calefacción no funciona.', 'Du hörst einen Satz. Was ist das Problem?', ['Die Heizung funktioniert nicht.', 'Die Dusche ist kalt.', 'Das WLAN ist langsam.', 'Der Schlüssel fehlt.'], 0, 'calefacción = Heizung.'),
+    H('Necesito otra habitación porque hay mucho ruido.', 'Du hörst einen Satz. Warum braucht die Person ein anderes Zimmer?', ['Es ist zu laut.', 'Es ist zu dunkel.', 'Es ist zu klein.', 'Es ist zu kalt.'], 0, 'ruido = Lärm.'),
+    H('Lo siento mucho. Ahora mismo lo soluciono.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie entschuldigt sich und hilft sofort.', 'Sie lehnt ab.', 'Sie lacht.', 'Sie fragt nach dem Preis.'], 0, 'Lo siento = Entschuldigung.'),
+    D('La ducha no funciona.', ['La ducha no funciona.'], 'Die Dusche funktioniert nicht.'),
+    D('Necesito otra habitación.', ['Necesito otra habitación.', 'Necesito otra habitacion.'], 'Ich brauche ein anderes Zimmer.')
+  ]
+});
+
+}
+
+{
 /* ===== module/es5.js ===== */
 /* Kapitel 5: ¿Qué te gusta? (gustar, Essen, Hobbys, Verben auf -er und -ir, ir, hacer, porque). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'es5'), {
@@ -3390,6 +4200,153 @@ Object.assign(THEMEN.find(t => t.id === 'es5'), {
     H('Mi hermano vive en Madrid y come mucho.', 'Du hörst einen Satz. Wo wohnt der Bruder?', ['in Madrid', 'in Viena', 'in Roma', 'in Berlín'], 0, 'vive en Madrid = er wohnt in Madrid.'),
     D('Me gusta bailar.', ['Me gusta bailar.'], 'Me gusta bailar. = Ich tanze gern.'),
     D('Bebo leche y como pan.', ['Bebo leche y como pan.'], 'Bebo leche y como pan. = Ich trinke Milch und esse Brot.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es50.js ===== */
+/* Kapitel 50 (Band 2, Unidad 5): No te preocupes – Krankheit, Apotheke, verneinter Imperativ. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es50'), {
+  inhalt: [
+    { h: 'Krank sein: Symptome', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('Tengo fiebre.'), 'Ich habe Fieber.', V('Tengo tos.'), 'Ich habe Husten.'],
+        [V('Me duele la cabeza.'), 'Ich habe Kopfschmerzen.', V('Me duele la garganta.'), 'Mir tut der Hals weh.'],
+        [V('Estoy resfriado / resfriada.'), 'Ich bin erkältet.', V('Tengo gripe.'), 'Ich habe die Grippe.'],
+        [V('Me encuentro mal.'), 'Mir geht es schlecht.', V('Estoy mareado / mareada.'), 'Mir ist schwindlig.']
+      ])}
+      <p>Nützlich: ${V('estar enfermo / enferma')} (krank sein), ${V('ponerse bien')} (gesund werden), ${V('tener alergia')}, ${V('tener náuseas')} (Übelkeit).</p>` },
+    { h: 'Apotheke und Arzt', html: `
+      ${tab(['Spanisch', 'Deutsch', 'Spanisch', 'Deutsch'], [
+        [V('la farmacia'), 'die Apotheke', V('el médico / la médica'), 'der Arzt / die Ärztin'],
+        [V('la pastilla'), 'die Tablette', V('el jarabe'), 'der Hustensaft'],
+        [V('la receta'), 'das Rezept', V('el termómetro'), 'das Thermometer'],
+        [V('la cita'), 'der Termin', V('la medicina'), 'das Medikament']
+      ])}
+      <p>${V('Quisiera algo para la tos.')} (Ich hätte gern etwas gegen Husten.) · ${V('Tome una pastilla cada ocho horas.')} (Nehmen Sie alle acht Stunden eine Tablette.) · ${V('Necesito una cita con el médico.')}</p>` },
+    { h: 'Der verneinte Imperativ: no comas!', html: `
+      <p>Beim Verbot („Iss nicht!“) wird der Imperativ anders gebildet als beim Befehl. Du nimmst die <b>Subjuntivo-Form</b> und setzt <b>no</b> davor.</p>
+      ${tab(['Verb', 'Befehl (tú)', 'Verbot (tú)', 'Verbot (vosotros)'], [
+        [V('hablar'), V('habla'), V('no hables'), V('no habléis')], [V('comer'), V('come'), V('no comas'), V('no comáis')], [V('escribir'), V('escribe'), V('no escribas'), V('no escribáis')],
+        [V('hacer'), V('haz'), V('no hagas'), V('no hagáis')], [V('ir'), V('ve'), V('no vayas'), V('no vayáis')], [V('ser'), V('sé'), V('no seas'), V('no seáis')]
+      ])}
+      <p>Regel für tú: <b>-ar → -es</b>, <b>-er / -ir → -as</b>. Pronomen stehen <b>vor</b> dem Verb: ${V('No te levantes.')} · ${V('No lo comas.')} (beim Befehl hängen sie hinten: <i>¡Levántate! ¡Cómelo!</i>)</p>
+      <p>${V('No te preocupes.')} (Mach dir keine Sorgen.) · ${V('No hables con la boca llena.')} · ${V('No bebas agua fría.')} · ${V('No salgas sin abrigo.')}</p>` }
+  ],
+  merke: `<ul>
+    <li><b>Me duele la cabeza / la garganta</b> · <b>tengo fiebre / tos / gripe</b> · <b>estoy resfriado</b>.</li>
+    <li>Apotheke: <b>la pastilla, el jarabe, la receta</b>. Arzt: <b>una cita</b>.</li>
+    <li>Verbot (tú): <b>no + Subjuntivo-Form</b>: <i>no hables, no comas, no escribas</i>.</li>
+    <li>-ar → <b>-es</b>, -er / -ir → <b>-as</b>. Unregelmäßig: <b>no hagas, no vayas, no seas, no pongas, no salgas</b>.</li>
+    <li>Pronomen beim Verbot <b>vor</b> dem Verb: <b>no te levantes</b>.</li></ul>`,
+  fehler: `<p><s>${E('No habla.')}</s> als Verbot ist falsch → ${E('No hables.')} Und beim Verbot nie <s>${E('No levántate.')}</s>, sondern ${E('No te levantes.')} Das Pronomen steht <b>vor</b> dem Verb.</p>`,
+  eltern: `<ul>
+    <li>Spielen Sie Arzt und Patient: Sie sagen <i>¿Qué te pasa?</i> Das Kind antwortet <i>Me duele la cabeza / Tengo fiebre.</i></li>
+    <li>Verbote üben: Sie sagen <i>No comas…</i> und das Kind ergänzt einen sinnvollen Satz. Merkhilfe: -ar → -<b>e</b>s, -er/-ir → -<b>a</b>s (der „Vokalwechsel“).</li></ul>`,
+  karten: [
+    ['la fiebre', 'das Fieber'], ['la tos', 'der Husten'], ['la gripe', 'die Grippe'], ['resfriado', 'erkältet'], ['la garganta', 'der Hals'], ['mareado', 'schwindlig'], ['la farmacia', 'die Apotheke'],
+    ['la pastilla', 'die Tablette'], ['el jarabe', 'der Hustensaft'], ['la receta', 'das Rezept'], ['la cita', 'der Termin'], ['Me duele la cabeza.', 'Ich habe Kopfschmerzen.'], ['Me encuentro mal.', 'Mir geht es schlecht.'],
+    ['No te preocupes.', 'Mach dir keine Sorgen.'], ['no hables', 'sprich nicht'], ['no comas', 'iss nicht'], ['no hagas', 'mach nicht'], ['no vayas', 'geh nicht'], ['no seas', 'sei nicht'], ['no te levantes', 'steh nicht auf']
+  ],
+  pool: [
+    A('Was bedeutet „Tengo fiebre“?', ['Ich habe Fieber.', 'Ich habe Hunger.', 'Ich habe Durst.', 'Ich habe Husten.'], 0, 'fiebre = Fieber.'),
+    A('Was bedeutet „Me duele la garganta“?', ['Mir tut der Hals weh.', 'Mir tut der Kopf weh.', 'Ich habe Husten.', 'Ich habe Hunger.'], 0, 'garganta = Hals.'),
+    A('Wie heißt „die Tablette“?', ['la pastilla', 'la receta', 'la cita', 'el jarabe'], 0, 'la pastilla.'),
+    A('Wie sagst du „Iss nicht!“ (tú)?', ['¡No comas!', '¡No come!', '¡No comes!', '¡No comer!'], 0, 'Verbot: no comas.'),
+    A('Wie sagst du „Sprich nicht!“ (tú)?', ['¡No hables!', '¡No habla!', '¡No hablas!', '¡No hablar!'], 0, 'Verbot: no hables.'),
+    A('Wie sagst du „Mach das nicht!“ (tú)?', ['¡No lo hagas!', '¡No lo haz!', '¡No lo hace!', '¡No hazlo!'], 0, 'hacer → no hagas.'),
+    A('Wie sagst du „Mach dir keine Sorgen!“?', ['¡No te preocupes!', '¡No preocúpate!', '¡No te preocupa!', '¡Te no preocupes!'], 0, 'Pronomen vor dem Verb.'),
+    A('Was sagst du in der Apotheke?', ['Quisiera algo para la tos.', 'Tengo una cita.', 'Me duele la receta.', 'Estoy en la farmacia.'], 0, 'algo para la tos = etwas gegen Husten.'),
+    L('¡No ___ ! (hablar, tú)', ['hables'], '-ar → -es.', 'Setze die Verbform ein.'),
+    L('¡No ___ ! (comer, tú)', ['comas'], '-er → -as.', 'Setze die Verbform ein.'),
+    L('¡No ___ ! (ir, tú)', ['vayas'], 'ir → vayas.', 'Setze die Verbform ein.'),
+    L('¡No te ___ ! (levantarse, tú)', ['levantes'], 'Pronomen vorn, -ar → -es.', 'Setze die Verbform ein.'),
+    L('Me ___ la cabeza. (weh tun)', ['duele'], 'doler: me duele.', 'Setze die Verbform ein.'),
+    L('Tengo ___ y estoy cansado. (Fieber)', ['fiebre'], 'la fiebre.', 'Schreibe das Wort.'),
+    Z('Befehl oder Verbot?', ['Befehl', 'Verbot'], [['come', 0], ['habla', 0], ['no comas', 1], ['no hables', 1]], 'Das Verbot hat die Subjuntivo-Form.'),
+    Z('Wo tut es weh?', ['Kopf', 'Hals', 'Bauch'], [['Me duele la cabeza.', 0], ['Me duele la garganta.', 1], ['Me duele la barriga.', 2], ['Tengo dolor de cabeza.', 0]], 'cabeza = Kopf, garganta = Hals, barriga = Bauch.'),
+    K('Klicke die Verbote an.', 'No *comas* mucho dulce y no *bebas* agua muy fría', 'comas und bebas.'),
+    K('Klicke die Krankheiten an.', 'Tengo *gripe* y *tos* pero no tengo hambre', 'gripe und tos.'),
+    S('Ordne die Wörter zu einem Satz.', ['No', 'te', 'preocupes', 'por', 'el', 'examen'], 'No te preocupes por el examen.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Me', 'duele', 'la', 'cabeza', 'y', 'tengo', 'fiebre'], 'Me duele la cabeza y tengo fiebre.', true),
+    H('Me duele la garganta y tengo tos.', 'Du hörst einen Satz. Was hat die Person?', ['Halsschmerzen und Husten', 'Kopfschmerzen und Fieber', 'Bauchweh und Durst', 'nur Schnupfen'], 0, 'garganta und tos.'),
+    H('No comas tantos dulces, por favor.', 'Du hörst einen Satz. Was wird verboten?', ['zu viele Süßigkeiten essen', 'Wasser trinken', 'laufen', 'schlafen'], 0, 'dulces = Süßes.'),
+    H('Quisiera algo para la fiebre, por favor.', 'Du hörst einen Satz. Wo ist die Person?', ['in der Apotheke', 'in der Schule', 'am Bahnhof', 'im Kino'], 0, 'algo para la fiebre = Apotheke.'),
+    D('Me duele la cabeza.', ['Me duele la cabeza.'], 'Ich habe Kopfschmerzen.'),
+    D('No te preocupes.', ['No te preocupes.'], 'Mach dir keine Sorgen.')
+  ]
+});
+
+}
+
+{
+/* ===== module/es51.js ===== */
+/* Kapitel 51 (Band 2, Unidad 5): Está roto, está cerrado – das Partizip als Adjektiv, estar + Partizip. Alle Beispiele und Aufgaben sind eigene. */
+Object.assign(THEMEN.find(t => t.id === 'es51'), {
+  inhalt: [
+    { h: 'Das Partizip als Eigenschaftswort', html: `
+      <p>Das Partizip (<i>hablado, comido, vivido</i>) kennst du vom Perfecto (<i>he comido</i>). Es kann aber auch wie ein <b>Adjektiv</b> gebraucht werden. Dann <b>richtet es sich nach dem Nomen</b> in Geschlecht und Zahl: -o / -a / -os / -as.</p>
+      ${tab(['Infinitiv', 'Partizip', 'als Adjektiv', 'Deutsch'], [
+        [V('cerrar'), V('cerrado'), V('la tienda cerrada'), 'das geschlossene Geschäft'], [V('abrir'), V('abierto'), V('la puerta abierta'), 'die offene Tür'],
+        [V('romper'), V('roto'), V('los platos rotos'), 'die kaputten Teller'], [V('cansar'), V('cansado'), V('Estoy cansada.'), 'Ich bin müde.'],
+        [V('perder'), V('perdido'), V('una llave perdida'), 'ein verlorener Schlüssel'], [V('preocupar'), V('preocupado'), V('Está preocupado.'), 'Er macht sich Sorgen.']
+      ])}` },
+    { h: 'estar + Partizip: ein Zustand', html: `
+      <p>Mit <b>estar</b> beschreibst du einen <b>Zustand als Ergebnis</b>. Die Handlung ist abgeschlossen, der Zustand bleibt:</p>
+      ${tab(['Handlung', 'Zustand'], [
+        [V('Cierran la tienda a las ocho.'), V('A las nueve la tienda está cerrada.')], [V('Abro la ventana.'), V('La ventana está abierta.')], [V('Rompo un vaso.'), V('El vaso está roto.')],
+        [V('Termino el trabajo.'), V('El trabajo está terminado.')], [V('Apago la luz.'), V('La luz está apagada.')]
+      ])}
+      <p>Vergleiche: ${V('He abierto la ventana.')} (Perfecto, <i>abierto</i> bleibt immer gleich) – ${V('La ventana está abierta.')} (Zustand, <i>abierta</i> richtet sich nach <i>ventana</i>).</p>` },
+    { h: 'Unregelmäßige Partizipien', html: `
+      ${tab(['Infinitiv', 'Partizip', 'Infinitiv', 'Partizip'], [
+        [V('abrir'), V('abierto'), V('escribir'), V('escrito')], [V('romper'), V('roto'), V('hacer'), V('hecho')],
+        [V('ver'), V('visto'), V('poner'), V('puesto')], [V('decir'), V('dicho'), V('volver'), V('vuelto')]
+      ])}
+      <p>${V('La mesa está puesta.')} (gedeckt) · ${V('La tarea está hecha.')} (erledigt) · ${V('El libro está escrito en español.')} · ${V('Está todo dicho.')}</p>` }
+  ],
+  merke: `<ul>
+    <li>Partizip als Adjektiv: <b>-o / -a / -os / -as</b>, es richtet sich nach dem Nomen: <i>la puerta abierta, los platos rotos</i>.</li>
+    <li><b>estar + Partizip</b> = Zustand (Ergebnis): <i>La tienda está cerrada.</i></li>
+    <li>Perfecto: <b>haber + Partizip</b>, das Partizip bleibt unverändert: <i>he abierto</i>.</li>
+    <li>Unregelmäßig: <b>abierto, roto, escrito, hecho, visto, puesto, dicho, vuelto</b>.</li></ul>`,
+  fehler: `<p><s>${E('La ventana está abierto.')}</s> → ${E('La ventana está abierta.')} Das Partizip als Adjektiv richtet sich nach dem Nomen. Aber im Perfecto nicht: <s>${E('He abierta la ventana.')}</s> → ${E('He abierto la ventana.')}</p>`,
+  eltern: `<ul>
+    <li>Gehen Sie durchs Zimmer und fragen Sie: <i>¿Cómo está la ventana?</i> – <i>Está abierta / cerrada.</i> Das Kind benutzt die passende Endung.</li>
+    <li>Sie sagen eine Handlung (<i>Apago la luz</i>), das Kind nennt den Zustand: <i>La luz está apagada.</i></li></ul>`,
+  karten: [
+    ['cerrado', 'geschlossen'], ['abierto', 'offen'], ['roto', 'kaputt'], ['cansado', 'müde'], ['perdido', 'verloren'], ['preocupado', 'besorgt'], ['terminado', 'beendet'], ['apagado', 'ausgeschaltet'],
+    ['encendido', 'eingeschaltet'], ['hecho', 'gemacht / erledigt'], ['escrito', 'geschrieben'], ['puesto', 'gestellt / gedeckt'], ['visto', 'gesehen'], ['dicho', 'gesagt'], ['vuelto', 'zurückgekehrt'],
+    ['La tienda está cerrada.', 'Das Geschäft ist geschlossen.'], ['La ventana está abierta.', 'Das Fenster ist offen.'], ['El vaso está roto.', 'Das Glas ist kaputt.'], ['La mesa está puesta.', 'Der Tisch ist gedeckt.']
+  ],
+  pool: [
+    A('Welche Form ist richtig? „La puerta está ___ .“ (offen)', ['abierta', 'abierto', 'abiertos', 'abrida'], 0, 'puerta ist weiblich: abierta.'),
+    A('Welche Form ist richtig? „Los platos están ___ .“ (kaputt)', ['rotos', 'roto', 'rota', 'rotas'], 0, 'platos: männlich Mehrzahl.'),
+    A('Wie heißt das Partizip von „hacer“?', ['hecho', 'hacido', 'hachado', 'hazado'], 0, 'hacer → hecho.'),
+    A('Wie heißt das Partizip von „escribir“?', ['escrito', 'escribido', 'escribado', 'escrebido'], 0, 'escribir → escrito.'),
+    A('Wie heißt das Partizip von „poner“?', ['puesto', 'ponido', 'ponado', 'posto'], 0, 'poner → puesto.'),
+    A('Was bedeutet „La mesa está puesta“?', ['Der Tisch ist gedeckt.', 'Der Tisch ist neu.', 'Der Tisch ist kaputt.', 'Der Tisch ist umgestellt.'], 0, 'puesto = gestellt, gedeckt.'),
+    A('Was ist richtig?', ['He abierto la ventana.', 'He abierta la ventana.', 'He abiertos la ventana.', 'Estoy abierto la ventana.'], 0, 'Im Perfecto bleibt das Partizip gleich.'),
+    A('Was bedeutet „La tienda está cerrada“?', ['Das Geschäft ist geschlossen.', 'Das Geschäft wird geschlossen.', 'Das Geschäft ist nah.', 'Das Geschäft ist offen.'], 0, 'cerrada = geschlossen.'),
+    L('La ventana está ___ . (offen, abrir)', ['abierta'], 'ventana weiblich.', 'Schreibe das Wort.'),
+    L('Mis hermanos están ___ . (müde, männlich Mehrzahl)', ['cansados'], 'Mehrzahl: cansados.', 'Schreibe das Wort.'),
+    L('El vaso está ___ . (kaputt)', ['roto'], 'vaso männlich.', 'Schreibe das Wort.'),
+    L('La tarea ya está ___ . (erledigt, hacer)', ['hecha'], 'tarea weiblich: hecha.', 'Schreibe das Wort.'),
+    L('Mi madre está ___ . (besorgt, preocupar)', ['preocupada'], 'weiblich: preocupada.', 'Schreibe das Wort.'),
+    L('La luz está ___ . (ausgeschaltet, apagar)', ['apagada'], 'apagada.', 'Schreibe das Wort.'),
+    Z('Wie endet das Partizip?', ['-o', '-a', '-os', '-as'], [['el libro abiert_', 0], ['la tienda cerrad_', 1], ['los vasos rot_', 2], ['las puertas abiert_', 3]], 'Das Partizip richtet sich nach dem Nomen.'),
+    Z('Handlung oder Zustand?', ['Handlung', 'Zustand'], [['Abro la ventana.', 0], ['La ventana está abierta.', 1], ['Apago la luz.', 0], ['La luz está apagada.', 1]], 'Handlung: Präsens; Zustand: estar + Partizip.'),
+    K('Klicke die Partizipien an.', 'La puerta está *cerrada* y las ventanas están *abiertas* y hace frío', 'cerrada und abiertas sind Partizipien.'),
+    K('Klicke das Partizip an, das sich nach dem Nomen richtet.', 'Los platos están *rotos* y la mesa está puesta', 'rotos passt zu platos.'),
+    S('Ordne die Wörter zu einem Satz.', ['La', 'tienda', 'está', 'cerrada', 'los', 'domingos'], 'La tienda está cerrada los domingos.', true),
+    S('Ordne die Wörter zu einem Satz.', ['Mis', 'padres', 'están', 'muy', 'cansados'], 'Mis padres están muy cansados.', true),
+    H('La ventana está abierta y hace frío.', 'Du hörst einen Satz. Was ist los?', ['Das Fenster ist offen und es ist kalt.', 'Das Fenster ist kaputt.', 'Die Tür ist zu.', 'Es ist heiß.'], 0, 'abierta = offen.'),
+    H('Los platos están rotos.', 'Du hörst einen Satz. Was ist mit den Tellern?', ['Sie sind kaputt.', 'Sie sind sauber.', 'Sie sind neu.', 'Sie sind weg.'], 0, 'rotos = kaputt.'),
+    H('La tienda está cerrada hasta las cinco.', 'Du hörst einen Satz. Bis wann ist das Geschäft zu?', ['bis fünf Uhr', 'bis vier Uhr', 'bis sechs Uhr', 'bis Mitternacht'], 0, 'hasta las cinco.'),
+    D('La puerta está abierta.', ['La puerta está abierta.', 'La puerta esta abierta.'], 'Die Tür ist offen.'),
+    D('Estoy muy cansada.', ['Estoy muy cansada.', 'Estoy muy cansado.'], 'Ich bin sehr müde.')
   ]
 });
 
@@ -4309,7 +5266,7 @@ function home() {
   const fact = (n, d) => h('div', { class: 'fact' }, h('span', { class: 'n' }, n), h('span', { class: 'd' }, d));
   app.append(h('section', { class: 'hero' }, h('div', { class: 'hero-grid' },
     h('div', null,
-      h('p', { class: 'eyebrow' }, 'Spanisch · Unterstufe · passend zu Caminos Austria, Band 1'),
+      h('p', { class: 'eyebrow' }, 'Spanisch · Unterstufe · passend zu Caminos Austria, Band 1 und 2'),
       h('h1', null, 'Dein Weg durch Spanisch'),
       h('p', { class: 'lead' }, 'Üben, hören, schreiben: Jedes Kapitel hat Erklärungen und Aufgaben, du kannst dir alles vorlesen lassen, und mit dem Vokabeltrainer lernst du deine Wörter aus dem Buch.'),
       emp ? h('p', { style: 'margin-top:20px' }, h('a', { class: 'btn', href: '#/thema/' + emp.id }, 'Weiter mit: ' + emp.titel)) : null),
@@ -4350,8 +5307,12 @@ function home() {
     });
     return h('section', { class: 'lane', id: 'jahr-' + jahr }, h('h2', null, LERNJAHRE[jahr].titel), h('p', { class: 'lane-q' }, LERNJAHRE[jahr].frage), list, LERNJAHRE[jahr].bald ? h('p', { class: 'small bald' }, LERNJAHRE[jahr].bald) : null);
   };
-  app.append(h('p', { class: 'small' }, 'Die Reihenfolge folgt den Lektionen von Caminos Austria, Band 1. Eigene Texte und Übungen, nichts aus dem Buch.'),
-    h('div', { class: 'lanes' }, Object.keys(LERNJAHRE).map(j => jahrNode(+j))));
+  app.append(h('p', { class: 'small' }, 'Die Reihenfolge folgt den Lektionen von Caminos Austria, Band 1 und Band 2. Eigene Texte und Übungen, nichts aus dem Buch.'),
+    h('div', { class: 'lanes' }, Object.keys(LERNJAHRE).flatMap(j => {
+      const k = jahrNode(+j);
+      return +j === 1 ? [h('h2', { class: 'bandtitel' }, 'Band 1 · erstes Lernjahr'), k]
+        : +j === 11 ? [h('h2', { class: 'bandtitel' }, 'Band 2 · zweites Lernjahr'), k] : [k];
+    })));
 }
 
 /* Kapitelseite -------------------------------------------------------------------- */
