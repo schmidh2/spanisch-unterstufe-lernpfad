@@ -102,7 +102,7 @@ function sprich(text, langsam) {
   if (!v) { ttsHinweis(); return false; }
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text));
+    const u = new SpeechSynthesisUtterance(ttsText(text));
     u.voice = v; u.lang = v.lang || 'es-ES';
     u.rate = (langsam || prog.einst.langsam) ? TEMPO_LANGSAM : TEMPO_NORMAL;
     speechSynthesis.speak(u);

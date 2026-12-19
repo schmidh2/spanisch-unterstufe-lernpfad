@@ -49,17 +49,46 @@ function vokImport(text) {
 }
 const meldeImport = r => `${r.neu} neu${r.doppelt ? `, ${r.doppelt} schon vorhanden` : ''}${r.fehler ? `, ${r.fehler} Zeile(n) nicht verstanden (Form: spanisch = deutsch)` : ''}.`;
 
+/* Lektionswortschatz: die Abfragekarten der Kapitel stehen fertig bereit. In die Karteikästen kommt eine Karte erst, wenn sie beantwortet wurde. */
+const lektName = th => `Lektion ${th.jahr}`;
+const lektTitel = th => th.titel;
+function lektionsKarten(th) {
+  const da = new Map(prog.vokabeln.map(v => [vokSchluessel(v), v])), gesehen = new Set(), out = [];
+  for (const [es, de] of kartenEinzeln(th.karten)) {
+    const s = vokSchluessel({ es, de });
+    if (gesehen.has(s)) continue;
+    gesehen.add(s);
+    out.push(da.get(s) || { id: vokId(), es, de, lekt: lektName(th), box: 0, faellig: heute(), ok: 0, fa: 0 });
+  }
+  return out;
+}
+
 function vokabelnPage() {
   document.title = 'Vokabeltrainer – Spanisch-Lernpfad';
   const wrap = h('div', { class: 'voks' });
   const status = h('div'), liste = h('div'), msg = h('p', { class: 'hint', 'aria-live': 'polite' });
+  const lektionen = h('div'), offen = new Set([prog.einst.vokGruppe]);
+  function zeichneLektionen() {
+    const gruppen = Object.keys(LERNJAHRE).map(j => [j, THEMEN.filter(th => String(th.jahr) === j && verfuegbar(th) && th.karten && th.karten.length)]).filter(g => g[1].length);
+    lektionen.replaceChildren(h('section', { class: 'card' }, h('h2', null, 'Wortschatz aus den Lektionen'),
+      h('p', { class: 'small' }, 'Die wichtigsten Wörter und Sätze jeder Lektion sind schon da. Öffne eine Lektion und tippe auf „Üben“. Was du beantwortet hast, wandert in deine Karteikästen und kommt zur Wiederholung wieder.'),
+      gruppen.map(([j, themen]) => h('details', { class: 'vok-lekt', open: offen.has(j), ontoggle: e => { if (e.target.open) { offen.add(j); prog.einst.vokGruppe = j; saveProg(); } else offen.delete(j); } },
+        h('summary', null, LERNJAHRE[j].titel),
+        h('ul', null, themen.map(th => {
+          const karten = lektionsKarten(th), geuebt = karten.filter(v => prog.vokabeln.includes(v)).length;
+          return h('li', null,
+            h('div', null, h('a', { href: '#/thema/' + th.id }, lektTitel(th)), h('span', { class: 'small' }, karten.length + ' Karten' + (geuebt ? ', ' + geuebt + ' schon geübt' : ''))),
+            h('a', { class: 'btn klein', href: '#/vokabeln/ueben?k=' + th.id, 'aria-label': 'Üben: ' + th.titel }, 'Üben'));
+        }))))));
+  }
   function zeichneStatus() {
+    zeichneLektionen();
     const t = heute(), faellig = prog.vokabeln.filter(v => v.faellig <= t).length;
     const faecher = FACH_NAMEN.map((n, i) => prog.vokabeln.filter(v => v.box === i).length);
     const max = Math.max(1, ...faecher);
     status.replaceChildren(h('div', { class: 'card' },
       h('h2', null, 'Dein Stand'),
-      h('p', null, prog.vokabeln.length ? h('span', null, h('strong', null, String(prog.vokabeln.length)), ' Karten, ', h('strong', null, String(faellig)), ' davon heute fällig.') : 'Du hast noch keine Karten. Tippe unten Wörter aus deinem Buch ein.'),
+      h('p', null, prog.vokabeln.length ? h('span', null, h('strong', null, String(prog.vokabeln.length)), ' Karten, ', h('strong', null, String(faellig)), ' davon heute fällig.') : 'Du hast noch nichts geübt. Wähle unten eine Lektion und tippe auf „Üben“.'),
       prog.vokabeln.length ? h('div', { class: 'faecher', role: 'img', 'aria-label': 'Karten pro Fach: ' + faecher.map((n, i) => FACH_NAMEN[i] + ' ' + n).join(', ') }, faecher.map((n, i) =>
         h('div', { class: 'fach' }, h('span', { class: 'fach-n' }, String(n)), h('span', { class: 'fach-bar', style: `height:${Math.round(10 + 50 * n / max)}px` }), h('span', { class: 'fach-t' }, FACH_NAMEN[i])))) : null,
       h('div', { class: 'btnrow' },
@@ -115,7 +144,7 @@ function vokabelnPage() {
   };
   fd.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); hinzu(); } });
   fe.inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fd.focus(); } });
-  const neuKarte = h('section', { class: 'card' }, h('h2', null, 'Neue Karte'),
+  const neuKarte = h('section', { class: 'card' }, h('h2', null, 'Eigene Karte dazutippen'),
     h('p', { class: 'small' }, 'Tippe ein Wort oder einen kurzen Satz aus deinem Buch ein. Bei Nomen am besten mit Artikel: „la casa“.'),
     h('div', { class: 'field' }, h('label', null, 'Spanisch'), fe.inp, fe.leiste),
     h('div', { class: 'field' }, h('label', null, 'Deutsch (mehrere Bedeutungen mit / trennen)'), fd),
@@ -138,8 +167,8 @@ function vokabelnPage() {
     sich, meldSich);
   wrap.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, '← Zurück zum Lernpfad')),
     h('div', { class: 'titelblock' }, h('h1', null, 'Vokabeltrainer'),
-      h('p', { class: 'lead' }, 'Deine Wörter aus dem Buch, geübt genau dann, wenn du sie fast vergessen hättest.')),
-    status, neuKarte, mehrere,
+      h('p', { class: 'lead' }, 'Die Wörter deiner Lektionen, geübt genau dann, wenn du sie fast vergessen hättest.')),
+    status, lektionen, neuKarte, mehrere,
     h('section', { class: 'card' }, h('h2', null, 'Deine Karten'), h('div', { class: 'field' }, h('label', null, 'Suchen'), filter), liste),
     sichern,
     speichernOk ? null : h('p', { class: 'hint' }, 'Achtung: Dieser Browser erlaubt kein Speichern (privater Modus?). Die Karten gehen beim Schließen verloren.'));
@@ -157,13 +186,18 @@ async function vokUeben(q) {
   document.title = 'Vokabeln üben – Spanisch-Lernpfad';
   await ttsWarten(600);
   const t = heute();
+  const thema = BY[q.get('k')] && BY[q.get('k')].karten ? BY[q.get('k')] : null;
   let kandidaten = prog.vokabeln.filter(v => v.faellig <= t).sort((a, b) => a.faellig - b.faellig || a.box - b.box);
   const alle = q.get('alle') === '1' || !kandidaten.length;
   if (alle) kandidaten = shuffle(prog.vokabeln);
-  const n = alle ? 10 : 15;
+  if (thema) {                                   /* eine Lektion: erst Fälliges, dann Neues, dann der Rest */
+    const rang = v => !prog.vokabeln.includes(v) ? 1 : v.faellig <= t ? 0 : 2;
+    kandidaten = lektionsKarten(thema).sort((a, b) => rang(a) - rang(b) || a.box - b.box);
+  }
+  const n = alle && !thema ? 10 : 15;
   const queue = shuffle(kandidaten.slice(0, n)).map(v => ({ v, retry: false }));
   const head = h('p', { class: 'crumb' }, h('a', { href: '#/vokabeln' }, '← Vokabeltrainer'));
-  if (!queue.length) { app.append(head, h('p', null, 'Du hast noch keine Karten.'), h('a', { class: 'btn', href: '#/vokabeln' }, 'Karten eintippen')); return; }
+  if (!queue.length) { app.append(head, h('p', null, 'Du hast noch keine Karten.'), h('a', { class: 'btn', href: '#/vokabeln' }, 'Lektion auswählen')); return; }
   const stat = { richtig: 0, fast: 0, falsch: 0 }, summe = queue.length;
   let i = 0;
   const wrap = h('div', { class: 'runner' });
@@ -172,20 +206,21 @@ async function vokUeben(q) {
   function fertig() {
     saveProg();
     const faellig = prog.vokabeln.filter(v => v.faellig <= heute()).length;
+    const neue = thema ? lektionsKarten(thema).filter(v => !prog.vokabeln.includes(v)).length : 0;
     wrap.replaceChildren(head, h('div', { class: 'card' },
       begleiter(stat.falsch === 0 ? '¡Muy bien! Alles gewusst oder fast.' : 'Gut gemacht! Die schwierigen Karten kommen bald wieder, dann sitzen sie.', stat.falsch === 0 ? 'jubel' : null),
       h('h2', null, 'Runde geschafft'),
       h('p', null, `✓ ${stat.richtig} richtig · ≈ ${stat.fast} fast richtig · ✗ ${stat.falsch} nicht gewusst (von ${summe} Karten).`),
-      h('p', null, faellig ? `Heute sind noch ${faellig} Karten fällig.` : 'Für heute ist nichts mehr fällig.'),
+      h('p', null, thema ? (neue ? (neue === 1 ? 'In dieser Lektion wartet noch eine neue Karte.' : `In dieser Lektion warten noch ${neue} neue Karten.`) : 'Du hast alle Karten dieser Lektion schon geübt.') : faellig ? `Heute sind noch ${faellig} Karten fällig.` : 'Für heute ist nichts mehr fällig.'),
       h('div', { class: 'btnrow' },
-        faellig ? h('a', { class: 'btn', href: '#/vokabeln/ueben', onclick: () => setTimeout(route, 0) }, 'Noch eine Runde') : null,
+        thema || faellig ? h('a', { class: 'btn', href: '#/vokabeln/ueben' + (thema ? '?k=' + thema.id : ''), onclick: () => setTimeout(route, 0) }, thema ? 'Weiter mit dieser Lektion' : 'Noch eine Runde') : null,
         h('a', { class: 'btn sec', href: '#/vokabeln' }, 'Zum Vokabeltrainer'),
         h('a', { class: 'btn sec', href: '#/' }, 'Lernpfad'))));
   }
   function step() {
     if (i >= queue.length) return fertig();
     const k = queue[i], v = k.v;
-    const richtung = wahl === 'gemischt' ? (Math.random() < 0.5 ? 'es' : 'de') : wahl;      /* Sprache der Frage */
+    const richtung = /[+=→]/.test(v.es) ? 'es' : wahl === 'gemischt' ? (Math.random() < 0.5 ? 'es' : 'de') : wahl;      /* Sprache der Frage */
     const frageEs = richtung === 'es';
     const f = esFeld({ label: frageEs ? 'Deutsche Übersetzung' : 'Spanisch', klasse: 'gap breit', size: 22, lang: frageEs ? 'de' : 'es' });
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
@@ -196,6 +231,7 @@ async function vokUeben(q) {
       if (geprueft) return weiter();
       if (!wusste && !f.inp.value.trim()) { hint.textContent = 'Tippe deine Antwort ein (oder wähle „Weiß ich nicht“).'; return; }
       geprueft = true;
+      if (!prog.vokabeln.includes(v)) prog.vokabeln.push(v);
       const r = wusste === false ? { stufe: 'falsch', soll: frageEs ? v.de : v.es } : vokBewerten(v, f.inp.value, richtung);
       f.inp.disabled = true; f.leiste.sperren();
       f.inp.classList.add(r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
@@ -219,7 +255,7 @@ async function vokUeben(q) {
     const btnWeissNicht = h('button', { type: 'button', class: 'btn sec', onclick: () => { if (!geprueft) auswerten(false); } }, 'Weiß ich nicht');
     f.inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); auswerten(); } });
     wrap.replaceChildren(head,
-      h('div', { class: 'runner-head' }, h('strong', null, `Karte ${Math.min(i + 1, summe)} von ${summe}`), k.retry ? h('span', { class: 'small' }, 'noch einmal') : null),
+      h('div', { class: 'runner-head' }, h('strong', null, `Karte ${Math.min(i + 1, summe)} von ${summe}`), thema ? h('span', { class: 'small' }, lektName(thema)) : null, k.retry ? h('span', { class: 'small' }, 'noch einmal') : null),
       h('div', { class: 'bar' }, h('span', { style: `width:${(Math.min(i, summe) / summe) * 100}%` })),
       h('div', { class: 'ex' },
         h('p', { class: 'ex-frage' }, frageEs ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Spanisch?'),

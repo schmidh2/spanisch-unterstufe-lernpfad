@@ -18,12 +18,12 @@ function home() {
     h('div', null,
       h('p', { class: 'eyebrow' }, 'Spanisch · Unterstufe · passend zu Caminos Austria, Band 1 und 2'),
       h('h1', null, 'Dein Weg durch Spanisch'),
-      h('p', { class: 'lead' }, 'Üben, hören, schreiben: Jedes Kapitel hat Erklärungen und Aufgaben, du kannst dir alles vorlesen lassen, und mit dem Vokabeltrainer lernst du deine Wörter aus dem Buch.'),
+      h('p', { class: 'lead' }, 'Üben, hören, schreiben: Jedes Kapitel hat Erklärungen und Aufgaben, du kannst dir alles vorlesen lassen, und mit dem Vokabeltrainer übst du die Wörter jeder Lektion.'),
       emp ? h('p', { style: 'margin-top:20px' }, h('a', { class: 'btn', href: '#/thema/' + emp.id }, 'Weiter mit: ' + emp.titel)) : null),
     h('div', { class: 'facts' },
       fact(verf.length, 'Kapitel mit Erklärung und Übungen'),
       fact(VERBEN.length, 'Verbtabellen zum Konjugieren (Präsens und weitere Zeiten), mit vosotros'),
-      fact(prog.vokabeln.length, 'eigene Vokabelkarten' + (prog.vokabeln.length ? `, ${faelligeVokabeln()} heute fällig` : ' (du tippst sie aus dem Buch ein)')),
+      fact(prog.vokabeln.length, 'Vokabelkarten in Übung' + (prog.vokabeln.length ? `, ${faelligeVokabeln()} heute fällig` : ' (wähle im Trainer eine Lektion)')),
       fact(`${fertig}`, `Kapitel geschafft (ab 70 %), ${verf.filter(t => stern(t.id)).length} mit ★`)))));
 
   const cA = avCfg(), gruss = (cA.name ? `¡Hola, ${cA.name} soy yo! ` : '¡Hola! ');
@@ -37,7 +37,7 @@ function home() {
   const kachel = (href, titel, text) => h('a', { class: 'kachel', href }, h('strong', null, titel), h('span', null, text));
   const f = faelligeVokabeln();
   app.append(h('div', { class: 'kacheln' },
-    kachel('#/vokabeln', '🗂 Vokabeltrainer', prog.vokabeln.length ? (f ? `${f} Karten sind heute fällig` : 'Heute ist nichts fällig. Gut gemacht!') : 'Tippe Wörter aus dem Buch ein und lerne sie in Abständen'),
+    kachel('#/vokabeln', '🗂 Vokabeltrainer', prog.vokabeln.length ? (f ? `${f} Karten sind heute fällig` : 'Heute ist nichts fällig. Gut gemacht!') : 'Die Wörter jeder Lektion sind schon da: auswählen und üben'),
     kachel('#/konjugieren', '✍ Konjugieren', 'Verbformen üben, mit Tabelle und Vorlesen'),
     kachel('#/eltern', '👨‍👩‍👦 Eltern-Modus', 'Abfragen mit Lösung, Übersetzung und Vorlesen, auch ohne Spanisch')));
 
@@ -92,7 +92,8 @@ function themaPage(id) {
   } else {
     t.inhalt.forEach(s => wrap.append(h('section', { class: 'abschnitt' }, h('h2', null, s.h), h('div', { html: s.html }))));
     if (t.karten && t.karten.length) wrap.append(h('section', { class: 'abschnitt' }, h('h2', null, 'Wörter und Sätze zum Anhören'),
-      h('p', { class: 'small' }, 'Tippe auf 🔊 und hör zu. Sprich es laut nach, das hilft beim Merken. Mit 🐢 wird langsamer gesprochen. Stimme und Tempo stellst du unter „Vorlesen einstellen“ ein (Link unten auf jeder Seite).'), wortTabelle(t.karten)));
+      h('p', { class: 'small' }, 'Tippe auf 🔊 und hör zu. Sprich es laut nach, das hilft beim Merken. Mit 🐢 wird langsamer gesprochen. Stimme und Tempo stellst du unter „Vorlesen einstellen“ ein (Link unten auf jeder Seite).'), wortTabelle(t.karten),
+      h('div', { class: 'btnrow' }, h('a', { class: 'btn sec', href: '#/vokabeln/ueben?k=' + t.id }, 'Diese Wörter im Vokabeltrainer üben'))));
     if (t.merke) wrap.append(h('div', { class: 'merke' }, h('h3', null, 'Merke'), h('div', { html: t.merke })));
     if (t.fehler) wrap.append(h('div', { class: 'fehler' }, h('h3', null, 'Typischer Fehler'), h('div', { html: t.fehler })));
     const n = Math.min(RUNDE, t.pool.length);
@@ -166,7 +167,7 @@ function datenschutzPage() {
     <h2>Was auf deinem Gerät gespeichert wird</h2>
     <ul>
       <li>Dein Lernfortschritt, deine Sterne, dein Avatar und die Einstellungen zum Vorlesen, im Speicher deines Browsers (<code>localStorage</code>, Schlüssel <code>esp.v1</code>). Diese Daten verlassen dein Gerät nicht.</li>
-      <li>Deine <b>Vokabelkarten</b> (die Wörter, die du selbst eintippst) und der Stand der Wiederholung, ebenfalls nur im Browser. Wenn du sie auf ein anderes Gerät mitnehmen willst, kopierst du sie als Text und fügst sie dort ein (Vokabeltrainer, „Sichern und mitnehmen“). Es gibt keinen Abgleich über das Internet.</li>
+      <li>Deine <b>Vokabelkarten</b> (geübte Lektionswörter und selbst eingetippte) und der Stand der Wiederholung, ebenfalls nur im Browser. Wenn du sie auf ein anderes Gerät mitnehmen willst, kopierst du sie als Text und fügst sie dort ein (Vokabeltrainer, „Sichern und mitnehmen“). Es gibt keinen Abgleich über das Internet.</li>
       <li>Ein Name wird nur gespeichert, wenn du ihn selbst bei deinem Avatar einträgst (freiwillig, höchstens 14 Zeichen). Sonst fragt diese Seite nirgends nach einem Namen.</li>
       <li>Löschen kannst du alles mit „Fortschritt in diesem Browser löschen“ unten auf der Seite oder über die Browser-Einstellungen.</li>
     </ul>

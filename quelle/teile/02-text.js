@@ -52,6 +52,21 @@ function pruefeAntwort(eingabe, loesungen, cs, streng) {
   for (const l of liste) if (ohneN(grundform(l, cs)) === ohneN(e)) return { stufe: 'fast', soll: l, was: 'enje' };
   return { stufe: 'falsch', soll: liste[0], was: null };
 }
+/* Text für die Stimme vorbereiten: Zeichen und deutsche Zusätze, die sonst falsch vorgelesen würden (Schrägstrich, Pfeil, „+ Infinitiv“ …). */
+function ttsText(t) {
+  return String(t)
+    .replace(/\(oder\s+([^)]*)\)/g, ', $1')
+    .replace(/\([^)]*(Ich |ich |ohne Nomen|m²)[^)]*\)/g, '')
+    .replace(/\+\s*(Infinitiv|Zeitpunkt|Zeitspanne|Zeit|Präsens)(?!\p{L})/gu, '')
+    .replace(/\(n\)/g, '')
+    .replace(/\s*→\s*/g, ', ')
+    .replace(/(\D)\s*\/\s*-?(?=\D)/g, '$1, ')
+    .replace(/(^|[\s(,])-(?=\p{L})/gu, '$1')
+    .replace(/[()*]/g, '')
+    .replace(/\+/g, ' ')
+    .replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim();
+}
+
 const FAST_PUNKTE = 0.5;
 function fastHinweis(r) {
   if (r.stufe !== 'fast') return '';
@@ -63,12 +78,32 @@ function fastHinweis(r) {
 /* Alternativen für Vokabeln: „la casa / das Haus“: Eingaben mit und ohne Artikel gelten; mehrere Bedeutungen mit / ; , getrennt. */
 const ARTIKEL_ES = /^(el|la|los|las|un|una|unos|unas)\s+/i;
 const ARTIKEL_DE = /^(der|die|das|ein|eine|einen|einem|einer)\s+/i;
+/* „er/sie sprach“ → „er sprach“, „sie sprach“; „Lehrer/in“ → „Lehrer“, „Lehrerin“ (nicht „in“ allein) */
+function schraegstrich(s) {
+  let out = [''];
+  for (const wort of s.split(' ')) {
+    const [a, b, ...mehr] = wort.split('/');
+    const formen = !a || !b || mehr.length || b[0] === '-' ? [wort, a || wort] : /^(in|innen|r|s|n|e)[.,!?]?$/.test(b) && a.length > 3 ? [a, a + b, wort] : [a, b, wort];
+    out = out.flatMap(x => formen.map(w => (x ? x + ' ' : '') + w));
+  }
+  return out;
+}
+/* Karten wie „red · blue · green = rot · blau · grün“ einzeln abfragen */
+function kartenEinzeln(karten) {
+  return (karten || []).flatMap(([a, b]) => {
+    const x = a.split(' · '), y = b.split(' · ');
+    return x.length > 1 && x.length === y.length ? x.map((w, i) => [w, y[i]]) : [[a, b]];
+  });
+}
 function alternativen(text, sprache) {
-  const teile = String(text).split(/\s*[\/;|]\s*|\s*,\s*(?![^()]*\))/).map(x => x.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const roh = String(text), satz = /[.!?]\s*$/.test(roh);              /* ganze Sätze nicht am Beistrich zerlegen */
+  const trenner = satz ? /\s+\/\s*|\s*\/\s+|\s*[;|]\s*/ : /\s+\/\s*|\s*\/\s+|\s*[;|]\s*|\s*,\s*(?![^()]*\))/;
+  const ohne = x => x.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const teile = roh.split(trenner).flatMap(x => [ohne(x), ohne(x.replace(/(\p{L})\((\p{L}{1,3})\)/gu, '$1$2'))]).flatMap(schraegstrich).filter(Boolean);
   const re = sprache === 'es' ? ARTIKEL_ES : ARTIKEL_DE;
   const out = new Set();
   for (const t of teile) { out.add(t); const o = t.replace(re, ''); if (o && o !== t) out.add(o); }
   /* auch der ganze Text selbst (falls die Bedeutung ein Komma enthält) */
-  out.add(String(text).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim());
+  out.add(ohne(roh)); out.add(roh);
   return [...out];
 }

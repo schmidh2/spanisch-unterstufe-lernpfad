@@ -138,7 +138,7 @@ const AUSSPRACHE = [
   ['r am Wortanfang, rr', 'kräftig gerolltes r', 'rojo, perro'],
   ['ch', 'wie „tsch“', 'chocolate'],
   ['y als Konsonant', 'wie „j“', 'yo'],
-  ['s', 'immer scharf wie in „Haus“, nie weich wie in „Sonne“', 'mesa'],
+  ['s', 'immer scharf wie in „Haus“, nie summend', 'mesa'],
   ['x', 'wie „ks“', 'taxi']
 ];
 function ausspracheSeite() {
