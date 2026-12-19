@@ -716,6 +716,100 @@ const ohneN = s => ohneAkzent(s).replace(/ñ/g, 'n').replace(/Ñ/g, 'N');
 /* Vergleicht eine Eingabe mit den gültigen Lösungen.
    Rückgabe: { stufe: 'richtig' | 'fast' | 'falsch', soll: <Schreibweise, die gemeint ist>, was: 'akzent' | 'enje' | null } */
 /* streng = true: keine Toleranz für Akzente und ñ (zum Beispiel bei deutschen Antworten, wo ü, ö, ä zählen) */
+/* Gleichbedeutendes: richtig, aber im Moment ist ein anderes Wort gesucht. Je Zeile eine Gruppe, getrennt durch |.
+   Zusätzlich gelten alle Karten mit derselben Bedeutung (siehe istSynonym). */
+const SYNONYME = [
+  "gracias|muchas gracias",
+  "hola|buenas",
+  "adiós|chao|hasta luego|hasta la vista",
+  "habitación|cuarto|dormitorio",
+  "coche|carro|auto",
+  "piso|apartamento|departamento",
+  "bonito|lindo",
+  "empezar|comenzar",
+  "terminar|acabar",
+  "hablar|charlar|conversar",
+  "coger|tomar",
+  "madre|mamá",
+  "padre|papá",
+  "niño|chico|muchacho",
+  "niña|chica|muchacha",
+  "enfadado|enojado",
+  "contento|feliz|alegre",
+  "rápido|veloz",
+  "vale|de acuerdo|está bien|ok",
+  "perdón|lo siento|disculpa|perdona|disculpe",
+  "quizás|quizá|tal vez|a lo mejor",
+  "pero|sin embargo|no obstante",
+  "por eso|por lo tanto|así que|por consiguiente",
+  "también|además",
+  "autobús|bus",
+  "ordenador|computadora|computador",
+  "móvil|celular|teléfono móvil",
+  "profesor|maestro",
+  "profesora|maestra",
+  "patata|papa",
+  "zumo|jugo"
+];
+const SYNONYME_DE = [
+  "danke|dankeschön|danke schön|vielen dank|danke sehr",
+  "hallo|hi|servus|grüß dich|grüß gott|guten tag",
+  "tschüss|tschau|ciao|baba|auf wiedersehen|bis bald|bis später",
+  "mutter|mama|mutti",
+  "vater|papa|vati",
+  "oma|großmutter",
+  "opa|großvater",
+  "freund|kumpel",
+  "schön|hübsch",
+  "schnell|rasch|flott",
+  "klug|gescheit|intelligent|schlau",
+  "toll|super|großartig|prima|klasse|fantastisch|wunderbar|cool|leiwand",
+  "glücklich|froh|fröhlich",
+  "wütend|zornig|böse|verärgert",
+  "anfangen|beginnen|starten",
+  "aufhören|beenden",
+  "reden|sprechen",
+  "schauen|anschauen|sehen",
+  "bekommen|erhalten|kriegen",
+  "auto|wagen|pkw",
+  "fahrrad|rad",
+  "handy|mobiltelefon|smartphone",
+  "fernseher|fernsehgerät",
+  "schwierig|schwer",
+  "einfach|leicht",
+  "vielleicht|möglicherweise",
+  "auch|ebenfalls",
+  "aber|jedoch",
+  "deshalb|deswegen|daher|darum",
+  "geschäft|laden",
+  "urlaub|ferien",
+  "mistkübel|mülleimer",
+  "sessel|stuhl",
+  "kasten|schrank",
+  "jänner|januar",
+  "feber|februar",
+  "tomate|paradeiser",
+  "kartoffel|erdapfel",
+  "krankenhaus|spital",
+  "treppe|stiege",
+  "in ordnung|okay|ok|alles klar|passt",
+  "entschuldigung|verzeihung|es tut mir leid|sorry"
+];
+const OHNE_ARTIKEL = /^(?:(?:the|a|an|to|el|la|los|las|un|una|le|les|une|der|die|das|ein|eine|einen|sich)\s+|l['’])/i;
+/* antwort: Sprache der Antwort ('de' oder die Fremdsprache); frage und soll: die zwei Seiten der Karte; paare: [[fremd, deutsch], …] */
+function istSynonym(eingabe, soll, frage, antwort, paare) {
+  const norm = s => grundform(s).replace(OHNE_ARTIKEL, ''), e = norm(eingabe);
+  if (!e) return false;
+  const sollFormen = alternativen(soll, antwort).map(norm);
+  if (sollFormen.includes(e)) return false;
+  const gruppen = antwort === 'de' ? SYNONYME_DE : SYNONYME;
+  if (gruppen.some(z => { const g = z.split('|').map(norm); return g.includes(e) && sollFormen.some(x => g.includes(x)); })) return true;
+  const fremd = antwort === 'de' ? frage : soll, deutsch = antwort === 'de' ? soll : frage;
+  if (antwort === 'de') { const k = norm(fremd); return paare.some(([a, b]) => norm(a) === k && alternativen(b, 'de').map(norm).includes(e)); }
+  const bedeutungen = new Set(alternativen(deutsch, 'de').map(norm));
+  return paare.some(([a, b]) => alternativen(a, antwort).map(norm).includes(e) && alternativen(b, 'de').some(x => bedeutungen.has(norm(x))));
+}
+
 /* Rückmeldung Wort für Wort: welche Wörter weichen ab, welche Satzzeichen sind anders. Satzzeichen zählen nie, sie werden nur gezeigt. */
 const SATZZEICHEN = /[“”„«»"‹›.,;:!?…()¡¿]/g;
 function vglZerlege(s) {
@@ -6968,14 +7062,29 @@ async function vokUeben(q) {
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
     const hint = h('p', { class: 'hint', 'aria-live': 'polite' });
     const vgl = h('div');
-    let geprueft = false;
+    let geprueft = false, zweite = false;
     const weiter = () => { i++; step(); };
     function auswerten(wusste) {
       if (geprueft) return weiter();
       if (!wusste && !f.inp.value.trim()) { hint.textContent = 'Tippe deine Antwort ein (oder wähle „Weiß ich nicht“).'; return; }
+      let r = wusste === false ? { stufe: 'falsch', soll: frageEs ? v.de : v.es } : vokBewerten(v, f.inp.value, richtung);
+      const sprache = frageEs ? 'de' : 'es', gesucht = frageEs ? v.de : v.es;
+      if (wusste !== false && r.stufe === 'falsch' && istSynonym(f.inp.value, gesucht, frageEs ? v.es : v.de, sprache,
+        THEMEN.flatMap(th => kartenEinzeln(th.karten)).concat(prog.vokabeln.map(x => [x.es, x.de])))) {
+        if (!zweite) {                                    /* gleichbedeutend: nicht werten, noch ein Versuch mit kleinem Tipp */
+          zweite = true;
+          const kern = alternativen(gesucht, sprache)[0].replace(OHNE_ARTIKEL, ''), n = kern.split(/\s+/).length;
+          fb.className = 'feedback part';
+          fb.replaceChildren(h('span', { class: 'fb-av', 'aria-hidden': 'true' }, avatarNode(avCfg(), 46, 'denk', true)),
+            h('strong', null, '≈ Auch richtig! '), `„${f.inp.value.trim()}“ passt von der Bedeutung. Gesucht ist hier aber ein anderes Wort. Tipp: ${n === 1 ? 'ein Wort' : n + ' Wörter'}, beginnt mit „${kern[0]}“. Du hast eine zweite Chance.`);
+          hint.textContent = '';
+          f.inp.value = ''; f.inp.focus();
+          return;
+        }
+        r = { stufe: 'fast', soll: gesucht, was: 'synonym' };
+      }
       geprueft = true;
       if (!prog.vokabeln.includes(v)) prog.vokabeln.push(v);
-      const r = wusste === false ? { stufe: 'falsch', soll: frageEs ? v.de : v.es } : vokBewerten(v, f.inp.value, richtung);
       f.inp.disabled = true; f.leiste.sperren();
       f.inp.classList.add(r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
       const soll = frageEs ? v.de : v.es;
@@ -6989,9 +7098,9 @@ async function vokUeben(q) {
       fb.className = 'feedback ' + (r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
       fb.replaceChildren(h('span', { class: 'fb-av', 'aria-hidden': 'true' }, avatarNode(avCfg(), 46, r.stufe === 'richtig' ? 'jubel' : r.stufe === 'falsch' ? 'trost' : 'denk', true)),
         h('strong', null, r.stufe === 'richtig' ? '✓ Richtig! ' : r.stufe === 'fast' ? '≈ Fast richtig. ' : '✗ Nicht gewusst. '),
-        r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEs ? 'de' : 'es' }, 'Lösung: ', h('strong', null, soll), /[.!?…]$/.test(soll) ? ' ' : '. '),
+        r.was === 'synonym' ? 'Deine Antwort passt von der Bedeutung, gesucht war aber ein anderes Wort. ' : r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEs ? 'de' : 'es' }, 'Lösung: ', h('strong', null, soll), /[.!?…]$/.test(soll) ? ' ' : '. '),
         h('span', { class: 'small' }, `Dieses Wort: ${v.es} = ${v.de}`), ' ', sprechKnoepfe(v.es, true));
-      const marken = wusste === false ? null : vergleichNode(f.inp.value, [soll, ...alternativen(soll, frageEs ? 'de' : 'es')], false, r.stufe, frageEs ? 'de' : 'es');
+      const marken = wusste === false || r.was === 'synonym' ? null : vergleichNode(f.inp.value, [soll, ...alternativen(soll, frageEs ? 'de' : 'es')], false, r.stufe, frageEs ? 'de' : 'es');
       if (marken) vgl.replaceChildren(marken);
       btnPruefen.textContent = i + 1 >= queue.length ? 'Fertig' : 'Weiter';
       btnPruefen.focus();

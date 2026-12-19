@@ -42,6 +42,100 @@ const ohneN = s => ohneAkzent(s).replace(/ñ/g, 'n').replace(/Ñ/g, 'N');
 /* Vergleicht eine Eingabe mit den gültigen Lösungen.
    Rückgabe: { stufe: 'richtig' | 'fast' | 'falsch', soll: <Schreibweise, die gemeint ist>, was: 'akzent' | 'enje' | null } */
 /* streng = true: keine Toleranz für Akzente und ñ (zum Beispiel bei deutschen Antworten, wo ü, ö, ä zählen) */
+/* Gleichbedeutendes: richtig, aber im Moment ist ein anderes Wort gesucht. Je Zeile eine Gruppe, getrennt durch |.
+   Zusätzlich gelten alle Karten mit derselben Bedeutung (siehe istSynonym). */
+const SYNONYME = [
+  "gracias|muchas gracias",
+  "hola|buenas",
+  "adiós|chao|hasta luego|hasta la vista",
+  "habitación|cuarto|dormitorio",
+  "coche|carro|auto",
+  "piso|apartamento|departamento",
+  "bonito|lindo",
+  "empezar|comenzar",
+  "terminar|acabar",
+  "hablar|charlar|conversar",
+  "coger|tomar",
+  "madre|mamá",
+  "padre|papá",
+  "niño|chico|muchacho",
+  "niña|chica|muchacha",
+  "enfadado|enojado",
+  "contento|feliz|alegre",
+  "rápido|veloz",
+  "vale|de acuerdo|está bien|ok",
+  "perdón|lo siento|disculpa|perdona|disculpe",
+  "quizás|quizá|tal vez|a lo mejor",
+  "pero|sin embargo|no obstante",
+  "por eso|por lo tanto|así que|por consiguiente",
+  "también|además",
+  "autobús|bus",
+  "ordenador|computadora|computador",
+  "móvil|celular|teléfono móvil",
+  "profesor|maestro",
+  "profesora|maestra",
+  "patata|papa",
+  "zumo|jugo"
+];
+const SYNONYME_DE = [
+  "danke|dankeschön|danke schön|vielen dank|danke sehr",
+  "hallo|hi|servus|grüß dich|grüß gott|guten tag",
+  "tschüss|tschau|ciao|baba|auf wiedersehen|bis bald|bis später",
+  "mutter|mama|mutti",
+  "vater|papa|vati",
+  "oma|großmutter",
+  "opa|großvater",
+  "freund|kumpel",
+  "schön|hübsch",
+  "schnell|rasch|flott",
+  "klug|gescheit|intelligent|schlau",
+  "toll|super|großartig|prima|klasse|fantastisch|wunderbar|cool|leiwand",
+  "glücklich|froh|fröhlich",
+  "wütend|zornig|böse|verärgert",
+  "anfangen|beginnen|starten",
+  "aufhören|beenden",
+  "reden|sprechen",
+  "schauen|anschauen|sehen",
+  "bekommen|erhalten|kriegen",
+  "auto|wagen|pkw",
+  "fahrrad|rad",
+  "handy|mobiltelefon|smartphone",
+  "fernseher|fernsehgerät",
+  "schwierig|schwer",
+  "einfach|leicht",
+  "vielleicht|möglicherweise",
+  "auch|ebenfalls",
+  "aber|jedoch",
+  "deshalb|deswegen|daher|darum",
+  "geschäft|laden",
+  "urlaub|ferien",
+  "mistkübel|mülleimer",
+  "sessel|stuhl",
+  "kasten|schrank",
+  "jänner|januar",
+  "feber|februar",
+  "tomate|paradeiser",
+  "kartoffel|erdapfel",
+  "krankenhaus|spital",
+  "treppe|stiege",
+  "in ordnung|okay|ok|alles klar|passt",
+  "entschuldigung|verzeihung|es tut mir leid|sorry"
+];
+const OHNE_ARTIKEL = /^(?:(?:the|a|an|to|el|la|los|las|un|una|le|les|une|der|die|das|ein|eine|einen|sich)\s+|l['’])/i;
+/* antwort: Sprache der Antwort ('de' oder die Fremdsprache); frage und soll: die zwei Seiten der Karte; paare: [[fremd, deutsch], …] */
+function istSynonym(eingabe, soll, frage, antwort, paare) {
+  const norm = s => grundform(s).replace(OHNE_ARTIKEL, ''), e = norm(eingabe);
+  if (!e) return false;
+  const sollFormen = alternativen(soll, antwort).map(norm);
+  if (sollFormen.includes(e)) return false;
+  const gruppen = antwort === 'de' ? SYNONYME_DE : SYNONYME;
+  if (gruppen.some(z => { const g = z.split('|').map(norm); return g.includes(e) && sollFormen.some(x => g.includes(x)); })) return true;
+  const fremd = antwort === 'de' ? frage : soll, deutsch = antwort === 'de' ? soll : frage;
+  if (antwort === 'de') { const k = norm(fremd); return paare.some(([a, b]) => norm(a) === k && alternativen(b, 'de').map(norm).includes(e)); }
+  const bedeutungen = new Set(alternativen(deutsch, 'de').map(norm));
+  return paare.some(([a, b]) => alternativen(a, antwort).map(norm).includes(e) && alternativen(b, 'de').some(x => bedeutungen.has(norm(x))));
+}
+
 /* Rückmeldung Wort für Wort: welche Wörter weichen ab, welche Satzzeichen sind anders. Satzzeichen zählen nie, sie werden nur gezeigt. */
 const SATZZEICHEN = /[“”„«»"‹›.,;:!?…()¡¿]/g;
 function vglZerlege(s) {
