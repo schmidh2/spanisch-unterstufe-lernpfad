@@ -17,6 +17,21 @@ function h(tag, attrs, ...kids) {
   return e;
 }
 
+/* Markierte Gegenüberstellung nach einer getippten Antwort; null, wenn es nichts zu zeigen gibt */
+function vergleichNode(eingabe, loesungen, cs, stufe, lang) {
+  if (!String(eingabe).trim()) return null;
+  const v = vergleiche(eingabe, loesungen, cs);
+  const worte = stufe !== 'richtig' && v.abstand > 0 && v.woerter > 1;
+  const satz = v.satz && (stufe !== 'richtig' || v.abstand === 0);
+  if (!worte && !satz) return null;
+  const zeile = (titel, teile, art) => h('p', null, h('span', { class: 'vgl-titel' }, titel + ' '), h('span', { lang },
+    teile.flatMap(x => [x.ws, x.marke && (x.z ? satz : worte) ? h('mark', { class: x.z ? 'vgl-satz' : art }, x.t) : x.t])));
+  return h('div', { class: 'vgl' },
+    worte || stufe !== 'richtig' ? zeile('Deine Antwort:', v.e, 'vgl-falsch') : null,
+    zeile('Richtig:', v.l, 'vgl-richtig'),
+    satz ? h('p', { class: 'small' }, 'Gelb markiert sind Satzzeichen. Sie zählen nicht, es geht um die Wörter.') : null);
+}
+
 /* Fortschritt (nur lokal im Browser) ---------------------------------------- */
 const KEY = 'esp.v1';
 let prog = { themen: {}, vokabeln: [], konj: {}, eltern: {}, einst: {} };

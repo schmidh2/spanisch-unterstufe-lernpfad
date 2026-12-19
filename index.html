@@ -335,6 +335,13 @@
   .vok-ta{width:100%;padding:10px 12px;border:1px solid #8a8a8a;border-radius:10px;font:inherit;line-height:1.5}
   details.card summary{cursor:pointer}
   details.card[open] summary{margin-bottom:10px}
+  .vgl{margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .vgl p{margin:4px 0}
+  .vgl-titel{font-weight:600}
+  .vgl mark{color:inherit;border-radius:4px;padding:0 2px}
+  .vgl-falsch{background:rgba(200,40,40,.22);text-decoration:underline wavy;text-underline-offset:3px}
+  .vgl-richtig{background:rgba(30,150,70,.24);font-weight:700}
+  .vgl-satz{background:rgba(235,180,0,.45)}
   .vok-lekt{border-top:1px solid var(--line);padding:10px 0}
   .vok-lekt summary{cursor:pointer;font-weight:600}
   .vok-lekt ul{list-style:none;margin:8px 0 0;padding:0}
@@ -709,11 +716,51 @@ const ohneN = s => ohneAkzent(s).replace(/ñ/g, 'n').replace(/Ñ/g, 'N');
 /* Vergleicht eine Eingabe mit den gültigen Lösungen.
    Rückgabe: { stufe: 'richtig' | 'fast' | 'falsch', soll: <Schreibweise, die gemeint ist>, was: 'akzent' | 'enje' | null } */
 /* streng = true: keine Toleranz für Akzente und ñ (zum Beispiel bei deutschen Antworten, wo ü, ö, ä zählen) */
+/* Rückmeldung Wort für Wort: welche Wörter weichen ab, welche Satzzeichen sind anders. Satzzeichen zählen nie, sie werden nur gezeigt. */
+const SATZZEICHEN = /[“”„«»"‹›.,;:!?…()¡¿]/g;
+function vglZerlege(s) {
+  const teile = [], woerter = [];
+  let offen = [], ws = '';
+  for (const m of String(s).trim().match(/\s+|[^\s“”„«»"‹›.,;:!?…()¡¿]+|[“”„«»"‹›.,;:!?…()¡¿]/g) || []) {
+    if (/^\s/.test(m)) { ws = m; continue; }
+    const x = { t: m, ws, z: m.replace(SATZZEICHEN, '') === '', marke: false };
+    ws = '';
+    teile.push(x);
+    if (!x.z) { x.vor = offen; x.nach = []; offen = []; woerter.push(x); }
+    else if (/[¿¡„«‹(]/.test(m) || !woerter.length) offen.push(x);
+    else woerter[woerter.length - 1].nach.push(x);
+  }
+  return { teile, woerter };
+}
+function vergleichePaar(eingabe, loesung, cs) {
+  const a = vglZerlege(eingabe), b = vglZerlege(loesung), A = a.woerter, B = b.woerter;
+  const gleich = (i, j) => grundform(A[i].t, cs) === grundform(B[j].t, cs);
+  const d = A.map(() => []); 
+  const wert = (i, j) => i < 0 ? j + 1 : j < 0 ? i + 1 : d[i][j];
+  for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++) d[i][j] = Math.min(wert(i - 1, j - 1) + (gleich(i, j) ? 0 : 1), wert(i - 1, j) + 1, wert(i, j - 1) + 1);
+  let i = A.length - 1, j = B.length - 1, satz = false;
+  const zeichen = w => [w.vor, w.nach].map(l => l.map(x => x.t).join('')).join('|');
+  while (i >= 0 || j >= 0) {
+    if (i >= 0 && j >= 0 && wert(i, j) === wert(i - 1, j - 1) + (gleich(i, j) ? 0 : 1)) {
+      if (!gleich(i, j)) A[i].marke = B[j].marke = true;
+      if (zeichen(A[i]) !== zeichen(B[j])) { satz = true; [...A[i].vor, ...A[i].nach, ...B[j].vor, ...B[j].nach].forEach(x => { x.marke = true; }); }
+      i--; j--;
+    } else if (i >= 0 && wert(i, j) === wert(i - 1, j) + 1) A[i--].marke = true;
+    else B[j--].marke = true;
+  }
+  return { e: a.teile, l: b.teile, abstand: wert(A.length - 1, B.length - 1), woerter: B.length, satz };
+}
+/* Aus mehreren gültigen Lösungen die nächstliegende nehmen (bei Gleichstand die erste) */
+function vergleiche(eingabe, loesungen, cs) {
+  return [].concat(loesungen).map(l => vergleichePaar(eingabe, l, cs)).reduce((best, v) => v.abstand < best.abstand ? v : best);
+}
 function pruefeAntwort(eingabe, loesungen, cs, streng) {
   const liste = [].concat(loesungen);
   const e = grundform(eingabe, cs);
   if (!e) return { stufe: 'falsch', soll: liste[0], was: null };
   for (const l of liste) if (grundform(l, cs) === e) return { stufe: 'richtig', soll: l, was: null };
+  const ohneZ = x => grundform(String(x).replace(SATZZEICHEN, ''), cs), ez = ohneZ(eingabe);
+  for (const l of liste) if (ez && ohneZ(l) === ez) return { stufe: 'richtig', soll: l, was: null };
   if (streng) return { stufe: 'falsch', soll: liste[0], was: null };
   for (const l of liste) if (ohneAkzent(grundform(l, cs)) === ohneAkzent(e)) return { stufe: 'fast', soll: l, was: 'akzent' };
   for (const l of liste) if (ohneN(grundform(l, cs)) === ohneN(e)) return { stufe: 'fast', soll: l, was: 'enje' };
@@ -5688,6 +5735,21 @@ function h(tag, attrs, ...kids) {
   return e;
 }
 
+/* Markierte Gegenüberstellung nach einer getippten Antwort; null, wenn es nichts zu zeigen gibt */
+function vergleichNode(eingabe, loesungen, cs, stufe, lang) {
+  if (!String(eingabe).trim()) return null;
+  const v = vergleiche(eingabe, loesungen, cs);
+  const worte = stufe !== 'richtig' && v.abstand > 0 && v.woerter > 1;
+  const satz = v.satz && (stufe !== 'richtig' || v.abstand === 0);
+  if (!worte && !satz) return null;
+  const zeile = (titel, teile, art) => h('p', null, h('span', { class: 'vgl-titel' }, titel + ' '), h('span', { lang },
+    teile.flatMap(x => [x.ws, x.marke && (x.z ? satz : worte) ? h('mark', { class: x.z ? 'vgl-satz' : art }, x.t) : x.t])));
+  return h('div', { class: 'vgl' },
+    worte || stufe !== 'richtig' ? zeile('Deine Antwort:', v.e, 'vgl-falsch') : null,
+    zeile('Richtig:', v.l, 'vgl-richtig'),
+    satz ? h('p', { class: 'small' }, 'Gelb markiert sind Satzzeichen. Sie zählen nicht, es geht um die Wörter.') : null);
+}
+
 /* Fortschritt (nur lokal im Browser) ---------------------------------------- */
 const KEY = 'esp.v1';
 let prog = { themen: {}, vokabeln: [], konj: {}, eltern: {}, einst: {} };
@@ -5895,7 +5957,9 @@ function exLuecke(ex, box) {
     reveal: () => {
       const r = bewerte();
       inp.classList.add(r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
-      return r.stufe === 'richtig' ? '' : r.stufe === 'fast' ? fastHinweis(r) : 'Richtig wäre: ' + ex.ok[0] + '. ';
+      const vgl = vergleichNode(inp.value, ex.ok, ex.cs, r.stufe, 'es');
+      if (vgl) box.append(vgl);
+      return r.stufe === 'richtig' ? '' : r.stufe === 'fast' ? fastHinweis(r) : 'Richtig wäre: ' + ex.ok[0] + (/[.!?…]$/.test(ex.ok[0]) ? ' ' : '. ');
     }
   };
 }
@@ -6903,6 +6967,7 @@ async function vokUeben(q) {
     const f = esFeld({ label: frageEs ? 'Deutsche Übersetzung' : 'Spanisch', klasse: 'gap breit', size: 22, lang: frageEs ? 'de' : 'es' });
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
     const hint = h('p', { class: 'hint', 'aria-live': 'polite' });
+    const vgl = h('div');
     let geprueft = false;
     const weiter = () => { i++; step(); };
     function auswerten(wusste) {
@@ -6924,8 +6989,10 @@ async function vokUeben(q) {
       fb.className = 'feedback ' + (r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
       fb.replaceChildren(h('span', { class: 'fb-av', 'aria-hidden': 'true' }, avatarNode(avCfg(), 46, r.stufe === 'richtig' ? 'jubel' : r.stufe === 'falsch' ? 'trost' : 'denk', true)),
         h('strong', null, r.stufe === 'richtig' ? '✓ Richtig! ' : r.stufe === 'fast' ? '≈ Fast richtig. ' : '✗ Nicht gewusst. '),
-        r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEs ? 'de' : 'es' }, 'Lösung: ', h('strong', null, soll), '. '),
+        r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEs ? 'de' : 'es' }, 'Lösung: ', h('strong', null, soll), /[.!?…]$/.test(soll) ? ' ' : '. '),
         h('span', { class: 'small' }, `Dieses Wort: ${v.es} = ${v.de}`), ' ', sprechKnoepfe(v.es, true));
+      const marken = wusste === false ? null : vergleichNode(f.inp.value, [soll, ...alternativen(soll, frageEs ? 'de' : 'es')], false, r.stufe, frageEs ? 'de' : 'es');
+      if (marken) vgl.replaceChildren(marken);
       btnPruefen.textContent = i + 1 >= queue.length ? 'Fertig' : 'Weiter';
       btnPruefen.focus();
     }
@@ -6939,7 +7006,7 @@ async function vokUeben(q) {
         h('p', { class: 'ex-frage' }, frageEs ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Spanisch?'),
         h('p', { class: 'vok-frage', lang: frageEs ? 'es' : 'de' }, frageEs ? v.es : v.de),
         frageEs ? h('p', null, sprechKnoepfe(v.es)) : null,
-        f.inp, frageEs ? null : f.leiste, fb),
+        f.inp, frageEs ? null : f.leiste, fb, vgl),
       hint, h('div', { class: 'btnrow' }, btnPruefen, btnWeissNicht));
     if (window.matchMedia('(hover:hover)').matches) f.inp.focus();
   }

@@ -38,7 +38,9 @@ function exLuecke(ex, box) {
     reveal: () => {
       const r = bewerte();
       inp.classList.add(r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
-      return r.stufe === 'richtig' ? '' : r.stufe === 'fast' ? fastHinweis(r) : 'Richtig wäre: ' + ex.ok[0] + '. ';
+      const vgl = vergleichNode(inp.value, ex.ok, ex.cs, r.stufe, 'es');
+      if (vgl) box.append(vgl);
+      return r.stufe === 'richtig' ? '' : r.stufe === 'fast' ? fastHinweis(r) : 'Richtig wäre: ' + ex.ok[0] + (/[.!?…]$/.test(ex.ok[0]) ? ' ' : '. ');
     }
   };
 }

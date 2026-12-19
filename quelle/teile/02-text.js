@@ -42,11 +42,51 @@ const ohneN = s => ohneAkzent(s).replace(/ñ/g, 'n').replace(/Ñ/g, 'N');
 /* Vergleicht eine Eingabe mit den gültigen Lösungen.
    Rückgabe: { stufe: 'richtig' | 'fast' | 'falsch', soll: <Schreibweise, die gemeint ist>, was: 'akzent' | 'enje' | null } */
 /* streng = true: keine Toleranz für Akzente und ñ (zum Beispiel bei deutschen Antworten, wo ü, ö, ä zählen) */
+/* Rückmeldung Wort für Wort: welche Wörter weichen ab, welche Satzzeichen sind anders. Satzzeichen zählen nie, sie werden nur gezeigt. */
+const SATZZEICHEN = /[“”„«»"‹›.,;:!?…()¡¿]/g;
+function vglZerlege(s) {
+  const teile = [], woerter = [];
+  let offen = [], ws = '';
+  for (const m of String(s).trim().match(/\s+|[^\s“”„«»"‹›.,;:!?…()¡¿]+|[“”„«»"‹›.,;:!?…()¡¿]/g) || []) {
+    if (/^\s/.test(m)) { ws = m; continue; }
+    const x = { t: m, ws, z: m.replace(SATZZEICHEN, '') === '', marke: false };
+    ws = '';
+    teile.push(x);
+    if (!x.z) { x.vor = offen; x.nach = []; offen = []; woerter.push(x); }
+    else if (/[¿¡„«‹(]/.test(m) || !woerter.length) offen.push(x);
+    else woerter[woerter.length - 1].nach.push(x);
+  }
+  return { teile, woerter };
+}
+function vergleichePaar(eingabe, loesung, cs) {
+  const a = vglZerlege(eingabe), b = vglZerlege(loesung), A = a.woerter, B = b.woerter;
+  const gleich = (i, j) => grundform(A[i].t, cs) === grundform(B[j].t, cs);
+  const d = A.map(() => []); 
+  const wert = (i, j) => i < 0 ? j + 1 : j < 0 ? i + 1 : d[i][j];
+  for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++) d[i][j] = Math.min(wert(i - 1, j - 1) + (gleich(i, j) ? 0 : 1), wert(i - 1, j) + 1, wert(i, j - 1) + 1);
+  let i = A.length - 1, j = B.length - 1, satz = false;
+  const zeichen = w => [w.vor, w.nach].map(l => l.map(x => x.t).join('')).join('|');
+  while (i >= 0 || j >= 0) {
+    if (i >= 0 && j >= 0 && wert(i, j) === wert(i - 1, j - 1) + (gleich(i, j) ? 0 : 1)) {
+      if (!gleich(i, j)) A[i].marke = B[j].marke = true;
+      if (zeichen(A[i]) !== zeichen(B[j])) { satz = true; [...A[i].vor, ...A[i].nach, ...B[j].vor, ...B[j].nach].forEach(x => { x.marke = true; }); }
+      i--; j--;
+    } else if (i >= 0 && wert(i, j) === wert(i - 1, j) + 1) A[i--].marke = true;
+    else B[j--].marke = true;
+  }
+  return { e: a.teile, l: b.teile, abstand: wert(A.length - 1, B.length - 1), woerter: B.length, satz };
+}
+/* Aus mehreren gültigen Lösungen die nächstliegende nehmen (bei Gleichstand die erste) */
+function vergleiche(eingabe, loesungen, cs) {
+  return [].concat(loesungen).map(l => vergleichePaar(eingabe, l, cs)).reduce((best, v) => v.abstand < best.abstand ? v : best);
+}
 function pruefeAntwort(eingabe, loesungen, cs, streng) {
   const liste = [].concat(loesungen);
   const e = grundform(eingabe, cs);
   if (!e) return { stufe: 'falsch', soll: liste[0], was: null };
   for (const l of liste) if (grundform(l, cs) === e) return { stufe: 'richtig', soll: l, was: null };
+  const ohneZ = x => grundform(String(x).replace(SATZZEICHEN, ''), cs), ez = ohneZ(eingabe);
+  for (const l of liste) if (ez && ohneZ(l) === ez) return { stufe: 'richtig', soll: l, was: null };
   if (streng) return { stufe: 'falsch', soll: liste[0], was: null };
   for (const l of liste) if (ohneAkzent(grundform(l, cs)) === ohneAkzent(e)) return { stufe: 'fast', soll: l, was: 'akzent' };
   for (const l of liste) if (ohneN(grundform(l, cs)) === ohneN(e)) return { stufe: 'fast', soll: l, was: 'enje' };
