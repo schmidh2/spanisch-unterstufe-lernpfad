@@ -7,7 +7,7 @@ function exAuswahl(ex, box) {
   let sel = -1, locked = false;
   const order = shuffle(ex.opt.map((_, i) => i));
   const btns = order.map(i => {
-    const b = h('button', { type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false', lang: ex.optLang === 'de' ? 'de' : null, onclick: () => {
+    const b = h('button', { type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false', lang: ex.optLang || null, onclick: () => {
       if (locked) return;
       sel = i;
       btns.forEach(x => { x.b.classList.toggle('sel', x.i === i); x.b.setAttribute('aria-checked', String(x.i === i)); });
@@ -126,6 +126,7 @@ function exSortieren(ex, box) {
 function buildEx(ex) {
   const box = h('div', { class: 'ex' });
   box.append(h('p', { class: 'ex-frage' }, ex.frage));
+  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: ex.zeigeLang }, ex.zeige));
   if (ex.audio) box.append(h('p', { class: 'audio-zeile' }, sprechKnoepfe(ex.audio)));
   const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren })[ex.t](ex, box);
   const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });

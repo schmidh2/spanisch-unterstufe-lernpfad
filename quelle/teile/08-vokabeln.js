@@ -90,16 +90,13 @@ function vokabelnPage() {
     const max = Math.max(1, ...faecher);
     status.replaceChildren(h('div', { class: 'card' },
       h('h2', null, 'Dein Stand'),
+      richtungFeld(),
       h('p', null, prog.vokabeln.length ? h('span', null, h('strong', null, String(prog.vokabeln.length)), ' Karten, ', h('strong', null, String(faellig)), ' davon heute fällig.') : 'Du hast noch nichts geübt. Wähle unten ein Kapitel und tippe auf „Üben“.'),
       prog.vokabeln.length ? h('div', { class: 'faecher', role: 'img', 'aria-label': 'Karten pro Fach: ' + faecher.map((n, i) => FACH_NAMEN[i] + ' ' + n).join(', ') }, faecher.map((n, i) =>
         h('div', { class: 'fach' }, h('span', { class: 'fach-n' }, String(n)), h('span', { class: 'fach-bar', style: `height:${Math.round(10 + 50 * n / max)}px` }), h('span', { class: 'fach-t' }, FACH_NAMEN[i])))) : null,
       h('div', { class: 'btnrow' },
         prog.vokabeln.length ? h('a', { class: 'btn', href: '#/vokabeln/ueben' }, faellig ? `Üben (${faellig} fällig)` : 'Heute nichts fällig – trotzdem üben') : null),
-      h('p', { class: 'small' }, 'So funktioniert es: Richtig beantwortete Karten kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Eine falsche Karte kommt gleich wieder und beginnt von vorn. Kurze Runden an vielen Tagen sind besser als eine lange Runde.'),
-      prog.vokabeln.length ? h('div', { class: 'optionen' },
-        h('label', null, 'Abfragerichtung: ',
-          h('select', { onchange: e => { prog.einst.vokRichtung = e.target.value; saveProg(); } },
-            [['gemischt', 'gemischt'], ['es', 'Spanisch → Deutsch'], ['de', 'Deutsch → Spanisch']].map(([v, n]) => h('option', { value: v, selected: (prog.einst.vokRichtung || 'gemischt') === v }, n))))) : null));
+      h('p', { class: 'small' }, 'So funktioniert es: Richtig beantwortete Karten kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Eine falsche Karte kommt gleich wieder und beginnt von vorn. Kurze Runden an vielen Tagen sind besser als eine lange Runde.')));
   }
   const filter = h('input', { type: 'search', placeholder: 'Karten suchen …', 'aria-label': 'Karten suchen', oninput: () => zeichneListe() });
   function zeichneListe() {
@@ -204,7 +201,6 @@ async function vokUeben(q) {
   let i = 0;
   const wrap = h('div', { class: 'runner' });
   app.append(wrap);
-  const wahl = prog.einst.vokRichtung || 'gemischt';
   function fertig() {
     saveProg();
     const faellig = prog.vokabeln.filter(v => v.faellig <= heute()).length;
@@ -222,7 +218,7 @@ async function vokUeben(q) {
   function step() {
     if (i >= queue.length) return fertig();
     const k = queue[i], v = k.v;
-    const richtung = /[+=→]/.test(v.es) ? 'es' : wahl === 'gemischt' ? (Math.random() < 0.5 ? 'es' : 'de') : wahl;      /* Sprache der Frage */
+    const richtung = /[+=→]/.test(v.es) ? 'es' : frageFremd() ? 'es' : 'de';      /* Sprache der Frage */
     const frageEs = richtung === 'es';
     const f = esFeld({ label: frageEs ? 'Deutsche Übersetzung' : 'Spanisch', klasse: 'gap breit', size: 22, lang: frageEs ? 'de' : 'es' });
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
@@ -277,6 +273,7 @@ async function vokUeben(q) {
     wrap.replaceChildren(head,
       h('div', { class: 'runner-head' }, h('strong', null, `Karte ${Math.min(i + 1, summe)} von ${summe}`), thema ? h('span', { class: 'small' }, lektName(thema)) : null, k.retry ? h('span', { class: 'small' }, 'noch einmal') : null),
       h('div', { class: 'bar' }, h('span', { style: `width:${(Math.min(i, summe) / summe) * 100}%` })),
+      richtungFeld(() => { if (!geprueft) step(); }),
       h('div', { class: 'ex' },
         h('p', { class: 'ex-frage' }, frageEs ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Spanisch?'),
         h('p', { class: 'vok-frage', lang: frageEs ? 'es' : 'de' }, frageEs ? v.es : v.de),
