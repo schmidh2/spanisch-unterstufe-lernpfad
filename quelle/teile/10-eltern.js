@@ -149,7 +149,7 @@ function ausspracheSeite() {
     h('div', { class: 'tablewrap' }, h('table', { class: 'reg wort' },
       h('tr', null, h('th', null, 'Buchstabe'), h('th', null, 'Klingt wie'), h('th', null, 'Beispiel')),
       AUSSPRACHE.map(([b, k, bsp]) => h('tr', null, h('td', { lang: 'es' }, b), h('td', null, k),
-        h('td', { lang: 'es' }, bsp.split(', ').map((w, ix) => [ix ? ', ' : '', w, ' ', h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + w, onclick: () => sprich(w) }, '🔊')])))))),
+        h('td', { lang: 'es' }, bsp.split(', ').flatMap((w, ix) => [ix ? ', ' : '', w, ' ', h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + w, onclick: () => sprich(w) }, '🔊')])))))),
     h('section', { class: 'card' }, h('h2', null, 'Vokale und Betonung'),
       h('ul', { html: [
         `Die Vokale ${E('a e i o u')} klingen immer klar und kurz, nie verschliffen.`,
