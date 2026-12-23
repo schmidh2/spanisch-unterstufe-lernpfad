@@ -66,7 +66,7 @@ Object.assign(THEMEN.find(t => t.id === 'es44'), {
     K('Klicke die Sportarten an.', 'Los fines de semana *corro* por el parque y en verano *nado* en el lago', 'corro und nado.'),
     S('Ordne die Wörter zu einem Satz.', ['Hago', 'deporte', 'tres', 'veces', 'a', 'la', 'semana'], 'Hago deporte tres veces a la semana.', true),
     S('Ordne die Wörter zu einem Satz.', ['Normalmente', 'desayuno', 'fruta', 'y', 'pan'], 'Normalmente desayuno fruta y pan.', true),
-    H('Como fruta todos los días y bebo mucha agua.', 'Du hörst einen Satz. Was macht die Person?', ['Sie isst Obst und trinkt viel Wasser.', 'Sie isst nur Fleisch.', 'Sie trinkt keinen Saft.', 'Sie isst nie Obst.'], 0, 'fruta, agua.'),
+    H('Como fruta todos los días y bebo mucha agua.', 'Du hörst einen Satz. Was macht die Person?', ['Sie isst Obst und trinkt viel Wasser.', 'Sie isst am liebsten Fleisch und Wurst.', 'Sie trinkt keinen Saft.', 'Sie isst nie Obst.'], 0, 'fruta, agua.'),
     H('Hago deporte dos veces a la semana.', 'Du hörst einen Satz. Wie oft treibt die Person Sport?', ['zweimal pro Woche', 'jeden Tag', 'einmal im Monat', 'nie'], 0, 'dos veces a la semana.'),
     H('Habla lenta y claramente.', 'Du hörst einen Satz. Wie spricht die Person?', ['langsam und deutlich', 'schnell und laut', 'leise und kurz', 'ruhig und freundlich'], 0, 'lentamente, claramente.'),
     D('Hago deporte todos los días.', ['Hago deporte todos los días.', 'Hago deporte todos los dias.'], 'Ich treibe jeden Tag Sport.'),

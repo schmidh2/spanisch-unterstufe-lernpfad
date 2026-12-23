@@ -35,7 +35,7 @@ Object.assign(THEMEN.find(t => t.id === 'es62'), {
   pool: [
     A('Was sagst du, wenn du „OK“ meinst (Spanien)?', ['¡Vale!', '¡Vaya!', '¡Anda!', '¡Ay!'], 0, '¡Vale! = OK.'),
     A('Was bedeutet „¡Madre mía!“', ['Du meine Güte!', 'Meine Mutter!', 'Gute Nacht!', 'Guten Appetit!'], 0, 'Ausruf der Überraschung.'),
-    A('Was bedeutet „¡Qué va!“', ['Ach was! / Keineswegs!', 'Wohin geht es?', 'Was kommt?', 'Hoffentlich!'], 0, '¡Qué va! = Ach was!'),
+    A('Was bedeutet „¡Qué va!“', ['Ach was! / Keineswegs!', 'Wohin geht es denn?', 'Was kommt?', 'Hoffentlich!'], 0, '¡Qué va! = Ach was!'),
     L('¿Quedamos a las cinco? – ¡___ ! (OK)', ['Vale', 'vale'], '¡Vale!', 'Schreibe das Wort.'),
     L('¡___ , qué sorpresa! (Na so was)', ['Vaya', 'vaya'], '¡Vaya!', 'Schreibe das Wort.'),
     Z('Freude oder Mitleid?', ['Freude', 'Mitleid'], [['¡Qué bien!', 0], ['¡Qué alegría!', 0], ['¡Qué pena!', 1], ['¡Qué lástima!', 1]], 'bien und alegría = Freude; pena und lástima = Mitleid.'),
@@ -46,7 +46,7 @@ Object.assign(THEMEN.find(t => t.id === 'es62'), {
     A('Wie reagierst du auf eine gute Nachricht (Gratulation)?', ['¡Felicidades!', '¡Qué pena!', 'Lo siento.', '¡Qué horror!'], 0, 'felicidades = Gratuliere.'),
     L('¡Qué ___! (schade)', ['pena'], '¡Qué pena!', 'Schreibe das Wort.'),
     Z('Ordne die Reaktion zu.', ['schlechte Nachricht', 'gute Nachricht'], [['¡Qué pena!', 0], ['Lo siento.', 0], ['¡Qué suerte!', 1], ['¡Felicidades!', 1]], 'pena und lo siento sind traurig, suerte und felicidades sind freudig.'),
-    H('¡No me digas! ¡Qué suerte!', 'Du hörst zwei Rufe. Wie reagiert die Person?', ['überrascht und froh', 'traurig', 'wütend', 'gelangweilt'], 0, 'no me digas, qué suerte.'),
+    H('¡No me digas! ¡Qué suerte!', 'Du hörst zwei Rufe. Wie reagiert die Person?', ['überrascht und froh', 'traurig', 'wütend', 'sehr gelangweilt'], 0, 'no me digas, qué suerte.'),
     D('¡Qué suerte!', ['¡Qué suerte!', 'Qué suerte'], 'So ein Glück!'),
     S('Ordne die Wörter zu einem Ausruf.', ['¡Qué', 'cansado', 'estoy', 'hoy!'], '¡Qué cansado estoy hoy! = Bin ich heute müde!', true),
     S('Ordne das Gespräch.', ['He aprobado el examen.', '¡No me digas! ¡Felicidades!', 'Gracias. ¿Comemos un helado?', '¡Vale, vamos!'], 'Neuigkeit, Glückwunsch, Vorschlag, Zustimmung.', false),

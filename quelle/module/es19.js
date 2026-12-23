@@ -73,7 +73,7 @@ Object.assign(THEMEN.find(t => t.id === 'es19'), {
     D('Mañana vamos a la playa.', ['Mañana vamos a la playa.'], 'Morgen gehen wir an den Strand.'),
     A('Du wirst gerufen. Was antwortest du?', ['¡Voy!', '¡Vengo!', '¡Voy aquí!', '¡Voy a!'], 0, 'Auf Spanisch: ¡Voy!'),
     A('Welches Verb passt? „¿___ a mi fiesta?“ (Kommst du)', ['Vienes', 'Vas', 'Vais', 'Vamos'], 0, 'zum Ort des Sprechers hin: venir.'),
-    H('¿Vienes a mi fiesta el sábado?', 'Du hörst eine Frage. Was will die Person wissen?', ['ob du am Samstag zur Party kommst', 'wo die Party ist', 'wie du heißt', 'wann die Schule beginnt'], 0, 'venir a mi fiesta.'),
+    H('¿Vienes a mi fiesta el sábado?', 'Du hörst eine Frage. Was will die Person wissen?', ['ob du am Samstag zur Party kommst', 'wo die Party am Samstag ist', 'wie du heißt', 'wann die Schule beginnt'], 0, 'venir a mi fiesta.'),
     L('¡___ ! (Ich komme gleich!)', ['Voy', 'voy'], 'ir: voy.', 'Setze die Verbform ein.')
   ]
 });

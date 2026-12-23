@@ -88,8 +88,8 @@ Object.assign(THEMEN.find(t => t.id === 'es56'), {
     K('Klicke alle Formen von „mismo“ an.', 'Tenemos el *mismo* profesor y vivimos en la *misma* calle', 'mismo und misma.'),
     S('Ordne die Wörter zu einem Satz.', ['Tenemos', 'el', 'mismo', 'profesor'], 'Tenemos el mismo profesor.', true),
     S('Ordne die Wörter zu einem Satz.', ['Voy', 'ahora', 'mismo'], 'Voy ahora mismo.', true),
-    H('¡Vaya! No sabía que vivías aquí mismo.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie ist überrascht, dass du hier wohnst.', 'Sie ist wütend.', 'Sie ist müde.', 'Sie hat Hunger.'], 0, 'vaya = Überraschung; aquí mismo = genau hier.'),
-    H('Es lo mismo, no pasa nada.', 'Du hörst einen Satz. Was heißt das?', ['Es ist dasselbe, es macht nichts.', 'Es ist anders.', 'Es ist schlimm.', 'Es ist neu.'], 0, 'lo mismo = dasselbe.'),
+    H('¡Vaya! No sabía que vivías aquí mismo.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie ist überrascht, dass du hier wohnst.', 'Sie ist wütend, weil du zu spät kommst.', 'Sie ist müde.', 'Sie hat Hunger.'], 0, 'vaya = Überraschung; aquí mismo = genau hier.'),
+    H('Es lo mismo, no pasa nada.', 'Du hörst einen Satz. Was heißt das?', ['Es ist dasselbe, es macht nichts.', 'Es ist diesmal etwas ganz anderes.', 'Es ist schlimm.', 'Es ist neu.'], 0, 'lo mismo = dasselbe.'),
     D('Voy ahora mismo.', ['Voy ahora mismo.'], 'Ich komme sofort.')
   ]
 });

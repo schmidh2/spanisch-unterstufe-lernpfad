@@ -77,8 +77,8 @@ Object.assign(THEMEN.find(t => t.id === 'es40'), {
     S('Ordne die Wörter zu einem Satz.', ['Llamo', 'por', 'el', 'anuncio', 'del', 'piso'], 'Llamo por el anuncio del piso.', true),
     S('Ordne die Wörter zu einer Frage.', ['¿Cuánto', 'es', 'el', 'alquiler', 'al', 'mes?'], '¿Cuánto es el alquiler al mes?', true),
     H('El piso tiene tres habitaciones y dos baños.', 'Du hörst einen Satz. Wie viele Zimmer hat die Wohnung?', ['drei', 'zwei', 'vier', 'fünf'], 0, 'tres habitaciones = drei Zimmer.'),
-    H('Se alquila piso amueblado cerca del metro.', 'Du hörst eine Anzeige. Was ist besonders?', ['möbliert und nah an der U-Bahn', 'leer und teuer', 'mit Garten', 'zu verkaufen'], 0, 'amueblado = möbliert, cerca del metro.'),
-    H('¿Cuándo puedo ver el piso?', 'Du hörst eine Frage. Was will die Person wissen?', ['wann sie die Wohnung ansehen kann', 'wie viel die Miete ist', 'ob es einen Aufzug gibt', 'wo der Bahnhof ist'], 0, 'ver el piso = die Wohnung ansehen.'),
+    H('Se alquila piso amueblado cerca del metro.', 'Du hörst eine Anzeige. Was ist besonders?', ['möbliert und nah an der U-Bahn', 'leer, sehr teuer und abgelegen', 'mit Garten', 'zu verkaufen'], 0, 'amueblado = möbliert, cerca del metro.'),
+    H('¿Cuándo puedo ver el piso?', 'Du hörst eine Frage. Was will die Person wissen?', ['wann sie die Wohnung ansehen kann', 'wie viel die Miete im Monat ist', 'ob es einen Aufzug gibt', 'wo der Bahnhof ist'], 0, 'ver el piso = die Wohnung ansehen.'),
     D('El piso es luminoso y tranquilo.', ['El piso es luminoso y tranquilo.'], 'Die Wohnung ist hell und ruhig.'),
     D('¿Cuánto es el alquiler?', ['¿Cuánto es el alquiler?', 'Cuánto es el alquiler?', 'Cuanto es el alquiler?'], 'Wie hoch ist die Miete?')
   ]

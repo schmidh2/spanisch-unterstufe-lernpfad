@@ -33,7 +33,7 @@ Object.assign(THEMEN.find(t => t.id === 'es31'), {
     K('Klicke alle Verben mit unregelmäßiger yo-Form an.', 'yo *hago* los deberes y *pongo* la mesa y *salgo* a las tres', 'hago, pongo und salgo.'),
     S('Ordne die Wörter zu einem Satz.', ['Primero', 'tengo', 'mates', 'y', 'luego', 'inglés'], 'Primero tengo mates y luego inglés.', true),
     S('Ordne den Tag.', ['Primero me levanto.', 'Luego desayuno.', 'Después voy al colegio.', 'Al final hago los deberes.'], 'Der Tag von früh bis spät.', false),
-    H('Yo pongo la mesa y mi hermano lava los platos.', 'Du hörst einen Satz. Was macht der Bruder?', ['Er wäscht das Geschirr ab.', 'Er deckt den Tisch.', 'Er kocht.', 'Er räumt auf.'], 0, 'lava los platos = wäscht ab.'),
+    H('Yo pongo la mesa y mi hermano lava los platos.', 'Du hörst einen Satz. Was macht der Bruder?', ['Er wäscht das Geschirr ab.', 'Er deckt den Tisch im Garten.', 'Er kocht.', 'Er räumt auf.'], 0, 'lava los platos = wäscht ab.'),
     D('Yo pongo la mesa.', ['Yo pongo la mesa.', 'Pongo la mesa.'], 'Ich decke den Tisch.'),
     A('Welche Form ist richtig? „Yo ___ a las dos.“ (venir)', ['vengo', 'veno', 'viengo', 'viene'], 0, 'venir: yo vengo.'),
     Z('Welcher Infinitiv gehört dazu?', ['poner', 'salir', 'decir', 'venir'], [['pongo', 0], ['salgo', 1], ['digo', 2], ['vengo', 3]], 'Alle vier enden bei yo auf -go.')

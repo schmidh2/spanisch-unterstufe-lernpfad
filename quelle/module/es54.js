@@ -64,9 +64,9 @@ Object.assign(THEMEN.find(t => t.id === 'es54'), {
     K('Klicke die Ratschläge an.', '*No* *compartas* tu contraseña y *piensa* antes de publicar', 'no compartas, piensa.'),
     S('Ordne die Wörter zu einem Satz.', ['No', 'compartas', 'tu', 'contraseña'], 'No compartas tu contraseña.', true),
     S('Ordne die Wörter zu einem Satz.', ['En', 'mi', 'opinión', 'internet', 'es', 'útil'], 'En mi opinión internet es útil.', true),
-    H('Subo fotos a mi perfil y escribo mensajes a mis amigos.', 'Du hörst einen Satz. Was macht die Person?', ['Sie lädt Fotos hoch und schreibt Nachrichten.', 'Sie druckt Fotos.', 'Sie spielt Videospiele.', 'Sie sucht Rezepte.'], 0, 'subir fotos, escribir mensajes.'),
-    H('Piensa antes de publicar.', 'Du hörst einen Ratschlag. Was sollst du tun?', ['nachdenken, bevor du etwas veröffentlichst', 'schnell veröffentlichen', 'nichts schreiben', 'jedem antworten'], 0, 'pensar antes de = nachdenken, bevor.'),
-    H('No estoy de acuerdo contigo.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie ist nicht einverstanden.', 'Sie stimmt zu.', 'Sie weiß es nicht.', 'Sie fragt etwas.'], 0, 'no estoy de acuerdo.'),
+    H('Subo fotos a mi perfil y escribo mensajes a mis amigos.', 'Du hörst einen Satz. Was macht die Person?', ['Sie lädt Fotos hoch und schreibt Nachrichten.', 'Sie druckt ihre Fotos aus und verschenkt sie.', 'Sie spielt Videospiele.', 'Sie sucht Rezepte.'], 0, 'subir fotos, escribir mensajes.'),
+    H('Piensa antes de publicar.', 'Du hörst einen Ratschlag. Was sollst du tun?', ['nachdenken, bevor du etwas veröffentlichst', 'alles möglichst schnell veröffentlichen', 'nichts schreiben', 'jedem antworten'], 0, 'pensar antes de = nachdenken, bevor.'),
+    H('No estoy de acuerdo contigo.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie ist nicht einverstanden.', 'Sie stimmt zu.', 'Sie weiß es nicht.', 'Sie fragt nach deiner Meinung.'], 0, 'no estoy de acuerdo.'),
     D('No compartas tu contraseña.', ['No compartas tu contraseña.'], 'Gib dein Passwort nicht weiter.'),
     D('Estoy de acuerdo.', ['Estoy de acuerdo.'], 'Ich bin einverstanden.')
   ]

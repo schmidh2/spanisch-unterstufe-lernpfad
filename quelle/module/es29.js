@@ -69,7 +69,7 @@ Object.assign(THEMEN.find(t => t.id === 'es29'), {
     K('Klicke alle Wörter an, die zum Essen gehören.', 'el *postre* y la *sopa* y la mesa y el *helado*', 'postre, sopa und helado.'),
     S('Ordne die Wörter zu einem Satz.', ['Para', 'mí', 'una', 'ensalada', 'por', 'favor'], 'Para mí una ensalada, por favor.', true),
     S('Ordne das Gespräch im Restaurant.', ['¿Qué van a tomar?', 'Para mí, una sopa.', '¿Y para beber?', 'Un agua sin gas.', 'La cuenta, por favor.'], 'Erst die Frage, dann die Bestellung, dann das Getränk, dann die Rechnung.', false),
-    H('Para mí, un helado de chocolate, por favor.', 'Du hörst eine Bestellung. Was bestellt die Person?', ['ein Schokoladeneis', 'eine Suppe', 'einen Salat', 'ein Wasser'], 0, 'helado de chocolate = Schokoladeneis.'),
+    H('Para mí, un helado de chocolate, por favor.', 'Du hörst eine Bestellung. Was bestellt die Person?', ['ein Schokoladeneis', 'eine Suppe', 'einen großen Salat', 'ein Wasser'], 0, 'helado de chocolate = Schokoladeneis.'),
     H('La sopa está muy caliente.', 'Du hörst einen Satz. Wie ist die Suppe?', ['sehr heiß', 'sehr kalt', 'sehr salzig', 'sehr gut'], 0, 'caliente = heiß.'),
     H('¿Lleva ajo? – No, no lleva ajo.', 'Du hörst ein kurzes Gespräch. Was wird gefragt?', ['Ob Knoblauch drin ist', 'Ob es teuer ist', 'Ob es kalt ist', 'Ob es Fleisch gibt'], 0, 'ajo = Knoblauch.'),
     D('La cuenta, por favor.', ['La cuenta, por favor.', 'La cuenta por favor'], 'Die Rechnung, bitte.'),

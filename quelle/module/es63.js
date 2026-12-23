@@ -50,7 +50,7 @@ Object.assign(THEMEN.find(t => t.id === 'es63'), {
     S('Ordne die Wörter zu einem Satz.', ['Creo', 'que', 'tienes', 'razón'], 'Creo que tienes razón.', true),
     H('No creo que venga a la fiesta.', 'Du hörst einen Satz. Was denkt die Person?', ['Sie glaubt nicht, dass er kommt.', 'Sie weiß, dass er kommt.', 'Sie lädt ihn ein.', 'Sie war schon bei der Party.'], 0, 'no creo que = ich glaube nicht, dass.'),
     H('Creo que es una buena idea.', 'Du hörst einen Satz. Was denkt die Person?', ['Sie hält es für eine gute Idee.', 'Sie hält es für eine schlechte Idee.', 'Sie hat keine Meinung.', 'Sie ist müde.'], 0, 'buena idea.'),
-    H('Espero que te guste el regalo.', 'Du hörst einen Satz. Was hofft die Person?', ['dass dir das Geschenk gefällt', 'dass du kommst', 'dass es regnet', 'dass du zahlst'], 0, 'espero que = ich hoffe, dass.'),
+    H('Espero que te guste el regalo.', 'Du hörst einen Satz. Was hofft die Person?', ['dass dir das Geschenk gefällt', 'dass du kommst', 'dass es regnet', 'dass du die Rechnung zahlst'], 0, 'espero que = ich hoffe, dass.'),
     D('No creo que venga.', ['No creo que venga.'], 'Ich glaube nicht, dass er kommt.'),
     D('Creo que tienes razón.', ['Creo que tienes razón.', 'Creo que tienes razon.'], 'Ich glaube, du hast recht.')
   ]

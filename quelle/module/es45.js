@@ -66,7 +66,7 @@ Object.assign(THEMEN.find(t => t.id === 'es45'), {
     S('Ordne die Wörter zu einem Satz.', ['Acabo', 'de', 'llegar', 'a', 'casa'], 'Acabo de llegar a casa.', true),
     S('Ordne die Wörter zu einem Satz.', ['Hay', 'que', 'beber', 'mucha', 'agua'], 'Hay que beber mucha agua.', true),
     H('Tengo que estudiar para el examen.', 'Du hörst einen Satz. Was muss die Person?', ['lernen', 'schlafen', 'kochen', 'einkaufen'], 0, 'estudiar = lernen.'),
-    H('Acabo de comer, no tengo hambre.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie hat gerade gegessen.', 'Sie will essen.', 'Sie isst nie.', 'Sie hat Hunger.'], 0, 'acabo de comer = gerade gegessen.'),
+    H('Acabo de comer, no tengo hambre.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie hat gerade gegessen.', 'Sie will gleich etwas essen.', 'Sie isst nie.', 'Sie hat Hunger.'], 0, 'acabo de comer = gerade gegessen.'),
     H('Llevo tres años estudiando español.', 'Du hörst einen Satz. Wie lange lernt die Person Spanisch?', ['seit drei Jahren', 'seit drei Monaten', 'seit drei Wochen', 'seit drei Tagen'], 0, 'tres años.'),
     D('Tengo que estudiar.', ['Tengo que estudiar.'], 'Ich muss lernen.'),
     D('Acabo de llegar.', ['Acabo de llegar.'], 'Ich bin gerade angekommen.')

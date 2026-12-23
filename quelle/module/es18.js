@@ -46,7 +46,7 @@ Object.assign(THEMEN.find(t => t.id === 'es18'), {
     A('Wie ersetzt du „los zapatos“ in „Quiero los zapatos“?', ['Los quiero.', 'Las quiero.', 'Lo quiero.', 'Quiero los.'], 0, 'los zapatos = los.'),
     A('Wie sagst du „Ich rufe dich an“?', ['Te llamo.', 'Me llamo.', 'Le llamo.', 'Llamo te.'], 0, 'te = dich.'),
     A('Wie sagst du „Ich gebe ihr das Buch“ (a Ana)?', ['Le doy el libro.', 'La doy el libro.', 'Lo doy el libro.', 'Doy le el libro.'], 0, 'Indirektes Objekt (wem?): le.'),
-    A('Wo darf das Pronomen stehen?', ['Lo quiero ver. / Quiero verlo.', 'Quiero lo ver.', 'Quiero ver lo.', 'Lo quiero lo ver.'], 0, 'Vor dem gebeugten Verb oder am Infinitiv.'),
+    A('Wo darf das Pronomen stehen?', ['Lo quiero ver. / Quiero verlo.', 'Quiero lo ver.', 'Quiero ver lo.', 'Lo quiero lo ver, por favor.'], 0, 'Vor dem gebeugten Verb oder am Infinitiv.'),
     L('Compro el pan. → ___ compro.', ['lo'], 'el pan → lo.', 'Setze das Pronomen ein.'),
     L('Como las manzanas. → ___ como.', ['las'], 'las manzanas → las.', 'Setze das Pronomen ein.'),
     L('Veo a Ana. → ___ veo.', ['la'], 'Ana (w.) → la.', 'Setze das Pronomen ein.'),

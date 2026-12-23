@@ -70,7 +70,7 @@ Object.assign(THEMEN.find(t => t.id === 'es23'), {
     S('Ordne die Wörter zu einem Satz.', ['¡No', 'hables', 'en', 'clase!'], '¡No hables en clase!', true),
     H('¡Abre la ventana, por favor!', 'Du hörst einen Befehl. Was sollst du tun?', ['das Fenster öffnen', 'die Tür schließen', 'das Licht ausmachen', 'das Buch aufschlagen'], 0, 'abre = öffne; ventana = Fenster.'),
     H('¡No hables en clase!', 'Du hörst einen Befehl. Was sollst du tun?', ['nicht reden', 'lauter reden', 'zuhören', 'schreiben'], 0, 'no hables = sprich nicht.'),
-    H('¡Ven aquí y pon la mesa!', 'Du hörst einen Befehl. Was sollst du tun?', ['herkommen und den Tisch decken', 'weggehen und essen', 'sitzen bleiben', 'Hausübung machen'], 0, 'ven aquí = komm her; pon la mesa = deck den Tisch.'),
+    H('¡Ven aquí y pon la mesa!', 'Du hörst einen Befehl. Was sollst du tun?', ['herkommen und den Tisch decken', 'weggehen und auswärts essen', 'sitzen bleiben', 'Hausübung machen'], 0, 'ven aquí = komm her; pon la mesa = deck den Tisch.'),
     D('¡Abre la ventana!', ['¡Abre la ventana!', 'Abre la ventana'], 'Öffne das Fenster!'),
     D('¡No hables en clase!', ['¡No hables en clase!', 'No hables en clase'], 'Sprich nicht im Unterricht!')
   ]

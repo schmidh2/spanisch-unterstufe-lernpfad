@@ -41,7 +41,7 @@ Object.assign(THEMEN.find(t => t.id === 'es57'), {
     A('Wie bildest du „Ich hatte gegessen“?', ['había comido', 'he comido', 'comí', 'comía'], 0, 'había + Partizip.'),
     A('Wie bildest du „Wir hatten gemacht“?', ['habíamos hecho', 'hemos hecho', 'hacíamos', 'hicimos'], 0, 'habíamos + hecho.'),
     A('Wie bildest du „Sie hatten geschrieben“?', ['habían escrito', 'han escrito', 'escribían', 'escribieron'], 0, 'habían + escrito.'),
-    A('Wann nimmst du das Plusquamperfekt?', ['Wenn etwas vor einem anderen Ereignis geschah', 'Wenn etwas heute passiert', 'Wenn etwas immer passiert', 'Wenn etwas bald passiert'], 0, 'Plusquamperfekt = vorzeitig.'),
+    A('Wann nimmst du das Plusquamperfekt?', ['Wenn etwas vor einem anderen Ereignis geschah', 'Wenn etwas gerade eben in diesem Moment passiert', 'Wenn etwas immer passiert', 'Wenn etwas bald passiert'], 0, 'Plusquamperfekt = vorzeitig.'),
     A('Was bedeutet „Nunca había visto el mar“?', ['Ich hatte nie das Meer gesehen.', 'Ich sehe nie das Meer.', 'Ich werde das Meer nie sehen.', 'Ich habe das Meer nie gesehen.'], 0, 'nunca había visto = hatte nie gesehen.'),
     A('Welche Form passt? „Cuando llegué, ya ___ salido.“ (sie)', ['habían', 'han', 'habrán', 'habían de'], 0, 'ellos habían salido.'),
     A('Welche Form passt? „No pude entrar porque ___ perdido la llave.“ (ich)', ['había', 'he', 'habré', 'habría'], 0, 'yo había perdido.'),
@@ -59,7 +59,7 @@ Object.assign(THEMEN.find(t => t.id === 'es57'), {
     S('Ordne die Wörter zu einem Satz.', ['Ya', 'había', 'cenado', 'cuando', 'llamaste'], 'Ya había cenado cuando llamaste.', true),
     S('Ordne die Wörter zu einem Satz.', ['Nunca', 'había', 'visto', 'el', 'mar'], 'Nunca había visto el mar.', true),
     H('Cuando llegué, mis amigos ya habían salido.', 'Du hörst einen Satz. Wer war schon weg?', ['die Freunde', 'die Eltern', 'der Bruder', 'die Lehrerin'], 0, 'amigos.'),
-    H('No pude entrar porque había perdido la llave.', 'Du hörst einen Satz. Warum konnte die Person nicht hinein?', ['Sie hatte den Schlüssel verloren.', 'Die Tür war kaputt.', 'Es war zu spät.', 'Es war niemand zu Hause.'], 0, 'perdido la llave = Schlüssel verloren.'),
+    H('No pude entrar porque había perdido la llave.', 'Du hörst einen Satz. Warum konnte die Person nicht hinein?', ['Sie hatte den Schlüssel verloren.', 'Die Tür war kaputt.', 'Es war zu spät.', 'Es war niemand mehr zu Hause.'], 0, 'perdido la llave = Schlüssel verloren.'),
     H('Ya había cenado cuando llamaste.', 'Du hörst einen Satz. Was war schon passiert?', ['Die Person hatte gegessen.', 'Die Person hatte gearbeitet.', 'Die Person war schon im Bett.', 'Die Person hatte telefoniert.'], 0, 'cenar = zu Abend essen.'),
     D('Ya había cenado.', ['Ya había cenado.', 'Ya habia cenado.'], 'Ich hatte schon zu Abend gegessen.'),
     D('Nunca había visto el mar.', ['Nunca había visto el mar.', 'Nunca habia visto el mar.'], 'Ich hatte nie das Meer gesehen.')

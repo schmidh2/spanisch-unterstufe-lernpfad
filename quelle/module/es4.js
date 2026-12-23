@@ -63,7 +63,7 @@ Object.assign(THEMEN.find(t => t.id === 'es4'), {
   pool: [
     A('Welche Form passt? „Yo ___ español.“', ['hablo', 'hablas', 'habla', 'hablan'], 0, 'yo → -o: hablo.'),
     A('Wie sagst du „Wir lernen Englisch“?', ['Estudiamos inglés.', 'Estudio inglés.', 'Estudian inglés.', 'Estudiáis inglés.'], 0, 'nosotros → -amos: estudiamos.'),
-    A('Was bedeutet „Hay un libro en la mesa.“?', ['Es gibt ein Buch auf dem Tisch.', 'Das Buch ist rot.', 'Ich habe ein Buch.', 'Das Buch gehört mir.'], 0, 'hay = es gibt.'),
+    A('Was bedeutet „Hay un libro en la mesa.“?', ['Es gibt ein Buch auf dem Tisch.', 'Das Buch ist rot.', 'Ich habe ein Buch.', 'Das Buch auf dem Tisch ist meines.'], 0, 'hay = es gibt.'),
     A('Wie sagst du „Ich spreche kein Französisch“?', ['No hablo francés.', 'Hablo no francés.', 'Francés no hablo.', 'No hablar francés.'], 0, 'no steht direkt vor dem Verb.'),
     A('Welcher Satz ist richtig?', ['El libro está en la mochila.', 'Hay el libro en la mochila.', 'El libro hay en la mochila.'], 0, 'Das bestimmte Buch (el libro): estar. Hay braucht un/una oder eine Zahl.'),
     A('Welche Endung haben -ar-Verben bei „vosotros“?', ['-áis', '-amos', '-an', '-as'], 0, 'vosotros → -áis: habláis, estudiáis.'),

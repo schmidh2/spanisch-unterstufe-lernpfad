@@ -64,7 +64,7 @@ Object.assign(THEMEN.find(t => t.id === 'es13'), {
     S('Ordne die Wörter zu einem Satz.', ['Me', 'lo', 'llevo'], 'Me lo llevo.', true),
     H('Cuestan quinientos euros.', 'Du hörst einen Preis. Wie viel kosten sie?', ['500 Euro', '50 Euro', '5000 Euro', '15 Euro'], 0, 'quinientos = 500.'),
     H('Esta camiseta es barata.', 'Du hörst einen Satz. Was ist über das T-Shirt gesagt?', ['Es ist günstig.', 'Es ist teuer.', 'Es ist alt.', 'Es ist zu klein.'], 0, 'barata = günstig.'),
-    H('¿Puedo pagar con tarjeta?', 'Du hörst eine Frage. Was möchte die Person wissen?', ['ob sie mit Karte zahlen kann', 'wie viel es kostet', 'wo der Laden ist', 'ob es bar geht'], 0, 'tarjeta = Karte.'),
+    H('¿Puedo pagar con tarjeta?', 'Du hörst eine Frage. Was möchte die Person wissen?', ['ob sie mit Karte zahlen kann', 'wie viel alles zusammen kostet', 'wo der Laden ist', 'ob es bar geht'], 0, 'tarjeta = Karte.'),
     D('Cuesta doscientos euros.', ['Cuesta doscientos euros.'], 'Es kostet 200 Euro.'),
     D('Me gusta aquella chaqueta.', ['Me gusta aquella chaqueta.'], 'Mir gefällt jene Jacke dort.')
   ]

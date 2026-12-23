@@ -55,7 +55,7 @@ Object.assign(THEMEN.find(t => t.id === 'es22'), {
     K('Klicke die Indefinido-Formen an.', 'estaba en el parque cuando *empezó* a llover y *corrí* a casa', 'empezó und corrí sind Ereignisse.'),
     S('Ordne die Wörter zu einem Satz.', ['Cuando', 'llegué', 'mi', 'madre', 'cocinaba'], 'Cuando llegué, mi madre cocinaba.', true),
     S('Ordne die Sätze zu einer kleinen Geschichte.', ['Hacía mucho sol.', 'Estaba en el parque.', 'De repente empezó a llover.', 'Corrí a casa.'], 'Erst die Kulisse (Sonne, Park), dann das Ereignis (Regen), dann die Handlung.', false),
-    H('De niño siempre jugaba en el jardín.', 'Du hörst einen Satz. Welche Zeit hörst du?', ['Imperfecto (Gewohnheit früher)', 'Indefinido (einmal)', 'Futuro', 'Presente'], 0, 'jugaba = Imperfecto.'),
+    H('De niño siempre jugaba en el jardín.', 'Du hörst einen Satz. Welche Zeit hörst du?', ['Imperfecto (Gewohnheit früher)', 'Indefinido (einmalig, fertig)', 'Futuro', 'Presente'], 0, 'jugaba = Imperfecto.'),
     H('Ayer comí pizza con mi familia.', 'Du hörst einen Satz. Welche Zeit hörst du?', ['Indefinido (Ereignis)', 'Imperfecto (Gewohnheit)', 'Futuro', 'Presente'], 0, 'comí = Indefinido.'),
     H('Estaba en el parque cuando empezó a llover.', 'Du hörst einen Satz. Was war zuerst da?', ['Die Person war im Park.', 'Es regnete schon stark.', 'Die Person lief heim.', 'Es war Nacht.'], 0, 'estaba = Hintergrund, empezó a llover = Ereignis.'),
     D('Ayer fui al cine.', ['Ayer fui al cine.'], 'Gestern ging ich ins Kino.'),

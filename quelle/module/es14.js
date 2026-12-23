@@ -81,7 +81,7 @@ Object.assign(THEMEN.find(t => t.id === 'es14'), {
     S('Ordne die Wörter zu einem Satz.', ['En', 'invierno', 'hace', 'frío'], 'En invierno hace frío.', true),
     H('Hoy llueve y hace viento.', 'Du hörst einen Satz. Wie ist das Wetter?', ['Regen und Wind', 'Sonne und Hitze', 'Schnee und Kälte', 'Nebel'], 0, 'llueve = es regnet, viento = Wind.'),
     H('En verano hace mucho calor.', 'Du hörst einen Satz. Welche Jahreszeit ist gemeint?', ['Sommer', 'Winter', 'Herbst', 'Frühling'], 0, 'verano = Sommer.'),
-    H('Mañana hay tormenta.', 'Du hörst einen Satz. Was gibt es morgen?', ['ein Gewitter', 'Schnee', 'Sonne', 'Nebel'], 0, 'tormenta = Gewitter.'),
+    H('Mañana hay tormenta.', 'Du hörst einen Satz. Was gibt es morgen?', ['ein Gewitter', 'viel Schnee', 'Sonne', 'Nebel'], 0, 'tormenta = Gewitter.'),
     D('Hoy hace buen tiempo.', ['Hoy hace buen tiempo.'], 'Heute ist schönes Wetter.'),
     D('En invierno nieva mucho.', ['En invierno nieva mucho.'], 'Im Winter schneit es viel.'),
     A('Welches Wort ist der Herbst?', ['el otoño', 'el verano', 'la primavera', 'el invierno'], 0, 'otoño = Herbst.'),

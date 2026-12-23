@@ -43,6 +43,6 @@ Object.assign(THEMEN.find(t => t.id === 'es37'), {
     L('¿___ cocinar? (saber, tú)', ['Sabes', 'sabes'], 'tú sabes.', 'Setze die Verbform ein.'),
     S('Ordne die Wörter zu einem Satz.', ['Hoy', 'no', 'puedo', 'ir', 'al', 'museo'], 'Hoy no puedo ir al museo.', true),
     S('Ordne die Wörter zu einer Frage.', ['¿Sabes', 'tocar', 'la', 'guitarra?'], '¿Sabes tocar la guitarra?', true),
-    H('Sé cocinar, pero hoy no puedo.', 'Du hörst einen Satz. Was stimmt?', ['Die Person kann kochen, hat aber heute keine Möglichkeit.', 'Die Person hat nie kochen gelernt.', 'Die Person kocht gerade.', 'Die Person mag kein Essen.'], 0, 'sé = gelernt, no puedo = heute geht es nicht.')
+    H('Sé cocinar, pero hoy no puedo.', 'Du hörst einen Satz. Was stimmt?', ['Die Person kann kochen, hat aber heute keine Möglichkeit.', 'Die Person hat in ihrem ganzen Leben nie kochen gelernt.', 'Die Person kocht gerade.', 'Die Person mag kein Essen.'], 0, 'sé = gelernt, no puedo = heute geht es nicht.')
   ]
 });

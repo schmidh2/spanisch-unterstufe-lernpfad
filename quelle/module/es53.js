@@ -61,7 +61,7 @@ Object.assign(THEMEN.find(t => t.id === 'es53'), {
     S('Ordne die Wörter zu einem Satz.', ['Gracias', 'por', 'tu', 'ayuda'], 'Gracias por tu ayuda.', true),
     S('Ordne die Wörter zu einem Satz.', ['Estudio', 'español', 'para', 'viajar'], 'Estudio español para viajar.', true),
     H('Este regalo es para ti.', 'Du hörst einen Satz. Für wen ist das Geschenk?', ['für dich', 'von dir', 'für sie', 'für uns'], 0, 'para ti = für dich.'),
-    H('Paso por el parque todos los días.', 'Du hörst einen Satz. Was macht die Person?', ['Sie geht täglich durch den Park.', 'Sie wohnt im Park.', 'Sie fährt nach Madrid.', 'Sie spielt im Park.'], 0, 'por el parque = durch den Park.'),
+    H('Paso por el parque todos los días.', 'Du hörst einen Satz. Was macht die Person?', ['Sie geht täglich durch den Park.', 'Sie wohnt direkt neben dem Park.', 'Sie fährt nach Madrid.', 'Sie spielt im Park.'], 0, 'por el parque = durch den Park.'),
     H('No salgo por la lluvia.', 'Du hörst einen Satz. Warum geht die Person nicht aus?', ['wegen des Regens', 'wegen der Hausübung', 'wegen der Kälte', 'wegen der Schule'], 0, 'lluvia = Regen.'),
     D('Gracias por todo.', ['Gracias por todo.'], 'Danke für alles.'),
     D('Esto es para ti.', ['Esto es para ti.'], 'Das ist für dich.')

@@ -64,7 +64,7 @@ Object.assign(THEMEN.find(t => t.id === 'es59'), {
     S('Ordne die Sätze zu einem kleinen Text.', ['Ayer quería ir a la playa.', 'Pero hacía mal tiempo.', 'Por eso me quedé en casa.', 'Luego vi una película.'], 'Wunsch, Gegensatz, Folge, danach.', false),
     H('Llueve, por eso me quedo en casa.', 'Du hörst einen Satz. Was macht die Person?', ['Sie bleibt zu Hause.', 'Sie geht spazieren.', 'Sie fährt weg.', 'Sie geht schwimmen.'], 0, 'por eso = deshalb.'),
     H('Estudio mientras escucho música.', 'Du hörst einen Satz. Was tut die Person gleichzeitig?', ['lernen und Musik hören', 'kochen und schlafen', 'lesen und essen', 'tanzen und singen'], 0, 'mientras = während.'),
-    H('Aunque estoy cansado, voy a la fiesta.', 'Du hörst einen Satz. Was tut die Person?', ['Sie geht trotzdem zur Party.', 'Sie bleibt zu Hause.', 'Sie schläft.', 'Sie ruft an.'], 0, 'aunque = obwohl.'),
+    H('Aunque estoy cansado, voy a la fiesta.', 'Du hörst einen Satz. Was tut die Person?', ['Sie geht trotzdem zur Party.', 'Sie bleibt lieber zu Hause.', 'Sie schläft.', 'Sie ruft an.'], 0, 'aunque = obwohl.'),
     D('Primero estudio y luego juego.', ['Primero estudio y luego juego.'], 'Zuerst lerne ich, dann spiele ich.'),
     D('No voy porque estoy enfermo.', ['No voy porque estoy enfermo.'], 'Ich gehe nicht, weil ich krank bin.')
   ]

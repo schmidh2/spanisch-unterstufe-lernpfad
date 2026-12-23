@@ -62,7 +62,7 @@ Object.assign(THEMEN.find(t => t.id === 'es17'), {
     S('Ordne die Sätze zu einer Geschichte.', ['Ayer fui al parque.', 'Primero jugué al fútbol.', 'Después comí un bocadillo.', 'Por fin volví a casa.'], 'Zuerst Park, dann Fußball, dann Bocadillo, dann zurück.', false),
     H('Ayer estuve en casa de mi abuela.', 'Du hörst einen Satz. Wo war die Person?', ['bei der Großmutter', 'im Kino', 'im Park', 'in der Schule'], 0, 'estuve = war, abuela = Großmutter.'),
     H('Mi hermano hizo los deberes.', 'Du hörst einen Satz. Was machte der Bruder?', ['die Hausübung', 'das Essen', 'einen Ausflug', 'ein Foto'], 0, 'hizo = machte.'),
-    H('Fuimos al cine y vimos una película.', 'Du hörst einen Satz. Was haben sie gemacht?', ['Sie gingen ins Kino und sahen einen Film.', 'Sie blieben zu Hause.', 'Sie gingen in die Schule.', 'Sie kochten.'], 0, 'fuimos al cine = wir gingen ins Kino.'),
+    H('Fuimos al cine y vimos una película.', 'Du hörst einen Satz. Was haben sie gemacht?', ['Sie gingen ins Kino und sahen einen Film.', 'Sie blieben den ganzen Abend zu Hause.', 'Sie gingen in die Schule.', 'Sie kochten.'], 0, 'fuimos al cine = wir gingen ins Kino.'),
     D('Ayer fui al parque.', ['Ayer fui al parque.'], 'Gestern ging ich in den Park.'),
     D('Mis padres tuvieron mucho trabajo.', ['Mis padres tuvieron mucho trabajo.'], 'Meine Eltern hatten viel Arbeit.')
   ]

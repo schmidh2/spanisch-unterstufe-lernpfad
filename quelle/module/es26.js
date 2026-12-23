@@ -63,7 +63,7 @@ Object.assign(THEMEN.find(t => t.id === 'es26'), {
     S('Ordne die Wörter zu einem Satz.', ['Me', 'duele', 'la', 'cabeza'], 'Me duele la cabeza.', true),
     S('Ordne die Wörter zu einem Satz.', ['Tengo', 'fiebre', 'y', 'tos'], 'Tengo fiebre y tos.', true),
     H('Me duele la cabeza y tengo fiebre.', 'Du hörst einen Satz. Was hat die Person?', ['Kopfschmerzen und Fieber', 'Husten und Bauchweh', 'Zahnschmerzen', 'nur Husten'], 0, 'cabeza = Kopf, fiebre = Fieber.'),
-    H('Debes descansar y beber mucha agua.', 'Du hörst einen Rat. Was sollst du tun?', ['dich ausruhen und viel trinken', 'viel essen', 'Sport machen', 'zur Schule gehen'], 0, 'descansar = sich ausruhen.'),
+    H('Debes descansar y beber mucha agua.', 'Du hörst einen Rat. Was sollst du tun?', ['dich ausruhen und viel trinken', 'möglichst viel und oft essen', 'Sport machen', 'zur Schule gehen'], 0, 'descansar = sich ausruhen.'),
     H('¿Qué te pasa?', 'Du hörst eine Frage. Was wird gefragt?', ['Was fehlt dir?', 'Wo wohnst du?', 'Wie heißt du?', 'Wie alt bist du?'], 0, '¿Qué te pasa? = Was ist los?'),
     D('Me duele la cabeza.', ['Me duele la cabeza.'], 'Mir tut der Kopf weh.'),
     D('Tengo fiebre y tos.', ['Tengo fiebre y tos.'], 'Ich habe Fieber und Husten.')

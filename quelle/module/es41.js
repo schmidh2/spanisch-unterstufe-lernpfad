@@ -44,7 +44,7 @@ Object.assign(THEMEN.find(t => t.id === 'es41'), {
     Z('a, en oder de?', ['a', 'en', 'de'], [['Voy ___ Graz.', 0], ['Vivo ___ Graz.', 1], ['Soy ___ Graz.', 2], ['Estoy ___ casa.', 1]], 'Richtung a, Ort en, Herkunft de.'),
     K('Klicke alle Präpositionen an.', 'Vivo *en* un piso *entre* el parque y el colegio', 'en und entre.'),
     S('Ordne die Wörter zu einem Satz.', ['Estudio', 'desde', 'octubre', 'hasta', 'junio'], 'Estudio desde octubre hasta junio.', true),
-    H('El parque está entre mi casa y el colegio.', 'Du hörst einen Satz. Wo liegt der Park?', ['zwischen Haus und Schule', 'hinter der Schule', 'vor dem Haus', 'neben dem Haus'], 0, 'entre = zwischen.'),
+    H('El parque está entre mi casa y el colegio.', 'Du hörst einen Satz. Wo liegt der Park?', ['zwischen Haus und Schule', 'hinter der alten Schule', 'vor dem Haus', 'neben dem Haus'], 0, 'entre = zwischen.'),
     D('Voy al colegio en bicicleta.', ['Voy al colegio en bicicleta.'], 'Ich fahre mit dem Fahrrad zur Schule.'),
     A('Was passt? „Té ___ limón, por favor.“ (mit)', ['con', 'sin', 'entre', 'hasta'], 0, 'con = mit.'),
     L('Leo un libro ___ los volcanes. (über)', ['sobre'], 'sobre = über (Thema).', 'Welches Wort fehlt?'),

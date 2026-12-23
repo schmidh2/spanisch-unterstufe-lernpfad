@@ -62,7 +62,7 @@ Object.assign(THEMEN.find(t => t.id === 'es25'), {
     S('Ordne die Wörter zu einem Satz.', ['Quiero', 'que', 'vengas', 'a', 'mi', 'fiesta'], 'Quiero que vengas a mi fiesta.', true),
     S('Ordne die Wörter zu einem Satz.', ['Espero', 'que', 'estés', 'bien'], 'Espero que estés bien.', true),
     H('Quiero que vengas a mi fiesta.', 'Du hörst einen Satz. Was möchte die Person?', ['dass du zur Party kommst', 'dass du nach Hause gehst', 'dass du ein Geschenk kaufst', 'dass du mit ihr lernst'], 0, 'fiesta = Party.'),
-    H('Es posible que llueva mañana.', 'Du hörst einen Satz. Was stimmt?', ['Vielleicht regnet es morgen.', 'Es regnet bestimmt.', 'Es regnet heute.', 'Es schneit morgen.'], 0, 'es posible que = vielleicht.'),
+    H('Es posible que llueva mañana.', 'Du hörst einen Satz. Was stimmt?', ['Vielleicht regnet es morgen.', 'Es regnet morgen ganz sicher.', 'Es regnet heute.', 'Es schneit morgen.'], 0, 'es posible que = vielleicht.'),
     H('¡Que tengas un buen día!', 'Du hörst einen Wunsch. Was wird gewünscht?', ['einen schönen Tag', 'gute Besserung', 'gute Nacht', 'viel Glück'], 0, 'un buen día = einen schönen Tag.'),
     D('Quiero que vengas.', ['Quiero que vengas.'], 'Ich möchte, dass du kommst.'),
     D('Espero que estés bien.', ['Espero que estés bien.'], 'Ich hoffe, dass es dir gut geht.')

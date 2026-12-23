@@ -57,7 +57,7 @@ Object.assign(THEMEN.find(t => t.id === 'es51'), {
     K('Klicke das Partizip an, das sich nach dem Nomen richtet.', 'Los platos están *rotos* y la mesa está puesta', 'rotos passt zu platos.'),
     S('Ordne die Wörter zu einem Satz.', ['La', 'tienda', 'está', 'cerrada', 'los', 'domingos'], 'La tienda está cerrada los domingos.', true),
     S('Ordne die Wörter zu einem Satz.', ['Mis', 'padres', 'están', 'muy', 'cansados'], 'Mis padres están muy cansados.', true),
-    H('La ventana está abierta y hace frío.', 'Du hörst einen Satz. Was ist los?', ['Das Fenster ist offen und es ist kalt.', 'Das Fenster ist kaputt.', 'Die Tür ist zu.', 'Es ist heiß.'], 0, 'abierta = offen.'),
+    H('La ventana está abierta y hace frío.', 'Du hörst einen Satz. Was ist los?', ['Das Fenster ist offen und es ist kalt.', 'Das Fenster ist seit gestern kaputt.', 'Die Tür ist zu.', 'Es ist heiß.'], 0, 'abierta = offen.'),
     H('Los platos están rotos.', 'Du hörst einen Satz. Was ist mit den Tellern?', ['Sie sind kaputt.', 'Sie sind sauber.', 'Sie sind neu.', 'Sie sind weg.'], 0, 'rotos = kaputt.'),
     H('La tienda está cerrada hasta las cinco.', 'Du hörst einen Satz. Bis wann ist das Geschäft zu?', ['bis fünf Uhr', 'bis vier Uhr', 'bis sechs Uhr', 'bis Mitternacht'], 0, 'hasta las cinco.'),
     D('La puerta está abierta.', ['La puerta está abierta.', 'La puerta esta abierta.'], 'Die Tür ist offen.'),

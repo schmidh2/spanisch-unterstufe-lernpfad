@@ -60,7 +60,7 @@ Object.assign(THEMEN.find(t => t.id === 'es58'), {
     S('Ordne die Wörter zu einem Satz.', ['Que', 'lo', 'pases', 'bien'], 'Que lo pases bien.', true),
     S('Ordne die Wörter zu einem Satz.', ['Ojalá', 'vengas', 'a', 'mi', 'fiesta'], 'Ojalá vengas a mi fiesta.', true),
     H('¡Que tengas un buen día!', 'Du hörst einen Wunsch. Was wird gewünscht?', ['ein schöner Tag', 'gute Besserung', 'viel Glück', 'gute Reise'], 0, 'buen día = schöner Tag.'),
-    H('¡Que te mejores pronto!', 'Du hörst einen Wunsch. Wann wird er gesagt?', ['wenn jemand krank ist', 'zum Geburtstag', 'vor dem Essen', 'bei der Abreise'], 0, 'mejorarse = gesund werden.'),
+    H('¡Que te mejores pronto!', 'Du hörst einen Wunsch. Wann wird er gesagt?', ['wenn jemand krank ist', 'zum Geburtstag', 'vor dem Essen', 'bei der Abreise am Bahnhof'], 0, 'mejorarse = gesund werden.'),
     H('Ojalá haga buen tiempo mañana.', 'Du hörst einen Satz. Was hofft die Person?', ['dass das Wetter schön wird', 'dass es regnet', 'dass es schneit', 'dass die Schule ausfällt'], 0, 'haga buen tiempo = schönes Wetter.'),
     D('¡Que lo pases bien!', ['¡Que lo pases bien!', 'Que lo pases bien!', 'Que lo pases bien'], 'Viel Spaß!'),
     D('Ojalá vengas.', ['Ojalá vengas.', 'Ojala vengas.'], 'Hoffentlich kommst du.')

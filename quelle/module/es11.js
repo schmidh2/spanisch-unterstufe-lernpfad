@@ -41,7 +41,7 @@ Object.assign(THEMEN.find(t => t.id === 'es11'), {
     A('Wie bittest du um Erlaubnis? „Darf ich hinausgehen?“', ['¿Puedo salir?', '¿Puedes salir?', '¿Quiero salir?', '¿Voy salir?'], 0, '¿Puedo + Infinitiv?'),
     A('Was bedeutet „Prefiero el cine“?', ['Ich gehe lieber ins Kino.', 'Ich muss ins Kino.', 'Ich will nicht ins Kino.', 'Ich war im Kino.'], 0, 'preferir = lieber mögen.'),
     A('Welche Antwort passt zu „¿Vamos al cine?“', ['¡Buena idea!', 'De nada.', 'Buenos días.', 'No tengo ganas de.'], 0, '¡Buena idea! = Gute Idee!'),
-    A('Wie sagst du höflich „Ich hätte gern ein Sandwich“?', ['Quería un bocadillo, por favor.', 'Soy un bocadillo.', 'Tengo un bocadillo.', 'Voy un bocadillo.'], 0, 'quería = ich hätte gern (höflich).'),
+    A('Wie sagst du höflich „Ich hätte gern ein Sandwich“?', ['Quería un bocadillo, por favor.', 'Soy un bocadillo, por favor.', 'Tengo un bocadillo.', 'Voy un bocadillo.'], 0, 'quería = ich hätte gern (höflich).'),
     A('Was bedeutet „Hay que leer“?', ['Man muss lesen.', 'Es gibt zu lesen.', 'Ich lese gern.', 'Lies bitte!'], 0, 'hay que = man muss.'),
     L('Yo ___ ir al parque. (will)', ['quiero'], 'querer, yo: quiero.', 'Setze die Verbform ein.'),
     L('Tengo ___ estudiar para el examen.', ['que'], 'tener que + Infinitiv.', 'Welches Wort fehlt?'),

@@ -64,7 +64,7 @@ Object.assign(THEMEN.find(t => t.id === 'es46'), {
     K('Klicke die Gegenstände an, die zu einer Geburtstagsfeier gehören.', 'Hay una *tarta* con *velas* y muchos globos en la fiesta', 'tarta und velas.'),
     S('Ordne die Wörter zu einem Satz.', ['Te', 'invito', 'a', 'mi', 'cumpleaños'], 'Te invito a mi cumpleaños.', true),
     S('Ordne die Sätze zu einem Gespräch.', ['¿Quieres venir a mi fiesta?', 'Sí, me encantaría. ¿Cuándo es?', 'Es el sábado a las siete.', '¡Perfecto! Gracias.'], 'Einladung, Zusage, Zeit, Dank.', false),
-    H('¡Feliz cumpleaños! Esto es para ti.', 'Du hörst zwei Sätze. Was passiert?', ['Jemand gratuliert und schenkt etwas.', 'Jemand sagt ab.', 'Jemand sucht den Weg.', 'Jemand bestellt Essen.'], 0, 'Feliz cumpleaños + regalo.'),
+    H('¡Feliz cumpleaños! Esto es para ti.', 'Du hörst zwei Sätze. Was passiert?', ['Jemand gratuliert und schenkt etwas.', 'Jemand sagt eine Einladung ab.', 'Jemand sucht den Weg.', 'Jemand bestellt Essen.'], 0, 'Feliz cumpleaños + regalo.'),
     H('Lo siento, no puedo ir a la fiesta.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie sagt ab.', 'Sie sagt zu.', 'Sie lädt ein.', 'Sie gratuliert.'], 0, 'no puedo = ich kann nicht.'),
     H('La fiesta es el sábado a las siete en mi casa.', 'Du hörst einen Satz. Wann ist die Party?', ['Samstag um sieben', 'Sonntag um sieben', 'Samstag um acht', 'Freitag um sieben'], 0, 'sábado, las siete.'),
     D('¡Feliz cumpleaños!', ['¡Feliz cumpleaños!', 'Feliz cumpleaños', 'Feliz cumpleaños!'], 'Alles Gute zum Geburtstag!'),

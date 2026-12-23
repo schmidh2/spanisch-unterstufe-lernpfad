@@ -48,7 +48,7 @@ Object.assign(THEMEN.find(t => t.id === 'es21'), {
     A('Wie heißt „ich war“ (Imperfecto von ser)?', ['era', 'fui', 'estaba', 'eras'], 0, 'ser: era.'),
     A('Wie heißt „ich ging (früher)“ (ir)?', ['iba', 'fui', 'ía', 'ibía'], 0, 'ir: iba.'),
     A('Welches Signalwort passt zum Imperfecto?', ['siempre', 'ayer', 'anteayer', 'el lunes pasado'], 0, 'siempre = immer (Gewohnheit).'),
-    A('Welche Aussage ist ein Imperfecto-Satz (Beschreibung)?', ['La casa tenía un jardín grande.', 'Ayer compré una casa.', 'Fui al jardín.', 'Compraré una casa.'], 0, 'tenía: Beschreibung in der Vergangenheit.'),
+    A('Welche Aussage ist ein Imperfecto-Satz (Beschreibung)?', ['La casa tenía un jardín grande.', 'Ayer compré una casa pequeña.', 'Fui al jardín.', 'Compraré una casa.'], 0, 'tenía: Beschreibung in der Vergangenheit.'),
     L('Cuando era niño, yo ___ en un pueblo. (vivir)', ['vivía'], 'vivir, yo: vivía.', 'Setze die Form ein.'),
     L('Mis abuelos ___ muy simpáticos. (ser)', ['eran'], 'ser: eran.', 'Setze die Form ein.'),
     L('Nosotros ___ al colegio a pie. (ir)', ['íbamos', 'ibamos'], 'ir, nosotros: íbamos.', 'Setze die Form ein.'),

@@ -40,7 +40,7 @@ Object.assign(THEMEN.find(t => t.id === 'es52'), {
   ],
   pool: [
     A('Was bedeutet „la empresa“?', ['die Firma', 'die Stelle', 'das Büro', 'der Chef'], 0, 'empresa = Firma.'),
-    A('Was bedeutet „Se busca ayudante“?', ['Ein Helfer wird gesucht.', 'Ein Helfer sucht.', 'Ich suche Hilfe.', 'Hilfe verkauft.'], 0, 'se busca = gesucht wird.'),
+    A('Was bedeutet „Se busca ayudante“?', ['Ein Helfer wird gesucht.', 'Ein Helfer sucht.', 'Ich suche Hilfe.', 'Hilfe wird dort verkauft.'], 0, 'se busca = gesucht wird.'),
     A('Wie heißt „der Lebenslauf“?', ['el currículum', 'la entrevista', 'el sueldo', 'el horario'], 0, 'el currículum (oder el CV).'),
     A('Wie heißt „das Praktikum“?', ['las prácticas', 'el práctico', 'la práctica', 'las practicas de trabajo'], 0, 'meist Mehrzahl: las prácticas.'),
     A('Wie endet ein formeller Brief?', ['Atentamente,', 'Chao,', 'Hasta luego,', 'Besos,'], 0, 'Atentamente = Mit freundlichen Grüßen.'),
@@ -59,7 +59,7 @@ Object.assign(THEMEN.find(t => t.id === 'es52'), {
     K('Klicke die Teile eines Lebenslaufs an.', 'En el *currículum* pongo mis *estudios* y los *idiomas* y mi color favorito', 'currículum, estudios, idiomas.'),
     S('Ordne die Wörter zu einem Satz.', ['Les', 'escribo', 'por', 'el', 'anuncio'], 'Les escribo por el anuncio.', true),
     S('Ordne die Sätze zu einem Brief.', ['Estimados señores:', 'Les escribo por el anuncio.', 'Adjunto mi currículum.', 'Atentamente, Ana'], 'Anrede, Anlass, Beilage, Gruß.', false),
-    H('Se busca ayudante para una tienda de deportes.', 'Du hörst eine Anzeige. Was wird gesucht?', ['ein Helfer für ein Sportgeschäft', 'ein Koch', 'ein Lehrer', 'ein Fahrer'], 0, 'tienda de deportes = Sportgeschäft.'),
+    H('Se busca ayudante para una tienda de deportes.', 'Du hörst eine Anzeige. Was wird gesucht?', ['ein Helfer für ein Sportgeschäft', 'ein Koch für ein kleines Gasthaus', 'ein Lehrer', 'ein Fahrer'], 0, 'tienda de deportes = Sportgeschäft.'),
     H('Tengo diecisiete años y hablo tres idiomas.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie ist 17 und spricht drei Sprachen.', 'Sie ist 16 und spricht zwei Sprachen.', 'Sie ist 17 und lernt Spanisch.', 'Sie ist 18 und arbeitet.'], 0, 'diecisiete, tres idiomas.'),
     H('Las prácticas duran dos semanas.', 'Du hörst einen Satz. Wie lange dauert das Praktikum?', ['zwei Wochen', 'zwei Monate', 'zwei Tage', 'ein Jahr'], 0, 'dos semanas.'),
     D('Les escribo por el anuncio.', ['Les escribo por el anuncio.'], 'Ich schreibe Ihnen wegen der Anzeige.'),

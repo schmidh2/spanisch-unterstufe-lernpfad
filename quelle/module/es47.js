@@ -27,7 +27,7 @@ Object.assign(THEMEN.find(t => t.id === 'es47'), {
     L('Nosotros ___ ir a la playa. (poder, Condicional)', ['podríamos', 'podriamos'], 'podr + íamos.', 'Setze die Verbform ein.'),
     K('Klicke die Condicional-Formen an.', 'Me *gustaría* ir contigo y *podríamos* ir al cine pero *deberías* descansar', 'gustaría, podríamos, deberías.'),
     S('Ordne die Wörter zu einem Satz.', ['Podríamos', 'ir', 'al', 'cine', 'juntos'], 'Podríamos ir al cine juntos.', true),
-    H('Me gustaría un helado de chocolate, por favor.', 'Du hörst einen Satz. Was möchte die Person?', ['ein Schokoladeneis', 'eine Torte', 'einen Kaffee', 'ein Wasser'], 0, 'helado de chocolate.'),
+    H('Me gustaría un helado de chocolate, por favor.', 'Du hörst einen Satz. Was möchte die Person?', ['ein Schokoladeneis', 'eine große Torte', 'einen Kaffee', 'ein Wasser'], 0, 'helado de chocolate.'),
     H('¿Podrías abrir la ventana, por favor?', 'Du hörst eine Bitte. Was soll geschehen?', ['das Fenster öffnen', 'die Tür schließen', 'das Licht ausmachen', 'ein Buch bringen'], 0, 'abrir la ventana.'),
     D('Me gustaría ir al cine.', ['Me gustaría ir al cine.', 'Me gustaria ir al cine.'], 'Ich würde gern ins Kino gehen.'),
     A('Was bedeutet „Deberías descansar“?', ['Du solltest dich ausruhen.', 'Du hast dich ausgeruht.', 'Ruh dich aus!', 'Du ruhst dich gerade aus.'], 0, 'deberías = du solltest.'),

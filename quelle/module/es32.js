@@ -101,7 +101,7 @@ Object.assign(THEMEN.find(t => t.id === 'es32'), {
     K('Klicke die langen Possessivwörter an.', 'La mochila *tuya* es azul y la *mía* es verde', 'tuya und mía.'),
     S('Ordne die Wörter zu einem Satz.', ['Esta', 'mochila', 'es', 'mía'], 'Esta mochila es mía.', true),
     H('Este libro es mío.', 'Du hörst einen Satz. Wem gehört das Buch?', ['mir', 'dir', 'ihr', 'uns'], 0, 'mío = mein.'),
-    H('¿Es tuya esta mochila?', 'Du hörst eine Frage. Was will die Person wissen?', ['ob der Rucksack dir gehört', 'wie viel er kostet', 'wo der Rucksack ist', 'von wem du ihn hast'], 0, 'tuya = dein.'),
+    H('¿Es tuya esta mochila?', 'Du hörst eine Frage. Was will die Person wissen?', ['ob der Rucksack dir gehört', 'wie viel der Rucksack kostet', 'wo der Rucksack ist', 'von wem du ihn hast'], 0, 'tuya = dein.'),
     D('Este libro es mío.', ['Este libro es mío.', 'Este libro es mio.'], 'Dieses Buch gehört mir.')
   ]
 });

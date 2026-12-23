@@ -32,12 +32,12 @@ Object.assign(THEMEN.find(t => t.id === 'es49'), {
     ['Lo siento mucho.', 'Es tut mir sehr leid.'], ['Ahora mismo.', 'Sofort.'], ['Necesito otra habitación.', 'Ich brauche ein anderes Zimmer.'], ['No estoy contento.', 'Ich bin nicht zufrieden.']
   ],
   pool: [
-    A('Was bedeutet „No funciona“?', ['Es funktioniert nicht.', 'Es ist neu.', 'Es ist teuer.', 'Es fehlt.'], 0, 'funcionar = funktionieren.'),
+    A('Was bedeutet „No funciona“?', ['Es funktioniert nicht.', 'Es ist neu.', 'Es ist viel zu teuer.', 'Es fehlt.'], 0, 'funcionar = funktionieren.'),
     A('Was bedeutet „Está roto“?', ['Es ist kaputt.', 'Es ist rot.', 'Es ist neu.', 'Es ist sauber.'], 0, 'roto = kaputt.'),
-    A('Wie bittest du im Hotel höflich um Hilfe?', ['¿Puede arreglarlo, por favor?', '¿Puedes arreglarlo?', 'Arregla lo.', '¿Arreglo?'], 0, 'usted-Form: puede.'),
+    A('Wie bittest du im Hotel höflich um Hilfe?', ['¿Puede arreglarlo, por favor?', '¿Puedes arreglarlo ya, tú?', 'Arregla lo.', '¿Arreglo?'], 0, 'usted-Form: puede.'),
     A('Was bedeutet „Tengo una queja“?', ['Ich habe eine Beschwerde.', 'Ich habe eine Frage.', 'Ich habe ein Problem mit dir.', 'Ich bin müde.'], 0, 'la queja = Beschwerde.'),
     A('Wie sagst du „Die Heizung funktioniert nicht“?', ['La calefacción no funciona.', 'La calefacción no funcionas.', 'Calefacción no es.', 'La calefacción no hay.'], 0, 'funciona (3. Person).'),
-    A('Was antwortet die Rezeption freundlich?', ['Lo siento mucho. Ahora mismo lo soluciono.', 'No me importa.', 'Es su problema.', 'Hasta luego.'], 0, 'Entschuldigung und sofortige Hilfe.'),
+    A('Was antwortet die Rezeption freundlich?', ['Lo siento mucho. Ahora mismo lo soluciono.', 'No me importa.', 'Es su problema, no es el mío, señora.', 'Hasta luego.'], 0, 'Entschuldigung und sofortige Hilfe.'),
     A('Was bedeutet „Falta una toalla“?', ['Es fehlt ein Handtuch.', 'Das Handtuch ist neu.', 'Es gibt zu viele Handtücher.', 'Das Handtuch ist nass.'], 0, 'faltar = fehlen.'),
     L('La ducha no ___ . (funcionar)', ['funciona'], 'ella funciona.', 'Setze die Verbform ein.'),
     L('Mi habitación está ___ . (schmutzig)', ['sucia'], 'habitación weiblich: sucia.', 'Schreibe das Wort.'),
@@ -51,9 +51,9 @@ Object.assign(THEMEN.find(t => t.id === 'es49'), {
     K('Klicke die Verbform an, die „ich löse“ bedeutet.', 'Lo siento mucho y ahora mismo *soluciono* el problema', 'soluciono = ich löse.'),
     S('Ordne die Wörter zu einem Satz.', ['Perdone,', 'tengo', 'una', 'queja'], 'Perdone, tengo una queja.', true),
     S('Ordne die Sätze zu einem Gespräch.', ['Perdone, la ducha no funciona.', 'Lo siento mucho. ¿Qué habitación es?', 'La 205, en la segunda planta.', 'Ahora mismo mando a un técnico.'], 'Problem, Frage, Antwort, Lösung.', false),
-    H('Perdone, la calefacción no funciona.', 'Du hörst einen Satz. Was ist das Problem?', ['Die Heizung funktioniert nicht.', 'Die Dusche ist kalt.', 'Das WLAN ist langsam.', 'Der Schlüssel fehlt.'], 0, 'calefacción = Heizung.'),
+    H('Perdone, la calefacción no funciona.', 'Du hörst einen Satz. Was ist das Problem?', ['Die Heizung funktioniert nicht.', 'Die Dusche ist kalt.', 'Das WLAN ist viel zu langsam.', 'Der Schlüssel fehlt.'], 0, 'calefacción = Heizung.'),
     H('Necesito otra habitación porque hay mucho ruido.', 'Du hörst einen Satz. Warum braucht die Person ein anderes Zimmer?', ['Es ist zu laut.', 'Es ist zu dunkel.', 'Es ist zu klein.', 'Es ist zu kalt.'], 0, 'ruido = Lärm.'),
-    H('Lo siento mucho. Ahora mismo lo soluciono.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie entschuldigt sich und hilft sofort.', 'Sie lehnt ab.', 'Sie lacht.', 'Sie fragt nach dem Preis.'], 0, 'Lo siento = Entschuldigung.'),
+    H('Lo siento mucho. Ahora mismo lo soluciono.', 'Du hörst einen Satz. Was sagt die Person?', ['Sie entschuldigt sich und hilft sofort.', 'Sie lehnt ab.', 'Sie lacht.', 'Sie fragt nach dem Preis für ein Zimmer.'], 0, 'Lo siento = Entschuldigung.'),
     D('La ducha no funciona.', ['La ducha no funciona.'], 'Die Dusche funktioniert nicht.'),
     D('Necesito otra habitación.', ['Necesito otra habitación.', 'Necesito otra habitacion.'], 'Ich brauche ein anderes Zimmer.')
   ]

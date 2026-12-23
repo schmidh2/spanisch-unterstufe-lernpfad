@@ -44,7 +44,7 @@ Object.assign(THEMEN.find(t => t.id === 'es8'), {
     A('Wie heißt „eine rote Jacke“?', ['una chaqueta roja', 'una roja chaqueta', 'una chaqueta rojo', 'un chaqueta rojo'], 0, 'Die Farbe steht nach dem Nomen und passt sich an: chaqueta ist weiblich, also roja.'),
     A('Wie heißt „ein schwarzer Pullover“?', ['un jersey negro', 'un jersey negra', 'un negro jersey', 'una jersey negro'], 0, 'jersey ist männlich: negro.'),
     A('Welche Form ist richtig?', ['dos camisetas verdes', 'dos camisetas verde', 'dos camisetas verdas', 'dos verdes camisetas'], 0, 'Mehrzahl von verde: verdes.'),
-    A('Was bedeutet „llevar“ in „Llevo una camiseta azul“?', ['anhaben, tragen', 'kaufen', 'waschen', 'suchen'], 0, 'llevar = anhaben, tragen.'),
+    A('Was bedeutet „llevar“ in „Llevo una camiseta azul“?', ['anhaben, tragen', 'kaufen', 'waschen', 'überall suchen'], 0, 'llevar = anhaben, tragen.'),
     A('Welcher Satz ist richtig?', ['Me gustan los zapatos.', 'Me gusta los zapatos.', 'Me gustas los zapatos.'], 0, 'Mehrzahl: me gustan.'),
     A('Wie fragst du nach dem Preis?', ['¿Cuánto cuesta?', '¿Cuánto es la talla?', '¿Qué cuesta?', '¿Cómo cuesta?'], 0, '¿Cuánto cuesta? = Wie viel kostet es?'),
     L('Mi hermana lleva un vestido ___. (weiß)', ['blanco'], 'vestido ist männlich: blanco.', 'Passe die Farbe an.'),
